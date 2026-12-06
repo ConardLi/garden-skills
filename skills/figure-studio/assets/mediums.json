@@ -1,0 +1,139 @@
+{
+  "note": "Lengths are in each medium's own unit: pt for print (1 mm = 2.8346 pt), px for screens. `type.label` is the allowed range for node labels, tried from the top; `type.min` is the floor for any text. `status` says how far the numbers were checked against the publisher's own page.",
+  "aliases": {
+    "nature": "paper.nature.double", "science": "paper.science.2col", "ieee": "paper.ieee.double", "cell": "paper.cell.double",
+    "neurips": "paper.neurips", "icml": "paper.icml.double", "cvpr": "paper.cvpr.double", "acl": "paper.acl.double",
+    "thesis": "thesis.cn", "nsfc": "grant.nsfc", "ppt": "slide.16x9", "slide": "slide.16x9", "keynote": "slide.16x9",
+    "readme": "doc.readme", "doc": "doc.inline", "blog": "doc.inline", "xhs": "social.xhs", "xiaohongshu": "social.xhs",
+    "wechat": "social.wechat", "gzh": "social.wechat", "wechat-cover": "social.wechat-cover",
+    "web": "web.interactive", "html": "web.interactive", "interactive": "web.interactive", "reader": "web.interactive",
+    "canvas": "doc.canvas", "panorama": "doc.canvas"
+  },
+  "mediums": {
+    "web.interactive": {
+      "name": "交互式探索阅读器", "nameEn": "Interactive reader", "group": "web", "unit": "px", "width": 1440, "unbounded": true,
+      "type": { "label": [13, 15], "min": 11, "max": 22 }, "stroke": { "min": 1 },
+      "fonts": { "allow": ["sans", "serif", "mono", "hand"], "text": "any" },
+      "color": { "cvd": "advise", "gray": "off" }, "raster": { "dpi": 192 }, "title": "none",
+      "styles": ["product-light", "product-dark", "console-dark", "editorial-hairline", "ml-paper-pastel", "sketch-marker", "whiteboard", "blueprint", "swiss-grid", "chalkboard"],
+      "source": "", "verified": "2026-11-23", "status": "house"
+    },
+    "doc.canvas": {
+      "name": "宽幅数字全景画布", "nameEn": "Wide digital canvas", "group": "doc", "unit": "px", "width": 1600, "unbounded": true,
+      "type": { "label": [13, 15], "min": 11, "max": 22 }, "stroke": { "min": 1 },
+      "fonts": { "allow": ["sans", "serif", "mono", "hand"], "text": "any" },
+      "color": { "cvd": "advise", "gray": "off" }, "raster": { "dpi": 192 }, "title": "caption",
+      "styles": ["product-light", "editorial-hairline", "product-dark", "console-dark", "ml-paper-pastel", "sketch-marker", "blueprint", "swiss-grid"],
+      "source": "", "verified": "2026-11-23", "status": "house"
+    },
+    "paper.nature.single": {
+      "name": "Nature 单栏", "nameEn": "Nature single column", "group": "paper", "unit": "pt", "width": 252.28, "maxHeight": 481.89,
+      "type": { "label": [6, 7], "min": 5, "max": 7 }, "stroke": { "min": 0.25 },
+      "fonts": { "allow": ["sans", "serif", "mono"], "names": ["Arial", "Helvetica"], "text": "live" },
+      "color": { "cvd": "require", "gray": "advise" }, "raster": { "dpi": 300 }, "title": "caption",
+      "styles": ["journal-plain", "ml-paper-pastel", "print-grayscale", "textbook-line"],
+      "source": "https://research-figure-guide.nature.com/figures/building-and-exporting-figure-panels/", "verified": "2026-11-22", "status": "verified"
+    },
+    "paper.nature.double": { "extends": "paper.nature.single", "name": "Nature 双栏", "nameEn": "Nature double column", "width": 518.74 },
+    "paper.science.1col": {
+      "name": "Science 单栏", "nameEn": "Science 1 column", "group": "paper", "unit": "pt", "width": 161.57, "maxHeight": 652,
+      "type": { "label": [6, 7], "min": 5, "max": 9 }, "stroke": { "min": 0.5 },
+      "fonts": { "allow": ["sans", "serif", "mono"], "names": ["Helvetica", "Arial"], "text": "live" },
+      "color": { "cvd": "require", "gray": "advise" }, "raster": { "dpi": 300 }, "title": "caption",
+      "styles": ["journal-plain", "ml-paper-pastel", "print-grayscale", "textbook-line"],
+      "source": "https://www.science.org/content/page/instructions-preparing-revised-manuscript", "verified": "2026-11-22", "status": "verified"
+    },
+    "paper.science.2col": { "extends": "paper.science.1col", "name": "Science 两栏", "nameEn": "Science 2 columns", "width": 342.99 },
+    "paper.science.3col": { "extends": "paper.science.1col", "name": "Science 通栏", "nameEn": "Science full width", "width": 521.57 },
+    "paper.ieee.single": {
+      "name": "IEEE 单栏", "nameEn": "IEEE single column", "group": "paper", "unit": "pt", "width": 252, "maxHeight": 623.6,
+      "type": { "label": [9, 10], "min": 8, "max": 10 }, "stroke": { "min": 0.5 },
+      "fonts": { "allow": ["sans", "serif", "mono"], "names": ["Helvetica", "Times New Roman", "Arial"], "text": "live" },
+      "color": { "cvd": "require", "gray": "advise" }, "raster": { "dpi": 300 }, "title": "caption",
+      "styles": ["journal-plain", "print-grayscale", "ml-paper-pastel", "textbook-line"],
+      "source": "https://proceedingsoftheieee.ieee.org/resources/guidelines-for-figures-and-tables/", "verified": "2026-11-22", "status": "verified"
+    },
+    "paper.ieee.double": { "extends": "paper.ieee.single", "name": "IEEE 双栏", "nameEn": "IEEE double column", "width": 515.9 },
+    "paper.cell.single": {
+      "name": "Cell 单栏", "nameEn": "Cell single column", "group": "paper", "unit": "pt", "width": 240.94, "maxHeight": 637.8,
+      "type": { "label": [6, 8], "min": 6, "max": 8 }, "stroke": { "min": 0.25 },
+      "fonts": { "allow": ["sans", "mono"], "names": ["Arial"], "text": "live" },
+      "color": { "cvd": "require", "gray": "advise" }, "raster": { "dpi": 300 }, "title": "caption",
+      "styles": ["journal-plain", "ml-paper-pastel", "print-grayscale", "textbook-line"],
+      "source": "https://sci-draw.com/journal-figure-requirements", "verified": "2026-11-22", "status": "unverified",
+      "caveat": "数字来自第三方汇总，投稿前请对照 Cell Press 官方说明。"
+    },
+    "paper.cell.double": { "extends": "paper.cell.single", "name": "Cell 双栏", "nameEn": "Cell double column", "width": 493.23 },
+    "paper.neurips": {
+      "name": "NeurIPS 通栏", "nameEn": "NeurIPS full width", "group": "paper", "unit": "pt", "width": 397.48, "maxHeight": 560,
+      "type": { "label": [7, 9], "min": 6, "max": 10 }, "stroke": { "min": 0.4 },
+      "fonts": { "allow": ["sans", "serif", "mono"], "text": "live" },
+      "color": { "cvd": "require", "gray": "advise" }, "raster": { "dpi": 300 }, "title": "caption",
+      "styles": ["ml-paper-pastel", "journal-plain", "editorial-hairline", "textbook-line"],
+      "source": "https://neurips.cc/Conferences/2025/CallForPapers", "verified": "2026-11-22", "status": "house",
+      "caveat": "宽度取自官方 LaTeX 模板的版心（5.5 英寸）；字号是本 Skill 的建议值，会议没有硬性规定。"
+    },
+    "paper.icml.single": { "extends": "paper.neurips", "name": "ICML 单栏", "nameEn": "ICML single column", "width": 234, "caveat": "宽度取自模板栏宽（3.25 英寸）；字号为建议值。", "source": "https://icml.cc/Conferences/2025/AuthorInstructions" },
+    "paper.icml.double": { "extends": "paper.icml.single", "name": "ICML 通栏", "nameEn": "ICML full width", "width": 486 },
+    "paper.cvpr.single": { "extends": "paper.neurips", "name": "CVPR 单栏", "nameEn": "CVPR single column", "width": 234, "caveat": "宽度取自模板栏宽（3.25 英寸）；字号为建议值。", "source": "https://cvpr.thecvf.com/Conferences/2025/AuthorGuidelines" },
+    "paper.cvpr.double": { "extends": "paper.cvpr.single", "name": "CVPR 通栏", "nameEn": "CVPR full width", "width": 495 },
+    "paper.acl.single": { "extends": "paper.neurips", "name": "ACL 单栏", "nameEn": "ACL single column", "width": 218.27, "caveat": "宽度取自模板栏宽（7.7 厘米）；字号为建议值。", "source": "https://acl-org.github.io/ACLPUB/formatting.html" },
+    "paper.acl.double": { "extends": "paper.acl.single", "name": "ACL 通栏", "nameEn": "ACL full width", "width": 453.54 },
+    "thesis.cn": {
+      "name": "中文学位论文", "nameEn": "Chinese thesis", "group": "paper", "unit": "pt", "width": 425.2, "maxHeight": 600,
+      "type": { "label": [9, 10.5], "min": 7.5, "max": 12 }, "stroke": { "min": 0.5 },
+      "fonts": { "allow": ["sans", "serif", "mono"], "names": ["宋体", "黑体", "Times New Roman"], "text": "live" },
+      "color": { "cvd": "require", "gray": "require" }, "raster": { "dpi": 600 }, "title": "caption",
+      "styles": ["print-grayscale", "journal-plain", "ml-paper-pastel", "cn-thesis", "textbook-line"],
+      "source": "", "verified": "2026-11-22", "status": "house",
+      "caveat": "按 A4、左右各 30 mm 页边距估的版心宽度（150 mm）。各校模板不同，请用 --width 改成自己学校的版心。"
+    },
+    "grant.nsfc": {
+      "extends": "thesis.cn", "name": "国自然申请书", "nameEn": "NSFC proposal", "width": 413.86,
+      "caveat": "按 A4、Word 默认左右页边距 3.17 cm 估的版心宽度（146 mm）。正文模板没有规定图内字号，这里取小五到五号。"
+    },
+    "slide.16x9": {
+      "name": "幻灯片 16:9", "nameEn": "Slide 16:9", "group": "slide", "unit": "pt", "width": 864, "maxHeight": 400, "page": { "w": 960, "h": 540 },
+      "type": { "label": [18, 28], "min": 14, "max": 40 }, "stroke": { "min": 1 },
+      "fonts": { "allow": ["sans", "serif", "mono", "hand"], "text": "any" },
+      "color": { "cvd": "advise", "gray": "off" }, "raster": { "dpi": 144 }, "title": "caption",
+      "styles": ["editorial-hairline", "ml-paper-pastel", "sketch-marker", "whiteboard", "console-dark", "swiss-grid", "blueprint", "sticky-notes", "chalkboard"],
+      "source": "", "verified": "2026-11-22", "status": "house", "caveat": "页面 13.33 × 7.5 英寸；图占版心 12 × 5.56 英寸，上方留给页标题。"
+    },
+    "slide.4x3": { "extends": "slide.16x9", "name": "幻灯片 4:3", "nameEn": "Slide 4:3", "width": 640, "maxHeight": 400, "page": { "w": 720, "h": 540 } },
+    "doc.inline": {
+      "name": "文档内嵌图", "nameEn": "Inline document figure", "group": "doc", "unit": "px", "width": 720, "maxHeight": 1200,
+      "type": { "label": [13, 15], "min": 12, "max": 20 }, "stroke": { "min": 1 },
+      "fonts": { "allow": ["sans", "serif", "mono", "hand"], "text": "any" },
+      "color": { "cvd": "advise", "gray": "off" }, "raster": { "dpi": 192 }, "title": "caption",
+      "styles": ["editorial-hairline", "console-dark", "sketch-marker", "ml-paper-pastel", "notebook", "swiss-grid", "textbook-line", "pencil-draft", "blueprint"],
+      "source": "", "verified": "2026-11-22", "status": "house"
+    },
+    "doc.wide": { "extends": "doc.inline", "name": "文档通栏图", "nameEn": "Full-width document figure", "width": 1080, "type": { "label": [14, 16], "min": 12, "max": 22 } },
+    "doc.readme": { "extends": "doc.inline", "name": "GitHub README", "nameEn": "GitHub README", "width": 840, "caveat": "GitHub 正文栏约 846 px 宽，更宽的图会被缩小。" },
+    "social.xhs": {
+      "name": "小红书 3:4", "nameEn": "Xiaohongshu 3:4", "group": "social", "unit": "px", "canvas": { "w": 1080, "h": 1440 }, "width": 952, "maxHeight": 1312,
+      "type": { "label": [30, 46], "min": 26, "max": 64 }, "stroke": { "min": 2 },
+      "fonts": { "allow": ["sans", "serif", "mono", "hand"], "text": "any" },
+      "color": { "cvd": "advise", "gray": "off" }, "raster": { "dpi": 96 }, "title": "top",
+      "styles": ["sketch-marker", "notebook", "whiteboard", "editorial-hairline", "sticky-notes", "pencil-draft", "chalkboard"],
+      "source": "", "verified": "2026-11-22", "status": "house", "caveat": "按 1080 px 宽的图在手机上约 390 pt 宽换算，26 px 约等于 9.4 pt。"
+    },
+    "social.wechat": {
+      "name": "公众号正文图", "nameEn": "WeChat article", "group": "social", "unit": "px", "width": 1080, "maxHeight": 2400,
+      "type": { "label": [30, 40], "min": 26, "max": 56 }, "stroke": { "min": 2 },
+      "fonts": { "allow": ["sans", "serif", "mono", "hand"], "text": "any" },
+      "color": { "cvd": "advise", "gray": "off" }, "raster": { "dpi": 96 }, "title": "top",
+      "styles": ["sketch-marker", "editorial-hairline", "notebook", "whiteboard", "sticky-notes", "pencil-draft", "chalkboard"],
+      "source": "", "verified": "2026-11-22", "status": "house"
+    },
+    "social.wechat-cover": {
+      "name": "公众号封面 2.35:1", "nameEn": "WeChat cover 2.35:1", "group": "social", "unit": "px", "canvas": { "w": 900, "h": 383 }, "width": 820, "maxHeight": 320,
+      "type": { "label": [22, 34], "min": 18, "max": 48 }, "stroke": { "min": 1.5 },
+      "fonts": { "allow": ["sans", "serif", "mono", "hand"], "text": "any" },
+      "color": { "cvd": "advise", "gray": "off" }, "raster": { "dpi": 96 }, "title": "none",
+      "styles": ["sketch-marker", "whiteboard", "editorial-hairline", "chalkboard", "sticky-notes"],
+      "source": "", "verified": "2026-11-22", "status": "house"
+    }
+  }
+}

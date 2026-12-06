@@ -1,0 +1,56 @@
+{
+ "schema": 2,
+ "kind": "tree",
+ "title": "Payments org",
+ "nodes": [
+  {
+   "id": "root",
+   "label": "Payments"
+  },
+  {
+   "id": "core",
+   "label": "Core",
+   "parent": "root"
+  },
+  {
+   "id": "risk",
+   "label": "Risk",
+   "parent": "root"
+  },
+  {
+   "id": "ops",
+   "label": "Ops",
+   "parent": "root"
+  },
+  {
+   "id": "ledger",
+   "label": "Ledger",
+   "parent": "core"
+  },
+  {
+   "id": "gateway",
+   "label": "Gateway",
+   "parent": "core"
+  },
+  {
+   "id": "fraud",
+   "label": "Fraud",
+   "parent": "risk"
+  },
+  {
+   "id": "kyc",
+   "label": "KYC",
+   "parent": "risk"
+  },
+  {
+   "id": "oncall",
+   "label": "On-call",
+   "parent": "ops"
+  },
+  {
+   "id": "recon",
+   "label": "Reconciliation",
+   "parent": "ops"
+  }
+ ]
+}

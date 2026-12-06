@@ -1,0 +1,41 @@
+{
+ "schema": 2,
+ "kind": "quadrant",
+ "title": "Roadmap triage",
+ "xAxis": {
+  "label": "Effort",
+  "low": "Low",
+  "high": "High"
+ },
+ "yAxis": {
+  "label": "Impact",
+  "low": "Low",
+  "high": "High"
+ },
+ "items": [
+  {
+   "id": "sso",
+   "label": "SSO",
+   "effort": 0.3,
+   "impact": 0.8
+  },
+  {
+   "id": "search",
+   "label": "Search v2",
+   "effort": 0.7,
+   "impact": 0.85
+  },
+  {
+   "id": "dark",
+   "label": "Dark mode",
+   "effort": 0.2,
+   "impact": 0.3
+  },
+  {
+   "id": "rewrite",
+   "label": "Rewrite billing",
+   "effort": 0.9,
+   "impact": 0.35
+  }
+ ]
+}

@@ -43,12 +43,20 @@
 <br/><sub>Local knowledge retrieval</sub>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<a href="#figure-studio"><img src="./dist/imgs/figure-studio/kinds-sheet.png" alt="Figure Studio Skill" width="100%"></a>
+<br/><a href="#figure-studio"><strong>figure-studio</strong></a>
+<br/><sub>Diagrams as code, three deliverables</sub>
+</td>
+<td width="50%" valign="top"></td>
+</tr>
 </table>
 
 [![License: MIT](https://img.shields.io/github/license/ConardLi/garden-skills?style=flat-square&color=blue)](./LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/ConardLi/garden-skills?style=flat-square)](https://github.com/ConardLi/garden-skills/stargazers)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](#contributing)
-[![Skills count](https://img.shields.io/badge/skills-6-orange?style=flat-square)](#skills-gallery)
+[![Skills count](https://img.shields.io/badge/skills-7-orange?style=flat-square)](#skills-gallery)
 [![Spec](https://img.shields.io/badge/spec-SKILL.md-black?style=flat-square)](https://agentskills.io)
 
 [English](./README.md) · [中文文档](./README.zh-CN.md) · [日本語](./README.ja-JP.md)
@@ -341,6 +349,39 @@ Links: [README](./skills/kb-retriever/README.md) · [SKILL.md](./skills/kb-retri
 
 ---
 
+### [`figure-studio`](./skills/figure-studio)
+
+![Six of the fourteen diagram kinds](./dist/imgs/figure-studio/kinds-sheet.png)
+
+**Category:** Diagrams / Scientific Figures
+
+**Best for:** architecture and C4 diagrams drawn from a real code base, sequence diagrams, state machines, ER and class diagrams, incident timelines, trace waterfalls, paper method figures and roadmaps, and hand-drawn explainers.
+
+`figure-studio` treats diagrams as code. The agent writes one structure file with things, relations, groups and order, and no coordinates, colours or font sizes. The engine measures every label with the chosen style's own font widths, lays out, routes and checks the result against the destination, then delivers the same file three ways: an interactive HTML reader, a publication figure at its final size, and editable PPTX, draw.io or Excalidraw.
+
+Highlights:
+
+- **14 diagram kinds and 5 layout patterns**: architecture, C4, swimlane workflow, sequence, dataflow, state machine, ER, UML class, tree, mind map, timeline, trace waterfall, quadrant and multi-panel, plus `pipeline`, `layers`, `tree`, `cycle` and `compare` for method figures and roadmaps
+- **Interactive reader**: one self-contained HTML file with zoom and minimap, search, upstream and downstream tracing, route probing, C4 drill-down, style and dark-mode switching, and exports from the page
+- **Publication figures at final size**: 29 built-in mediums; gates check geometry, font size, contrast, colour-vision deficiency and greyscale, and fixed-size media re-solve the layout instead of shrinking it
+- **Exports stay editable**: native shapes with glued connectors in PPTX, `source` and `target` on draw.io edges, bound arrows in Excalidraw
+- **Verified source evidence**: `--repo-root` checks cited files and line ranges at the pinned commit; one failed check refuses the whole figure
+- **`fig diff` for changes**: elements are matched by `id`, never by position, and every added, removed, changed and moved element is listed
+- **17 styles and inline formulas**: science, hand-drawn and engineering families; `$...$` in any label is set as live SVG text
+
+<table>
+<tr>
+<td align="center" width="33%"><a href="./skills/figure-studio/README.md#three-deliverables-one-source"><img src="./dist/imgs/figure-studio/reader.png" alt="Interactive reader" /></a><br /><sub>Interactive reader</sub></td>
+<td align="center" width="33%"><a href="./skills/figure-studio/README.md#what-else-it-does"><img src="./dist/imgs/figure-studio/diff.png" alt="Diff" /></a><br /><sub>Diff</sub></td>
+<td align="center" width="33%"><a href="./skills/figure-studio/README.md#seventeen-styles"><img src="./dist/imgs/figure-studio/styles-sheet.png" alt="Styles" /></a><br /><sub>Styles</sub></td>
+</tr>
+</table>
+
+Links: [README](./skills/figure-studio/README.md) · [SKILL.md](./skills/figure-studio/SKILL.md) · <!-- DOWNLOAD:figure-studio:start -->_(no release yet — coming soon)_<!-- DOWNLOAD:figure-studio:end -->
+
+---
+
+
 ## Install
 
 There are five supported install paths. Pick the one that fits your stack:
@@ -416,6 +457,7 @@ more skills together:
 /plugin install image-generation-skills@garden-skills
 /plugin install motion-showreel-skills@garden-skills
 /plugin install beautiful-article-skills@garden-skills
+/plugin install figure-studio-skills@garden-skills
 ```
 
 Plugin packs are declared in [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json):
@@ -428,6 +470,7 @@ Plugin packs are declared in [`.claude-plugin/marketplace.json`](./.claude-plugi
 | `image-generation-skills` | `gpt-image-2` |
 | `motion-showreel-skills` | `motion-showreel` |
 | `beautiful-article-skills` | `beautiful-article` |
+| `figure-studio-skills` | `figure-studio` |
 
 ### Option C · Pinned `.zip` from Releases
 

@@ -1,0 +1,82 @@
+{
+ "schema": 2,
+ "kind": "erd",
+ "title": "Shop schema",
+ "tables": [
+  {
+   "id": "users",
+   "label": "users",
+   "domain": "identity",
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "pk": true
+    },
+    {
+     "name": "email",
+     "type": "text",
+     "unique": true
+    }
+   ]
+  },
+  {
+   "id": "orders",
+   "label": "orders",
+   "domain": "commerce",
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "pk": true
+    },
+    {
+     "name": "user_id",
+     "type": "uuid",
+     "ref": "users.id"
+    },
+    {
+     "name": "total",
+     "type": "numeric"
+    }
+   ]
+  },
+  {
+   "id": "items",
+   "label": "order_items",
+   "domain": "commerce",
+   "columns": [
+    {
+     "name": "order_id",
+     "type": "uuid",
+     "ref": "orders.id"
+    },
+    {
+     "name": "sku",
+     "type": "text",
+     "ref": "products.sku"
+    },
+    {
+     "name": "qty",
+     "type": "int"
+    }
+   ]
+  },
+  {
+   "id": "products",
+   "label": "products",
+   "domain": "catalog",
+   "columns": [
+    {
+     "name": "sku",
+     "type": "text",
+     "pk": true
+    },
+    {
+     "name": "name",
+     "type": "text"
+    }
+   ]
+  }
+ ]
+}

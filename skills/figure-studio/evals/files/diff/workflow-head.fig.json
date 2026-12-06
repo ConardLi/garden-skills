@@ -1,0 +1,107 @@
+{
+  "schema": 2,
+  "kind": "workflow",
+  "title": "Expense approval",
+  "lanes": [
+    {
+      "id": "emp",
+      "label": "Employee"
+    },
+    {
+      "id": "mgr",
+      "label": "Manager"
+    },
+    {
+      "id": "fin",
+      "label": "Finance"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "submit",
+      "lane": "emp",
+      "col": 0,
+      "label": "Submit claim",
+      "type": "start"
+    },
+    {
+      "id": "review",
+      "lane": "mgr",
+      "col": 1,
+      "label": "Manager review"
+    },
+    {
+      "id": "ok",
+      "lane": "mgr",
+      "col": 2,
+      "label": "Within budget?",
+      "type": "decision"
+    },
+    {
+      "id": "fix",
+      "lane": "emp",
+      "col": 2,
+      "label": "Fix receipts"
+    },
+    {
+      "id": "audit",
+      "lane": "fin",
+      "col": 3,
+      "label": "Audit > $1k"
+    },
+    {
+      "id": "pay",
+      "lane": "fin",
+      "col": 4,
+      "label": "Pay out"
+    },
+    {
+      "id": "done",
+      "lane": "fin",
+      "col": 5,
+      "label": "Closed",
+      "type": "end"
+    }
+  ],
+  "edges": [
+    [
+      "submit",
+      "review"
+    ],
+    [
+      "review",
+      "ok"
+    ],
+    {
+      "from": "ok",
+      "to": "audit",
+      "label": "yes"
+    },
+    [
+      "audit",
+      "pay"
+    ],
+    {
+      "from": "ok",
+      "to": "fix",
+      "label": "over budget"
+    },
+    {
+      "from": "fix",
+      "to": "review",
+      "kind": "feedback"
+    },
+    [
+      "pay",
+      "done"
+    ]
+  ],
+  "mainPath": [
+    "submit",
+    "review",
+    "ok",
+    "audit",
+    "pay",
+    "done"
+  ]
+}

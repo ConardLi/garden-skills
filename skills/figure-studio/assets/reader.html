@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>__TITLE__</title>
+<style>
+/*__FONT_FACES__*/
+/*__CSS__*/
+</style>
+</head>
+<body class="boot">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- 20 px grid, 1.5 px stroke. Shapes come from drafting tools. -->
+    <symbol id="i-search" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.25"/><path d="M12.4 12.4l4.1 4.1"/></symbol>
+    <symbol id="i-probe" viewBox="0 0 20 20"><circle cx="10" cy="3.6" r="1.4"/><path d="M9.3 5L5.2 16.6M10.7 5l4.1 11.6M6.6 12.6c2.2 1.3 4.6 1.3 6.8 0"/></symbol>
+    <symbol id="i-lens" viewBox="0 0 20 20"><circle cx="7.6" cy="8" r="4.2"/><circle cx="12.4" cy="8" r="4.2"/><circle cx="10" cy="12.2" r="4.2"/></symbol>
+    <symbol id="i-views" viewBox="0 0 20 20"><path d="M3.5 6.5h13v10h-13z"/><path d="M3.5 6.5V4h4.5l1 2.5M10 6.5l1-2.5h4.5v2.5"/></symbol>
+    <symbol id="i-adjust" viewBox="0 0 20 20"><rect x="6" y="6" width="8" height="8" rx=".5"/><path d="M2.5 6h2M6 2.5v2M15.5 6h2M14 2.5v2M2.5 14h2M6 15.5v2M15.5 14h2M14 15.5v2"/></symbol>
+    <symbol id="i-present" viewBox="0 0 20 20"><rect x="2.75" y="7" width="11.5" height="7" rx="1.5"/><circle cx="10.5" cy="10.5" r="1.9"/><path d="M14.25 9.2l3-1.5M14.25 11.8l3 1.5M5.5 14l-1 2.5M11.5 14l1 2.5"/></symbol>
+    <symbol id="i-export" viewBox="0 0 20 20"><path d="M3.5 12.5V16h13v-3.5"/><path d="M10 3.5v9M6.6 6.9L10 3.5l3.4 3.4"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 20 20"><path d="M5 10h10"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 20 20"><path d="M5 10h10M10 5v10"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 20 20"><path d="M3.5 7.5v-4h4M12.5 3.5h4v4M16.5 12.5v4h-4M7.5 16.5h-4v-4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 20 20"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 20 20"><path d="M11.5 3.5h5v5M16.5 3.5l-5.5 5.5M8.5 16.5h-5v-5M3.5 16.5L9 11"/></symbol>
+    <symbol id="i-collapse" viewBox="0 0 20 20"><path d="M16 9h-5V4M11 9l5.5-5.5M4 11h5v5M9 11l-5.5 5.5"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 20 20"><path d="M6 8l4 4 4-4"/></symbol>
+    <symbol id="i-left" viewBox="0 0 20 20"><path d="M12 5.5L7.5 10l4.5 4.5"/></symbol>
+    <symbol id="i-right" viewBox="0 0 20 20"><path d="M8 5.5l4.5 4.5L8 14.5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 20 20"><rect x="7" y="7" width="9.5" height="9.5" rx="1.5"/><path d="M13 7V4.5c0-.6-.4-1-1-1H4.5c-.6 0-1 .4-1 1V12c0 .6.4 1 1 1H7"/></symbol>
+    <symbol id="i-minimap" viewBox="0 0 20 20"><rect x="3" y="4.5" width="14" height="11" rx="1"/><rect x="9.5" y="8" width="5" height="4.5"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 20 20"><path d="M2.8 13.2L13.2 2.8l4 4L6.8 17.2z"/><path d="M6 10l1.6 1.6M8.4 7.6l1.2 1.2M10.8 5.2l1.6 1.6"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 20 20"><path d="M2.5 10s2.8-5 7.5-5 7.5 5 7.5 5-2.8 5-7.5 5-7.5-5-7.5-5z"/><circle cx="10" cy="10" r="2.3"/></symbol>
+    <symbol id="i-steps" viewBox="0 0 20 20"><circle cx="4.5" cy="14" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="15.5" cy="6" r="1.6"/><path d="M5.8 13l2.9-2.1M11.3 9.1l2.9-2.1"/></symbol>
+    <symbol id="i-page" viewBox="0 0 20 20"><path d="M5 2.75h10v14.5H5z"/><path d="M7.25 5.5h5.5v3.5h-5.5zM7.25 11h5.5M7.25 13.25h5.5"/></symbol>
+    <symbol id="i-back" viewBox="0 0 20 20"><path d="M7 5.5L3.5 9 7 12.5"/><path d="M3.5 9h8a5 5 0 010 10h-2" transform="translate(0 -2.5)"/></symbol>
+    <symbol id="i-play" viewBox="0 0 20 20"><path d="M6.5 4.5v11l9-5.5z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 20 20"><path d="M3.5 12.5V16h13v-3.5"/><path d="M10 3.5v9M6.6 9.1l3.4 3.4 3.4-3.4"/></symbol>
+    <symbol id="i-lamp" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 010 13z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-keys" viewBox="0 0 20 20"><rect x="2.5" y="5.5" width="15" height="9.5" rx="1.5"/><path d="M5.5 8.5h.01M8.5 8.5h.01M11.5 8.5h.01M14.5 8.5h.01M6.5 12h7"/></symbol>
+    <symbol id="i-source" viewBox="0 0 20 20"><path d="M7 6l-4 4 4 4M13 6l4 4-4 4M11 4.5l-2 11"/></symbol>
+    <symbol id="i-node" viewBox="0 0 20 20"><rect x="3.5" y="6" width="13" height="8" rx="2"/></symbol>
+    <symbol id="i-cmd" viewBox="0 0 20 20"><path d="M4 6.5l3.5 3.5L4 13.5M9.5 14h6.5"/></symbol>
+    <symbol id="i-proofmark" viewBox="0 0 20 20"><path d="M4 13.5c2.5-6 5-9 7-9 1.6 0 1.8 2.2.6 4.2-1.3 2.2-4 4.8-4 6.3 0 1.4 2.4 1 5.4-1.8"/></symbol>
+    <symbol id="i-warnmark" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 6.5v4.5M10 13.5v.01"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 20 20"><circle cx="4" cy="10" r="1.75"/><path d="M7.5 10h1.5M11.25 10h5.25M13.75 7.25L16.5 10l-2.75 2.75"/></symbol>
+    <symbol id="i-link" viewBox="0 0 20 20"><path d="M11 4h5v5M16 4l-7 7M14 11.5v4H4.5V6h4"/></symbol>
+
+    <!-- Colour-vision simulation (Machado et al. 2009, severity 1), linear RGB. -->
+    <filter id="cvd-gray" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/></filter>
+    <filter id="cvd-protan" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.152286 1.052583 -0.204868 0 0  0.114503 0.786281 0.099216 0 0  -0.003882 -0.048116 1.051998 0 0  0 0 0 1 0"/></filter>
+    <filter id="cvd-deutan" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0  0.280085 0.672501 0.047413 0 0  -0.011820 0.042940 0.968881 0 0  0 0 0 1 0"/></filter>
+    <filter id="cvd-tritan" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="1.255528 -0.076749 -0.178779 0 0  -0.078411 0.930809 0.147602 0 0  0.004733 0.691367 0.303900 0 0  0 0 0 1 0"/></filter>
+  </defs>
+</svg>
+
+<main id="table" aria-label="看样台" data-en-aria-label="Proofing table" tabindex="-1">
+  <div id="world"></div>
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <svg id="overlay" aria-hidden="true"></svg>
+  <div id="split-handle" aria-hidden="true"><svg class="i sm"><use href="#i-left"/></svg><svg class="i sm" style="margin-left:-6px"><use href="#i-right"/></svg></div>
+  <div class="split-tag" id="split-l"></div>
+  <div class="split-tag" id="split-r"></div>
+  <div id="canvas-focus" class="sr-only" tabindex="0" role="application" aria-roledescription="图" aria-label="图的节点。方向键沿连线移动，Enter 打开详情。" data-en-aria-roledescription="figure" data-en-aria-label="Figure nodes. Arrow keys move along edges; Enter opens details."></div>
+  <ol id="a11y-nodes" class="sr-only" aria-label="节点，按主线顺序" data-en-aria-label="Nodes, in main-path order"></ol>
+</main>
+
+<!-- Title block -->
+<header id="titleblock" class="float" aria-label="图框标题栏" data-en-aria-label="Title block">
+  <div class="tb-row"><button class="tb-up" id="tb-up" type="button" hidden aria-label="回到上一层" data-en-aria-label="Back up a level"><svg class="i sm"><use href="#i-left"/></svg><span id="tb-up-t"></span></button><div class="tb-name" id="tb-name"></div></div>
+  <div class="tb-cells">
+    <button class="tb-cell opt" id="tb-rev" type="button"></button>
+    <span class="tb-cell" id="tb-medium"></span>
+    <span class="tb-cell grow" id="tb-scale"></span>
+  </div>
+</header>
+<button id="cards-toggle" class="float" type="button" aria-expanded="false" aria-controls="cards-sheet"></button>
+<section id="cards-sheet" class="float" aria-label="这张图的结论" data-en-aria-label="Takeaways"></section>
+
+<!-- Command bar -->
+<button id="cmdbar" class="float" type="button" aria-label="搜索节点或输入命令" data-en-aria-label="Search nodes or type a command" aria-keyshortcuts="Meta+K /">
+  <svg class="i"><use href="#i-search"/></svg><span class="ph" data-en-text="Search nodes or type a command">搜索节点或输入命令</span><kbd id="cmd-kbd">⌘K</kbd>
+</button>
+
+<!-- Three primary actions: the only persistent buttons on the page -->
+<nav id="actions" class="float" aria-label="主操作" data-en-aria-label="Main actions">
+  <button class="btn" id="btn-adjust" type="button" aria-keyshortcuts="A" aria-expanded="false" aria-controls="panel"><svg class="i"><use href="#i-adjust"/></svg><span class="t" data-en-text="Adjust">调整</span></button>
+  <button class="btn" id="btn-present" type="button" aria-keyshortcuts="F"><svg class="i"><use href="#i-present"/></svg><span class="t" data-en-text="Present">演示</span></button>
+  <button class="btn" id="btn-export" type="button" aria-expanded="false" aria-controls="export"><svg class="i"><use href="#i-export"/></svg><span class="t" data-en-text="Export">导出</span></button>
+</nav>
+
+<!-- Scale bar -->
+<div id="scalebar" class="float" role="group" aria-label="比例尺" data-en-aria-label="Scale">
+  <button class="btn icon quiet zoomout" id="zoom-out" type="button" aria-label="缩小" data-en-aria-label="Zoom out"><svg class="i"><use href="#i-minus"/></svg></button>
+  <button class="readout" id="readout" type="button" aria-label="缩放读数，点按回到 100%" data-en-aria-label="Zoom; click for 100%"><span id="readout-main" class="roll"></span><span class="zoompct" id="readout-zoom"></span></button>
+  <button class="btn icon quiet zoomin" id="zoom-in" type="button" aria-label="放大" data-en-aria-label="Zoom in"><svg class="i"><use href="#i-plus"/></svg></button>
+  <button class="btn icon quiet" id="zoom-fit" type="button" aria-label="适应窗口" data-en-aria-label="Fit to window" aria-keyshortcuts="0"><svg class="i"><use href="#i-fit"/></svg></button>
+  <span class="ruler" id="ruler" aria-hidden="true"><svg width="60" height="10"><line x1="0" y1="2" x2="0" y2="9"/><line x1="0" y1="9" x2="40" y2="9"/><line x1="40" y1="2" x2="40" y2="9"/></svg><span id="ruler-t"></span></span>
+  <button id="quality-mark" type="button" aria-label="质量检查" data-en-aria-label="Checks"><svg class="i sm"><use href="#i-proofmark"/></svg><span id="quality-n"></span></button>
+</div>
+
+<!-- Views and tools -->
+<div id="viewbar" class="float" role="toolbar" aria-label="视角和工具" data-en-aria-label="Views and tools">
+  <div class="tabs" role="tablist" id="view-tabs" aria-label="视角" data-en-aria-label="Views"></div>
+  <button class="btn view-select" id="view-select" type="button" aria-haspopup="listbox"><svg class="i"><use href="#i-views"/></svg><span id="view-select-t">全景</span><svg class="i sm"><use href="#i-chev"/></svg></button>
+  <span class="sep" id="view-sep"></span>
+  <button class="btn tool" id="tool-probe" type="button" aria-pressed="false" aria-keyshortcuts="R" aria-label="路径探针" data-en-aria-label="Path probe"><svg class="i"><use href="#i-probe"/></svg><span class="t" data-en-text="Probe">探针</span></button>
+  <button class="btn tool" id="tool-lens" type="button" aria-pressed="false" aria-keyshortcuts="L" aria-label="角色透镜" data-en-aria-label="Role lens" aria-controls="lens-pop"><svg class="i"><use href="#i-lens"/></svg><span class="t" data-en-text="Lens">透镜</span></button>
+  <span class="sep" id="flow-sep"></span>
+  <!-- 连线流光: a display property, not a mode, so it sits apart from the exclusive views / probe / lens,
+       and it is drawn as a switch: the one blue line in the bar belongs to the active view or tool. -->
+  <button class="btn tool" id="tool-flow" type="button" role="switch" aria-checked="false" aria-keyshortcuts="M" aria-label="连线流光" title="连线流光（M）" data-en-aria-label="Edge flow" data-en-title="Edge flow (M)"><svg class="i"><use href="#i-flow"/></svg><span class="t" data-en-text="Flow">流光</span><span class="sw" aria-hidden="true"></span></button>
+</div>
+<div id="hint" class="float" role="status" aria-live="polite"></div>
+<div id="lens-pop" class="float" role="menu" aria-label="角色透镜" data-en-aria-label="Role lens"></div>
+
+<!-- Minimap -->
+<div id="minimap" class="float" aria-label="小地图" data-en-aria-label="Minimap">
+  <div class="mm-body" id="mm-body"><img id="mm-img" alt=""><div class="mm-view" id="mm-view"></div></div>
+  <div class="mm-head"><button class="btn icon quiet" id="mm-toggle" type="button" aria-expanded="false" aria-label="小地图" data-en-aria-label="Minimap"><svg class="i"><use href="#i-minimap"/></svg></button></div>
+</div>
+
+<div id="tip" class="float" role="tooltip"></div>
+
+<!-- Magnifier: node detail card -->
+<aside id="card" class="float open-able" role="dialog" aria-label="节点详情" data-en-aria-label="Node details" aria-modal="false">
+  <div class="drawer-grip"></div>
+  <div class="card-scroll" id="card-body"></div>
+  <div class="card-foot" id="card-foot"></div>
+</aside>
+
+<!-- Proofing panel -->
+<aside id="panel" class="float" role="dialog" aria-label="调整" data-en-aria-label="Adjust" aria-modal="false">
+  <div class="drawer-grip"></div>
+  <div class="panel-head"><h2 data-en-text="Adjust">调整</h2><button class="btn icon quiet" id="panel-close" type="button" aria-label="关闭调整" data-en-aria-label="Close adjust"><svg class="i"><use href="#i-close"/></svg></button></div>
+  <div class="panel-body" id="panel-body"></div>
+</aside>
+
+<!-- Export panel -->
+<aside id="export" class="float" role="dialog" aria-label="导出" data-en-aria-label="Export" aria-modal="false">
+  <div class="drawer-grip"></div>
+  <div class="panel-head"><h2 data-en-text="Export">导出</h2><button class="btn icon quiet" id="export-close" type="button" aria-label="关闭导出" data-en-aria-label="Close export"><svg class="i"><use href="#i-close"/></svg></button></div>
+  <div class="xhead" id="export-head"></div>
+  <div class="xrows" id="export-rows"></div>
+</aside>
+
+<!-- Command palette -->
+<div id="palette-scrim"></div>
+<div id="palette" class="float lifted" role="dialog" aria-label="命令面板" data-en-aria-label="Command palette" aria-modal="true">
+  <div class="pin"><svg class="i"><use href="#i-search"/></svg><input id="pal-input" type="text" autocomplete="off" spellcheck="false" placeholder="搜索节点、源码、视角、画风、版面或操作" data-en-placeholder="Search nodes, source, views, styles, formats or actions" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list"><kbd>Esc</kbd></div>
+  <div class="pbody"><div class="plist" id="pal-list" role="listbox" aria-label="结果" data-en-aria-label="Results"></div><div class="pprev" id="pal-prev"></div></div>
+  <div class="pfoot"><span><kbd>↑</kbd> <kbd>↓</kbd> <span data-en-text="Select and preview">选择并预览</span></span><span><kbd>Enter</kbd> <span data-en-text="Run">执行</span></span><span><kbd>Esc</kbd> <span data-en-text="Close">关闭</span></span></div>
+</div>
+
+<!-- Large-figure confirm -->
+<div id="confirm" class="float dialog lifted" role="alertdialog" aria-modal="true" aria-labelledby="confirm-t" aria-describedby="confirm-d">
+  <h2 id="confirm-t" data-en-text="Re-lay out this figure">重排这张图</h2>
+  <p id="confirm-d"></p>
+  <div class="row"><button class="btn solid" id="confirm-no" type="button" data-en-text="Cancel">取消</button><button class="btn primary" id="confirm-yes" type="button" data-en-text="Re-lay out">重排</button></div>
+</div>
+
+<!-- Shortcuts -->
+<div id="keys" class="float dialog lifted" role="dialog" aria-modal="true" aria-labelledby="keys-t">
+  <div style="display:flex;align-items:center"><h2 id="keys-t" style="flex:1" data-en-text="Keyboard shortcuts">快捷键</h2><button class="btn icon quiet" id="keys-close" type="button" aria-label="关闭快捷键一览" data-en-aria-label="Close shortcuts"><svg class="i"><use href="#i-close"/></svg></button></div>
+  <dl id="keys-list"></dl>
+</div>
+
+<!-- Present mode: a minimal bar that appears at the top edge -->
+<div id="present-bar" class="float keep-in-present" role="toolbar" aria-label="演示" data-en-aria-label="Presentation">
+  <button class="btn icon" id="pr-prev" type="button" aria-label="上一个视角" data-en-aria-label="Previous view"><svg class="i"><use href="#i-left"/></svg></button>
+  <span class="vl" id="pr-view"></span>
+  <button class="btn icon" id="pr-next" type="button" aria-label="下一个视角" data-en-aria-label="Next view"><svg class="i"><use href="#i-right"/></svg></button>
+  <span class="sep"></span>
+  <button class="btn" id="pr-play" type="button" aria-keyshortcuts="P"><svg class="i"><use href="#i-play"/></svg><span data-en-text="Play data flow">播放数据流向</span></button>
+  <button class="btn" id="pr-exit" type="button"><svg class="i"><use href="#i-close"/></svg><span data-en-text="Exit">退出演示</span></button>
+</div>
+
+<div id="toasts" role="status" aria-live="polite"></div>
+<div id="live" class="sr-only" aria-live="polite"></div>
+
+
+<!--__RUNTIME__-->
+<!--__ENGINE__-->
+<script id="fs-reader-data" type="application/json">__READER_DATA__</script>
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>

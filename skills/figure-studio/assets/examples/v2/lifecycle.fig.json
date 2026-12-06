@@ -1,0 +1,76 @@
+{
+ "schema": 2,
+ "kind": "lifecycle",
+ "title": "Document review",
+ "states": [
+  {
+   "id": "start",
+   "label": "Start",
+   "type": "start"
+  },
+  {
+   "id": "draft",
+   "label": "Draft"
+  },
+  {
+   "id": "review",
+   "label": "In review",
+   "note": "two reviewers"
+  },
+  {
+   "id": "check",
+   "label": "Approved?",
+   "type": "decision"
+  },
+  {
+   "id": "published",
+   "label": "Published",
+   "type": "success"
+  },
+  {
+   "id": "rejected",
+   "label": "Rejected",
+   "type": "failure"
+  },
+  {
+   "id": "archived",
+   "label": "Archived",
+   "type": "terminal"
+  }
+ ],
+ "transitions": [
+  [
+   "start",
+   "draft"
+  ],
+  [
+   "draft",
+   "review",
+   "submit"
+  ],
+  [
+   "review",
+   "check"
+  ],
+  [
+   "check",
+   "published",
+   "yes"
+  ],
+  [
+   "check",
+   "rejected",
+   "no"
+  ],
+  [
+   "rejected",
+   "draft",
+   "revise"
+  ],
+  [
+   "published",
+   "archived",
+   "expire"
+  ]
+ ]
+}

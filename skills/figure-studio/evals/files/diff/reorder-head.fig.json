@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "title": "检索增强生成的方法总览",
+  "pattern": "pipeline",
+  "flow": "right",
+  "nodes": [
+    {
+      "id": "a",
+      "kind": "data",
+      "label": "带引用的回答"
+    },
+    {
+      "id": "llm",
+      "kind": "module",
+      "label": "生成模型",
+      "glyph": "stack"
+    },
+    {
+      "id": "rr",
+      "kind": "module",
+      "label": "重排器",
+      "state": "trainable",
+      "focal": true
+    },
+    {
+      "id": "idx",
+      "kind": "store",
+      "label": "向量索引",
+      "note": "1.2 亿条"
+    },
+    {
+      "id": "enc",
+      "kind": "module",
+      "label": "查询编码器",
+      "state": "frozen"
+    },
+    {
+      "id": "q",
+      "kind": "data",
+      "label": "用户问题"
+    }
+  ],
+  "edges": [
+    [
+      "q",
+      "enc"
+    ],
+    [
+      "enc",
+      "idx",
+      "向量"
+    ],
+    [
+      "idx",
+      "rr",
+      "Top-100"
+    ],
+    [
+      "rr",
+      "llm",
+      "Top-5"
+    ],
+    [
+      "llm",
+      "a"
+    ],
+    {
+      "from": "q",
+      "to": "llm",
+      "kind": "skip",
+      "label": "原问题"
+    }
+  ],
+  "groups": [
+    {
+      "id": "retr",
+      "label": "检索阶段",
+      "members": [
+        "enc",
+        "idx",
+        "rr"
+      ]
+    },
+    {
+      "id": "gen",
+      "label": "生成阶段",
+      "members": [
+        "llm"
+      ]
+    }
+  ],
+  "mainPath": [
+    "q",
+    "enc",
+    "idx",
+    "rr",
+    "llm",
+    "a"
+  ],
+  "notes": [
+    {
+      "at": "rr",
+      "text": "本文贡献",
+      "kind": "callout"
+    }
+  ]
+}

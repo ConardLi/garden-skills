@@ -1,0 +1,13 @@
+stateDiagram-v2
+    [*] --> Created
+    Created --> Paid : payment ok
+    Created --> Cancelled : timeout 30m
+    Paid --> Shipped : picked
+    Paid --> Refunding : refund requested
+    Shipped --> Delivered : signed
+    Delivered --> Completed : 7 days
+    Delivered --> Refunding : return approved
+    Refunding --> Refunded : money back
+    Completed --> [*]
+    Cancelled --> [*]
+    Refunded --> [*]

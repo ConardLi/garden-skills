@@ -1,0 +1,44 @@
+{
+ "date": "2026-11-29",
+ "node": "v22.22.0",
+ "cpu": "Apple M4 Pro",
+ "style": "console-dark",
+ "medium": "web.interactive",
+ "switchTo": "editorial-hairline@web.interactive",
+ "rows": [
+  {
+   "nodes": 40,
+   "edges": 53,
+   "produceMs": 1810,
+   "buildMs": 70,
+   "htmlKB": 886,
+   "browseOnlyKB": 527,
+   "openMs": 112,
+   "drawn": true,
+   "openLongestTaskMs": 0,
+   "switchMs": 783,
+   "workerSolveMs": 742,
+   "switchLongestTaskMs": 0,
+   "switchWorstFrameGapMs": 27,
+   "panZoomFps": 60,
+   "panZoomP95FrameMs": 18
+  },
+  {
+   "nodes": 100,
+   "edges": 132,
+   "produceMs": 16022,
+   "buildMs": 62,
+   "htmlKB": 1392,
+   "browseOnlyKB": 1032,
+   "openMs": 142,
+   "drawn": true,
+   "openLongestTaskMs": 54,
+   "switchMs": 8990,
+   "workerSolveMs": 8937,
+   "switchLongestTaskMs": 0,
+   "switchWorstFrameGapMs": 29,
+   "panZoomFps": 61,
+   "panZoomP95FrameMs": 18
+  }
+ ]
+}

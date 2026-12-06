@@ -1,0 +1,580 @@
+{
+ "schema": 2,
+ "kind": "architecture",
+ "lang": "zh-CN",
+ "title": "算法数据平台架构",
+ "subtitle": "特征生产、模型管理、算法下发、线上推理全链路闭环",
+ "caption": "实线为同步调用，点线为消息与异步写入。上下游与路径只沿图上声明的连线计算，不代表线上真实调用链。",
+ "boundaries": [
+  {
+   "id": "online",
+   "type": "zone",
+   "label": "线上业务服务",
+   "members": [
+    "biz",
+    "bizdb",
+    "agent"
+   ]
+  },
+  {
+   "id": "agent",
+   "type": "group",
+   "label": "平台-AgentJar",
+   "members": [
+    "boot",
+    "run"
+   ]
+  },
+  {
+   "id": "boot",
+   "type": "group",
+   "label": "启动过程",
+   "arrange": "row",
+   "members": [
+    "b_start",
+    "b_scan",
+    "b_model",
+    "b_rule"
+   ]
+  },
+  {
+   "id": "run",
+   "type": "group",
+   "label": "运行过程",
+   "arrange": "row",
+   "members": [
+    "r_route",
+    "r_feat",
+    "r_algo",
+    "r_result"
+   ]
+  },
+  {
+   "id": "ctrl",
+   "type": "zone",
+   "label": "算法管理平台",
+   "members": [
+    "m_model",
+    "m_feat",
+    "m_algo"
+   ]
+  },
+  {
+   "id": "store",
+   "type": "zone",
+   "label": "特征服务存储与中间服务",
+   "members": [
+    "aos",
+    "mos",
+    "ffs",
+    "replay",
+    "redis",
+    "hbase"
+   ]
+  },
+  {
+   "id": "rt",
+   "type": "zone",
+   "label": "实时计算链路",
+   "members": [
+    "storm",
+    "memtab"
+   ]
+  },
+  {
+   "id": "storm",
+   "type": "group",
+   "label": "Storm-特征",
+   "arrange": "grid",
+   "cols": 4,
+   "members": [
+    "s_kafka",
+    "s_binlog",
+    "s_count",
+    "s_cache",
+    "s_index",
+    "s_prop",
+    "s_msg"
+   ]
+  },
+  {
+   "id": "fsvc",
+   "type": "zone",
+   "label": "特征计算服务",
+   "members": [
+    "rfcs",
+    "fas"
+   ]
+  },
+  {
+   "id": "offline",
+   "type": "zone",
+   "label": "离线计算链路",
+   "members": [
+    "hive",
+    "spark_f",
+    "spark_m",
+    "hdfs"
+   ]
+  },
+  {
+   "id": "base",
+   "type": "zone",
+   "label": "底层数据流总线与监控",
+   "members": [
+    "bus",
+    "monitor"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "biz",
+   "label": "业务端",
+   "role": "client"
+  },
+  {
+   "id": "bizdb",
+   "label": "业务库",
+   "role": "database"
+  },
+  {
+   "id": "b_start",
+   "label": "服务启动",
+   "role": "service"
+  },
+  {
+   "id": "b_scan",
+   "label": "代码扫描",
+   "role": "service"
+  },
+  {
+   "id": "b_model",
+   "label": "模型加载",
+   "role": "service"
+  },
+  {
+   "id": "b_rule",
+   "label": "版本规则加载",
+   "role": "service"
+  },
+  {
+   "id": "r_route",
+   "label": "版本路由",
+   "role": "decision",
+   "note": "按流量属性",
+   "focal": true
+  },
+  {
+   "id": "r_feat",
+   "label": "获取特征",
+   "role": "service"
+  },
+  {
+   "id": "r_algo",
+   "label": "调用算法",
+   "role": "model"
+  },
+  {
+   "id": "r_result",
+   "label": "返回推理结果",
+   "role": "service"
+  },
+  {
+   "id": "m_model",
+   "label": "模型管理",
+   "role": "service",
+   "note": "PMML · 自定义 ZIP"
+  },
+  {
+   "id": "m_feat",
+   "label": "特征管理",
+   "role": "service",
+   "note": "实时计算 · 离线聚合"
+  },
+  {
+   "id": "m_algo",
+   "label": "算法管理",
+   "role": "service",
+   "note": "资源 · 结点状态 · 版本"
+  },
+  {
+   "id": "aos",
+   "label": "AOS 算法版本",
+   "role": "service",
+   "focal": true
+  },
+  {
+   "id": "mos",
+   "label": "MOS 模型管理",
+   "role": "service"
+  },
+  {
+   "id": "ffs",
+   "label": "FFS 特征门户",
+   "role": "service",
+   "note": "特征查询 · 版本特征"
+  },
+  {
+   "id": "replay",
+   "label": "回放服务",
+   "role": "service"
+  },
+  {
+   "id": "redis",
+   "label": "Redis 特征库",
+   "role": "cache",
+   "brand": "redis"
+  },
+  {
+   "id": "hbase",
+   "label": "Hbase 回放库",
+   "role": "database",
+   "note": "特征回放 · 问题复现"
+  },
+  {
+   "id": "third",
+   "label": "第三方服务",
+   "role": "external"
+  },
+  {
+   "id": "s_kafka",
+   "label": "kafka",
+   "role": "processor"
+  },
+  {
+   "id": "s_binlog",
+   "label": "binlog",
+   "role": "processor"
+  },
+  {
+   "id": "s_count",
+   "label": "count 统计",
+   "role": "processor"
+  },
+  {
+   "id": "s_cache",
+   "label": "cache 缓存",
+   "role": "processor"
+  },
+  {
+   "id": "s_index",
+   "label": "index 索引",
+   "role": "processor"
+  },
+  {
+   "id": "s_prop",
+   "label": "prop 属性",
+   "role": "processor"
+  },
+  {
+   "id": "s_msg",
+   "label": "msg 消息",
+   "role": "processor"
+  },
+  {
+   "id": "memtab",
+   "label": "Redis 中间内存表",
+   "role": "cache",
+   "brand": "redis"
+  },
+  {
+   "id": "rfcs",
+   "label": "RFCS 特征计算分片",
+   "role": "processor",
+   "note": "内存库 · SQL 实时计算"
+  },
+  {
+   "id": "fas",
+   "label": "FAS 特征管理",
+   "role": "service",
+   "note": "实时 / 离线特征"
+  },
+  {
+   "id": "hive",
+   "label": "Hive 数据仓库",
+   "role": "database"
+  },
+  {
+   "id": "spark_f",
+   "label": "Spark-特征",
+   "role": "processor",
+   "brand": "apache-spark",
+   "note": "抽取 · 聚合 · PB 压缩 · 限速"
+  },
+  {
+   "id": "spark_m",
+   "label": "Spark-模型",
+   "role": "processor",
+   "brand": "apache-spark",
+   "note": "模型训练"
+  },
+  {
+   "id": "hdfs",
+   "label": "HDFS 模型库",
+   "role": "storage"
+  },
+  {
+   "id": "bus",
+   "label": "实时数据总线",
+   "role": "bus"
+  },
+  {
+   "id": "monitor",
+   "label": "特征&模型监控",
+   "role": "observability"
+  }
+ ],
+ "connections": [
+  [
+   "b_start",
+   "b_scan"
+  ],
+  [
+   "b_scan",
+   "b_model"
+  ],
+  [
+   "b_model",
+   "b_rule"
+  ],
+  [
+   "r_route",
+   "r_feat"
+  ],
+  [
+   "r_feat",
+   "r_algo"
+  ],
+  [
+   "r_algo",
+   "r_result"
+  ],
+  {
+   "from": "biz",
+   "to": "r_route",
+   "label": "流量",
+   "kind": "emphasis"
+  },
+  {
+   "from": "r_result",
+   "to": "biz",
+   "label": "推理结果",
+   "kind": "return"
+  },
+  {
+   "from": "aos",
+   "to": "b_rule",
+   "label": "版本下发"
+  },
+  {
+   "from": "mos",
+   "to": "b_model",
+   "label": "模型数据"
+  },
+  {
+   "from": "mos",
+   "to": "r_route",
+   "label": "版本路由配置"
+  },
+  {
+   "from": "ffs",
+   "to": "r_feat",
+   "label": "版本特征"
+  },
+  {
+   "from": "run",
+   "to": "mos",
+   "label": "过程数据回传",
+   "kind": "async"
+  },
+  {
+   "from": "biz",
+   "to": "bus",
+   "label": "Kafka 通道1",
+   "kind": "async"
+  },
+  {
+   "from": "bizdb",
+   "to": "hive",
+   "label": "通道2 同步",
+   "kind": "async"
+  },
+  {
+   "from": "online",
+   "to": "hive",
+   "label": "通道3 同步",
+   "kind": "async"
+  },
+  {
+   "from": "m_algo",
+   "to": "aos",
+   "label": "算法管理接口"
+  },
+  {
+   "from": "m_model",
+   "to": "aos",
+   "label": "模型管理接口"
+  },
+  {
+   "from": "m_model",
+   "to": "mos",
+   "label": "模型下发"
+  },
+  {
+   "from": "m_model",
+   "to": "redis",
+   "label": "httpsfs 刷新模型"
+  },
+  {
+   "from": "third",
+   "to": "redis",
+   "label": "实时特征"
+  },
+  {
+   "from": "ffs",
+   "to": "hbase",
+   "label": "回放读写"
+  },
+  {
+   "from": "replay",
+   "to": "hbase",
+   "label": "回放"
+  },
+  {
+   "from": "ffs",
+   "to": "replay"
+  },
+  {
+   "from": "bus",
+   "to": "storm",
+   "label": "消息",
+   "kind": "async"
+  },
+  {
+   "from": "storm",
+   "to": "memtab",
+   "label": "实时特征"
+  },
+  {
+   "from": "memtab",
+   "to": "rfcs",
+   "label": "映射 · 索引 · 消息驱动"
+  },
+  {
+   "from": "rfcs",
+   "to": "redis",
+   "label": "实时特征",
+   "kind": "emphasis"
+  },
+  {
+   "from": "fas",
+   "to": "spark_f",
+   "label": "特征组描述"
+  },
+  {
+   "from": "spark_f",
+   "to": "fas",
+   "label": "特征组产出",
+   "kind": "feedback"
+  },
+  {
+   "from": "hive",
+   "to": "spark_f",
+   "label": "离线数据"
+  },
+  {
+   "from": "hive",
+   "to": "spark_m",
+   "label": "离线数据"
+  },
+  {
+   "from": "spark_m",
+   "to": "hdfs",
+   "label": "模型入库"
+  },
+  {
+   "from": "hdfs",
+   "to": "monitor",
+   "kind": "async"
+  },
+  {
+   "from": "fas",
+   "to": "monitor",
+   "kind": "async"
+  },
+  {
+   "from": "rfcs",
+   "to": "monitor",
+   "kind": "async"
+  },
+  {
+   "from": "agent",
+   "to": "aos",
+   "label": "状态 · 版本上报",
+   "kind": "async"
+  }
+ ],
+ "mainPath": [
+  "biz",
+  "r_route",
+  "r_feat",
+  "r_algo",
+  "r_result"
+ ],
+ "views": [
+  {
+   "id": "v_offline",
+   "label": "离线侧",
+   "focus": [
+    "hive",
+    "spark_f",
+    "spark_m",
+    "hdfs",
+    "fas",
+    "bizdb"
+   ]
+  },
+  {
+   "id": "v_realtime",
+   "label": "实时侧",
+   "focus": [
+    "biz",
+    "bus",
+    "storm",
+    "memtab",
+    "rfcs",
+    "fas",
+    "redis"
+   ]
+  },
+  {
+   "id": "v_control",
+   "label": "管控侧",
+   "focus": [
+    "m_model",
+    "m_feat",
+    "m_algo",
+    "aos",
+    "mos",
+    "ffs",
+    "b_model",
+    "b_rule",
+    "r_route",
+    "r_feat",
+    "r_algo"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "title": "链路总览",
+   "items": [
+    "离线侧：Hive 仓库 → Spark-特征 / Spark-模型 → 特征入库、模型入库（HDFS）",
+    "实时侧：业务消息 / 业务库 → 实时总线 → Storm 实时特征 → Redis 中间内存表 → RFCS / FAS → 线上 Redis 特征库",
+    "管控侧：算法管理平台 → AOS / MOS → 业务 AgentJar，完成版本下发、模型下发、特征获取、算法推理",
+    "特征&模型监控贯穿全链路，覆盖 HDFS 模型库、FAS、RFCS"
+   ]
+  }
+ ]
+}

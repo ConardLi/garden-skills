@@ -1,0 +1,108 @@
+{
+ "schema": 2,
+ "kind": "sequence",
+ "title": "Checkout",
+ "participants": [
+  {
+   "id": "u",
+   "label": "Shopper",
+   "role": "user"
+  },
+  {
+   "id": "w",
+   "label": "Web app",
+   "role": "frontend"
+  },
+  {
+   "id": "a",
+   "label": "API"
+  },
+  {
+   "id": "p",
+   "label": "Payments",
+   "role": "external"
+  }
+ ],
+ "messages": [
+  {
+   "from": "u",
+   "to": "w",
+   "label": "Place order"
+  },
+  {
+   "from": "w",
+   "to": "a",
+   "label": "POST /orders",
+   "activate": true
+  },
+  {
+   "from": "a",
+   "to": "p",
+   "label": "charge(card)"
+  },
+  {
+   "fragment": "alt",
+   "branches": [
+    {
+     "guard": "approved",
+     "events": [
+      {
+       "from": "p",
+       "to": "a",
+       "label": "ok",
+       "kind": "return"
+      },
+      {
+       "from": "a",
+       "to": "w",
+       "label": "order.created",
+       "kind": "async"
+      }
+     ]
+    },
+    {
+     "guard": "declined",
+     "events": [
+      {
+       "from": "p",
+       "to": "a",
+       "label": "declined",
+       "kind": "return"
+      },
+      {
+       "note": "retry once",
+       "over": [
+        "a",
+        "p"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fragment": "loop",
+   "guard": "every 5 s",
+   "events": [
+    {
+     "from": "w",
+     "to": "a",
+     "label": "poll status"
+    }
+   ]
+  },
+  {
+   "from": "a",
+   "to": "w",
+   "label": "201 Created",
+   "kind": "return",
+   "deactivate": true
+  },
+  {
+   "from": "w",
+   "to": "u",
+   "label": "Confirmation",
+   "kind": "return"
+  }
+ ]
+}

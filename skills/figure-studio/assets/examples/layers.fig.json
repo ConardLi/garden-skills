@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "title": "技术路线图",
+  "pattern": "layers",
+  "nodes": [
+    { "id": "p", "kind": "data", "label": "科学问题：长文档问答中的证据定位" },
+    { "id": "c1", "label": "研究内容一", "note": "证据检索机理" },
+    { "id": "c2", "label": "研究内容二", "note": "多粒度重排模型" },
+    { "id": "c3", "label": "研究内容三", "note": "可验证生成" },
+    { "id": "t1", "kind": "module", "label": "稠密检索" },
+    { "id": "t2", "kind": "module", "label": "对比学习" },
+    { "id": "t3", "kind": "module", "label": "交叉编码重排", "focal": true },
+    { "id": "t4", "kind": "module", "label": "引用约束解码" },
+    { "id": "o1", "kind": "artifact", "label": "开源评测基准" },
+    { "id": "o2", "kind": "artifact", "label": "原型系统" }
+  ],
+  "edges": [["p", "content"], ["content", "tech"], ["tech", "out"]],
+  "groups": [
+    { "id": "content", "label": "研究内容", "members": ["c1", "c2", "c3"] },
+    { "id": "tech", "label": "关键技术", "members": ["t1", "t2", "t3", "t4"] },
+    { "id": "out", "label": "预期成果", "members": ["o1", "o2"] }
+  ]
+}

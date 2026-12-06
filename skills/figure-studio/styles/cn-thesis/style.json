@@ -1,0 +1,37 @@
+{
+  "id": "cn-thesis",
+  "name": "学位论文·宋黑",
+  "nameEn": "Chinese thesis",
+  "extends": "print-grayscale",
+  "family": "science",
+  "metrics": { "node": { "padX": 12, "padY": 8, "radius": 4, "maxTextW": 124 }, "group": { "pad": 12, "titleGap": 6, "radius": 0 }, "arrow": { "len": 7.5, "w": 5.4 } },
+  "type": {
+    "label": { "font": "song", "size": 13, "weight": 400 },
+    "note": { "font": "song", "size": 10.5 },
+    "edge": { "font": "song", "size": 10.5 },
+    "group": { "font": "hei", "size": 11.5, "weight": 700 },
+    "title": { "font": "hei", "size": 15, "weight": 700 },
+    "callout": { "font": "song", "size": 10.5 }
+  },
+  "fonts": {
+    "song": {
+      "class": "serif", "metrics": "serif", "mode": "live", "generic": "serif",
+      "stack": ["Times New Roman", "Times", "Liberation Serif", "Tinos"],
+      "cjk": ["SimSun", "宋体", "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC"]
+    },
+    "hei": {
+      "class": "sans", "metrics": "sans", "mode": "live", "generic": "sans-serif",
+      "stack": ["Arial", "Helvetica", "Liberation Sans", "Arimo"],
+      "cjk": ["SimHei", "黑体", "Heiti SC", "STHeiti", "Noto Sans CJK SC", "Source Han Sans SC"]
+    }
+  },
+  "fill": { "mode": "pattern", "gap": 5, "weight": 0.45 },
+  "node": { "focalWidth": 2.2, "externalDash": [4, 2.4], "plate": true },
+  "edge": { "geometry": "orthogonal", "radius": 0, "head": "triangle", "width": 0.9, "label": "on" },
+  "group": { "fill": "none", "stroke": "solid", "width": 0.8, "title": "inside" },
+  "color": {
+    "patterns": { "module": "tone-1", "data": "none", "store": "grid", "actor": "dots", "decision": "none", "event": "tone-2", "external": "none", "operator": "none", "artifact": "diag" },
+    "focal": { "anchor": "gray", "mode": "stroke", "fill": "#e2e2e2", "stroke": "#000000" },
+    "group": { "fill": "paper", "stroke": "#000000", "text": "ink" }
+  }
+}

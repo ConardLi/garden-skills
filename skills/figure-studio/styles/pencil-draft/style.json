@@ -1,0 +1,29 @@
+{
+  "id": "pencil-draft",
+  "name": "铅笔草稿",
+  "nameEn": "Pencil draft",
+  "extends": "_base-hand",
+  "family": "hand",
+  "metrics": { "node": { "radius": 3 }, "gap": 54 },
+  "pen": { "tool": "pencil", "width": 1.15, "roughness": 1.15, "bowing": 0.8, "overshoot": 3, "passes": 3 },
+  "fill": { "mode": "hachure", "gap": 4.2, "angle": -50, "weight": 0.6 },
+  "shape": { "module": "rect", "data": "parallelogram", "store": "cylinder", "decision": "diamond", "actor": "pill", "event": "ellipse", "artifact": "doc" },
+  "node": { "focalWidth": 1.4, "externalDash": [6, 5] },
+  "edge": { "geometry": "curved", "head": "open", "width": 1.15, "label": "above" },
+  "group": { "fill": "none", "stroke": "dashed", "dash": [6, 5], "width": 1, "title": "inside" },
+  "color": {
+    "paper": "#faf8f2", "ink": "#353535", "muted": "#5a5a5a", "line": "#3f3f3f",
+    "palette": "oklch",
+    "roles": {
+      "module": "none", "data": "#a9a9a9", "store": "#8e8e8e", "actor": "#b4b4b4", "decision": "#9d9d9d",
+      "event": "#b9b9b9", "external": "none", "operator": "none", "artifact": "#a9a9a9"
+    },
+    "node": { "fill": { "keep": true }, "stroke": "ink", "text": "ink" },
+    "focal": { "anchor": "#c4453a", "mode": "both", "fill": "#e59a91", "stroke": "#c4453a" },
+    "states": { "trainable": "#c4453a", "frozen": "#3f6f9f", "error": "#c4453a", "active": "#3f7f52" },
+    "groups": ["gray"],
+    "group": { "fill": "paper", "stroke": "#7a7a7a", "text": "#4a4a4a" },
+    "maxHues": 2
+  },
+  "limits": { "maxDisplacement": 3, "tipTolerance": 2.2 }
+}

@@ -1,0 +1,73 @@
+{
+ "schema": 2,
+ "kind": "multipanel",
+ "title": "Method overview",
+ "panels": [
+  {
+   "label": "Training",
+   "figure": {
+    "schema": 2,
+    "kind": "pipeline",
+    "nodes": [
+     {
+      "id": "data",
+      "label": "Dataset",
+      "kind": "data"
+     },
+     {
+      "id": "model",
+      "label": "Model"
+     },
+     {
+      "id": "loss",
+      "label": "Loss",
+      "kind": "operator"
+     }
+    ],
+    "edges": [
+     [
+      "data",
+      "model"
+     ],
+     [
+      "model",
+      "loss"
+     ]
+    ]
+   }
+  },
+  {
+   "label": "Inference",
+   "figure": {
+    "schema": 2,
+    "kind": "pipeline",
+    "nodes": [
+     {
+      "id": "q",
+      "label": "Query",
+      "kind": "data"
+     },
+     {
+      "id": "m2",
+      "label": "Model"
+     },
+     {
+      "id": "ans",
+      "label": "Answer",
+      "kind": "artifact"
+     }
+    ],
+    "edges": [
+     [
+      "q",
+      "m2"
+     ],
+     [
+      "m2",
+      "ans"
+     ]
+    ]
+   }
+  }
+ ]
+}

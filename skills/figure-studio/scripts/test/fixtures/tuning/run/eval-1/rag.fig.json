@@ -1,0 +1,4 @@
+{ "schema": 1, "pattern": "pipeline", "title": "RAG",
+  "nodes": [ { "id": "q", "kind": "data", "label": "Question" }, { "id": "enc", "kind": "module", "label": "Encoder", "state": "frozen" }, { "id": "idx", "kind": "store", "label": "Index" },
+    { "id": "rr", "kind": "module", "label": "Reranker", "state": "trainable", "focal": true }, { "id": "llm", "kind": "module", "label": "Generator" }, { "id": "a", "kind": "data", "label": "Answer" } ],
+  "edges": [ ["q", "enc"], ["enc", "idx"], ["idx", "rr"], ["rr", "llm"], ["llm", "a"], { "from": "q", "to": "llm", "kind": "skip" } ] }

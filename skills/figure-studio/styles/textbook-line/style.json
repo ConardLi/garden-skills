@@ -1,0 +1,39 @@
+{
+  "id": "textbook-line",
+  "name": "教科书线描",
+  "nameEn": "Textbook line",
+  "extends": "_base",
+  "family": "science",
+  "metrics": { "node": { "padX": 12, "padY": 8, "radius": 0, "maxTextW": 124 }, "gap": 36, "rowGap": 26, "group": { "pad": 12, "titleGap": 6, "radius": 0 }, "arrow": { "len": 7, "w": 5 } },
+  "type": {
+    "label": { "font": "serif", "size": 13, "weight": 400 },
+    "note": { "font": "serif", "size": 10.5, "italic": true },
+    "edge": { "font": "serif", "size": 10.5, "italic": true },
+    "group": { "font": "serif", "size": 11.5, "weight": 700 },
+    "title": { "font": "serif", "size": 16, "weight": 700 },
+    "callout": { "font": "serif", "size": 10.5, "italic": true }
+  },
+  "shape": { "data": "parallelogram", "actor": "pill", "event": "ellipse", "artifact": "document" },
+  "pen": { "tool": "clean", "width": 0.9, "cap": "butt" },
+  "node": { "focalWidth": 1.8, "externalDash": [3.5, 2.5], "dataRadius": 0 },
+  "edge": { "geometry": "orthogonal", "radius": 0, "head": "triangle", "width": 0.9, "label": "on" },
+  "group": { "fill": "none", "stroke": "solid", "width": 0.6, "title": "inside" },
+  "color": {
+    "paper": "#ffffff", "ink": "#15305a", "muted": "#4a5c78", "line": "#15305a",
+    "palette": "oklch",
+    "roles": { "module": "gray", "data": "gray", "store": "gray", "actor": "gray", "decision": "gray", "event": "gray", "external": "gray", "operator": "gray", "artifact": "gray" },
+    "node": { "fill": "#ffffff", "stroke": "ink", "text": "ink" },
+    "focal": { "anchor": "#b23a2e", "mode": "stroke", "fill": "#fdf0ee", "stroke": "#b23a2e", "text": "#8e2b21" },
+    "states": { "trainable": "#b23a2e", "frozen": "#2f6aa3", "error": "#b23a2e", "active": "#2e7a4e" },
+    "groups": ["gray"],
+    "group": { "fill": "paper", "stroke": "#7085a6", "text": "ink" },
+    "maxHues": 2,
+    "override": {
+      "data": { "fill": "#eef3fb" },
+      "store": { "fill": "#e2ebf7" },
+      "actor": { "fill": "#f4f7fc" },
+      "artifact": { "fill": "#eef3fb" },
+      "external": { "stroke": "#5b6f90" }
+    }
+  }
+}

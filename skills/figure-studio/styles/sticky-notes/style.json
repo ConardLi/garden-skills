@@ -1,0 +1,119 @@
+{
+  "id": "sticky-notes",
+  "name": "便利贴墙",
+  "nameEn": "Sticky notes",
+  "extends": "_base-hand",
+  "family": "hand",
+  "metrics": {
+    "node": {
+      "padX": 18,
+      "padY": 13,
+      "minW": 96,
+      "minH": 52,
+      "radius": 1.5
+    },
+    "gap": 52,
+    "group": {
+      "radius": 6
+    }
+  },
+  "pen": {
+    "tool": "marker",
+    "width": 1.4,
+    "roughness": 0.45,
+    "bowing": 0.5,
+    "overshoot": 0.8,
+    "passes": 1
+  },
+  "fill": {
+    "mode": "solid"
+  },
+  "shape": {
+    "module": "rect",
+    "data": "rect",
+    "store": "cylinder",
+    "decision": "diamond",
+    "actor": "pill",
+    "event": "ellipse",
+    "artifact": "doc"
+  },
+  "node": {
+    "focalWidth": 1.9,
+    "externalDash": [
+      8,
+      6
+    ]
+  },
+  "edge": {
+    "geometry": "curved",
+    "head": "open",
+    "width": 1.6,
+    "label": "above"
+  },
+  "group": {
+    "fill": "none",
+    "stroke": "dashed",
+    "dash": [
+      9,
+      7
+    ],
+    "width": 1.3,
+    "title": "inside"
+  },
+  "color": {
+    "paper": "#f1ede4",
+    "ink": "#2b2924",
+    "muted": "#57524a",
+    "line": "#4a463d",
+    "palette": "oklch",
+    "roles": {
+      "module": "#ffe873",
+      "data": "#a8e4ff",
+      "store": "#b8efa0",
+      "actor": "#ffb6d3",
+      "decision": "#ffc98a",
+      "event": "#d8c6ff",
+      "external": "#e4ded2",
+      "operator": "#e4ded2",
+      "artifact": "#a8e4ff"
+    },
+    "node": {
+      "fill": {
+        "keep": true
+      },
+      "stroke": {
+        "l": 0.5,
+        "cMax": 0.11
+      },
+      "text": "ink"
+    },
+    "focal": {
+      "anchor": "#d9480f",
+      "mode": "stroke",
+      "fill": {
+        "keep": true
+      },
+      "stroke": "#b13a08"
+    },
+    "states": {
+      "trainable": "#ff9f5a",
+      "frozen": "#7cc4f0",
+      "error": "#ff8a8a",
+      "active": "#86d98a"
+    },
+    "groups": [
+      "gray"
+    ],
+    "group": {
+      "fill": "paper",
+      "stroke": "#8a8478",
+      "text": "#4d483f"
+    },
+    "maxHues": 4,
+    "callout": "#a63a0a"
+  },
+  "limits": {
+    "maxDisplacement": 2.5,
+    "tipTolerance": 2
+  }
+}

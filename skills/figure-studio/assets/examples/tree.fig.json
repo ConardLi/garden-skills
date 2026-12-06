@@ -1,0 +1,11 @@
+{
+  "schema": 1, "title": "Taxonomy of retrieval methods", "pattern": "tree",
+  "nodes": [
+    { "id": "r", "label": "Retrieval", "focal": true },
+    { "id": "s", "label": "Sparse" }, { "id": "d", "label": "Dense" }, { "id": "h", "label": "Hybrid" },
+    { "id": "bm", "kind": "data", "label": "BM25" }, { "id": "sp", "kind": "data", "label": "SPLADE" },
+    { "id": "bi", "kind": "data", "label": "Bi-encoder" }, { "id": "li", "kind": "data", "label": "Late interaction" },
+    { "id": "rrf", "kind": "data", "label": "RRF fusion" }
+  ],
+  "edges": [["r", "s"], ["r", "d"], ["r", "h"], ["s", "bm"], ["s", "sp"], ["d", "bi"], ["d", "li"], ["h", "rrf"]]
+}

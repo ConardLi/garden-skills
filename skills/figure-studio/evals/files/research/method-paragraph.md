@@ -1,0 +1,3 @@
+## 3 Method
+
+Our model, **SparseRouter**, takes a sequence of token embeddings $\mathbf{x}_{1:T}$ and passes them through a frozen pretrained encoder. A lightweight router (trainable, 2-layer MLP) scores each token and keeps the top-$k$ tokens per block ($k = T/8$). The kept tokens go through $L$ trainable mixture-of-experts layers with 8 experts each; dropped tokens skip these layers through a residual path and are merged back before the output head. The training loss is $\mathcal{L} = \mathcal{L}_{\text{CE}} + \lambda \mathcal{L}_{\text{balance}}$, where the balance term keeps expert load uniform. At inference we cache router scores for repeated prefixes.

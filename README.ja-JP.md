@@ -43,12 +43,20 @@
 <br/><sub>ローカルナレッジ検索</sub>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<a href="#figure-studio"><img src="./dist/imgs/figure-studio/kinds-sheet.png" alt="Figure Studio Skill" width="100%"></a>
+<br/><a href="#figure-studio"><strong>figure-studio</strong></a>
+<br/><sub>図をコードで描き、三つの形で納品</sub>
+</td>
+<td width="50%" valign="top"></td>
+</tr>
 </table>
 
 [![License: MIT](https://img.shields.io/github/license/ConardLi/garden-skills?style=flat-square&color=blue)](./LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/ConardLi/garden-skills?style=flat-square)](https://github.com/ConardLi/garden-skills/stargazers)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](#コントリビュート)
-[![Skills count](https://img.shields.io/badge/skills-6-orange?style=flat-square)](#skills-gallery)
+[![Skills count](https://img.shields.io/badge/skills-7-orange?style=flat-square)](#skills-gallery)
 [![Spec](https://img.shields.io/badge/spec-SKILL.md-black?style=flat-square)](https://agentskills.io)
 
 [English](./README.md) · [中文文档](./README.zh-CN.md) · [日本語](./README.ja-JP.md)
@@ -337,6 +345,39 @@
 
 ---
 
+### [`figure-studio`](./skills/figure-studio)
+
+![14 種類の図のうち 6 種類](./dist/imgs/figure-studio/kinds-sheet.png)
+
+**カテゴリ:** 図解 / 研究用の図
+
+**適した用途:** 実際のコードベースから描くアーキテクチャ図と C4 図、シーケンス図、状態機械、ER 図とクラス図、障害のタイムライン、トレースのウォーターフォール、論文の手法図と技術ロードマップ、SNS 向けの手描き風解説図。
+
+`figure-studio` は図をコードとして扱います。Agent が書くのは構造ファイル一つで、何があるか・どうつながるか・グループ・順序だけが入っており、座標・色・文字サイズはありません。エンジンは選んだ画風自身の文字幅で各ラベルを測り、レイアウト・配線・出し先に照らした検査を行い、同じファイルを三つの形で納品します。対話型の HTML リーダー、最終寸法の発表用の図、そして編集できる PPTX・draw.io・Excalidraw です。
+
+ハイライト:
+
+- **14 種類の図と 5 つのレイアウトパターン**：アーキテクチャ、C4、スイムレーンのワークフロー、シーケンス、データフロー、状態機械、ER、UML クラス、ツリー、マインドマップ、タイムライン、トレースのウォーターフォール、4 象限、複数パネル。手法図とロードマップには `pipeline`、`layers`、`tree`、`cycle`、`compare` の 5 パターン
+- **対話型リーダー**：自己完結した HTML ファイル一つで、ミニマップ付きのズーム、検索、上流・下流の追跡、経路の調査、C4 の掘り下げ、画風とダークモードの切り替え、ページからの書き出しができる
+- **発表用の図は最終寸法で**：29 種類の出し先を内蔵。品質ゲートが幾何、文字サイズ、コントラスト、色覚多様性、グレースケールを検査し、寸法が固定の出し先では縮小せずにレイアウトを解き直す
+- **書き出した図は編集できる**：PPTX はネイティブ図形と接続されたコネクタ、draw.io の辺は `source` と `target`、Excalidraw の矢印はバインド済み
+- **検証されるソースの根拠**：`--repo-root` が固定したコミットで引用ファイルと行範囲を検証し、一つでも失敗すれば図全体を拒否する
+- **`fig diff` で変更を図示**：要素は位置ではなく `id` で揃え、追加・削除・変更・移動した要素をすべて一覧にする
+- **17 の画風とインライン数式**：研究・手描き・開発の 3 系統。どのラベルでも `$...$` は生きた SVG テキストとして組まれる
+
+<table>
+<tr>
+<td align="center" width="33%"><a href="./skills/figure-studio/README.md#three-deliverables-one-source"><img src="./dist/imgs/figure-studio/reader.png" alt="対話型リーダー" /></a><br /><sub>対話型リーダー</sub></td>
+<td align="center" width="33%"><a href="./skills/figure-studio/README.md#what-else-it-does"><img src="./dist/imgs/figure-studio/diff.png" alt="差分" /></a><br /><sub>差分</sub></td>
+<td align="center" width="33%"><a href="./skills/figure-studio/README.md#seventeen-styles"><img src="./dist/imgs/figure-studio/styles-sheet.png" alt="画風" /></a><br /><sub>画風</sub></td>
+</tr>
+</table>
+
+リンク: [README](./skills/figure-studio/README.md) · [SKILL.md](./skills/figure-studio/SKILL.md) · <!-- DOWNLOAD:figure-studio:start -->_（まだリリースされていません）_<!-- DOWNLOAD:figure-studio:end -->
+
+---
+
+
 ## インストール
 
 サポートされているインストール方法は 5 つあります。自分のスタックに合うものを選んでください:
@@ -409,6 +450,7 @@ npx skills remove kb-retriever  # アンインストール
 /plugin install image-generation-skills@garden-skills
 /plugin install motion-showreel-skills@garden-skills
 /plugin install beautiful-article-skills@garden-skills
+/plugin install figure-studio-skills@garden-skills
 ```
 
 プラグインパックは [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json) で宣言されています:
@@ -421,6 +463,7 @@ npx skills remove kb-retriever  # アンインストール
 | `image-generation-skills` | `gpt-image-2` |
 | `motion-showreel-skills` | `motion-showreel` |
 | `beautiful-article-skills` | `beautiful-article` |
+| `figure-studio-skills` | `figure-studio` |
 
 ### 方法 C · Releases のバージョン固定 `.zip`
 

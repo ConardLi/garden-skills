@@ -1,0 +1,89 @@
+#!/usr/bin/env node
+// Maintainer tool: rebuild the width tables in styles/<id>/metrics.json from font files.
+// Runtime never needs the fonts; it measures with these tables.
+//
+//   node scripts/tools/build-metrics.mjs            # macOS system fonts + bundled fonts
+//   FIG_FONT_SANS=/path/LiberationSans-Regular.ttf node scripts/tools/build-metrics.mjs
+//
+// Arial, Helvetica, Liberation Sans and Arimo share advance widths, as do
+// Times New Roman, Liberation Serif and Tinos, so one table serves each family.
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import { fileURLToPath } from 'node:url';
+import { parseFont } from '../lib/font.mjs';
+import { resolveStyle } from '../lib/style.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const sys = '/System/Library/Fonts';
+const cache = process.env.FIG_FONT_CACHE || path.join(os.homedir(), '.cache', 'figure-studio', 'fonts');
+const SOURCES = {
+  sans: [process.env.FIG_FONT_SANS || `${sys}/Supplemental/Arial.ttf`, 0, 'Arial / Helvetica / Liberation Sans / Arimo'],
+  'sans-bold': [process.env.FIG_FONT_SANS_BOLD || `${sys}/Supplemental/Arial Bold.ttf`, 0, 'Arial Bold and metric-compatible faces'],
+  'sans-italic': [process.env.FIG_FONT_SANS_ITALIC || `${sys}/Supplemental/Arial Italic.ttf`, 0, 'Arial Italic and metric-compatible faces'],
+  serif: [process.env.FIG_FONT_SERIF || `${sys}/Supplemental/Times New Roman.ttf`, 0, 'Times New Roman / Liberation Serif / Tinos'],
+  'serif-bold': [process.env.FIG_FONT_SERIF_BOLD || `${sys}/Supplemental/Times New Roman Bold.ttf`, 0, 'Times New Roman Bold and metric-compatible faces'],
+  'serif-italic': [process.env.FIG_FONT_SERIF_ITALIC || `${sys}/Supplemental/Times New Roman Italic.ttf`, 0, 'Times New Roman Italic and metric-compatible faces'],
+  mono: [process.env.FIG_FONT_MONO || `${sys}/Menlo.ttc`, 0, 'Menlo / DejaVu Sans Mono (0.602 em); Consolas and SF Mono are narrower, so boxes never clip'],
+  hand: [path.join(root, 'assets/fonts/PatrickHand-Regular.ttf'), 0, 'Patrick Hand 1.003 (bundled, OFL-1.1)'],
+  xiaolai: [path.join(cache, 'Xiaolai-Regular.ttf'), 0, 'Xiaolai 3.126 (downloaded on demand, OFL-1.1)'],
+};
+
+const EXTRA = [
+  [0xa0, 0xff], [0x391, 0x3a9], [0x3b1, 0x3c9], [0x2013, 0x2014], [0x2018, 0x201d], [0x2022, 0x2022], [0x2026, 0x2026],
+  [0x2030, 0x2033], [0x2190, 0x2194], [0x21d2, 0x21d4], [0x2202, 0x2202], [0x2207, 0x2208], [0x220f, 0x2212], [0x221a, 0x221a],
+  [0x221e, 0x221e], [0x2248, 0x2248], [0x2260, 0x2265], [0x2295, 0x2297], [0x2103, 0x2103], [0x2122, 0x2122],
+];
+
+function buildFace(file, index, note) {
+  const font = parseFont(readFileSync(file), index);
+  const k = 1000 / font.unitsPerEm;
+  const w = (cp) => { const a = font.advanceOf(cp); return a == null ? null : Math.round(a * k); };
+  const ascii = [];
+  for (let cp = 32; cp < 127; cp++) ascii.push(w(cp) ?? 500);
+  const extra = {};
+  for (const [lo, hi] of EXTRA) for (let cp = lo; cp <= hi; cp++) { const v = w(cp); if (v != null) extra[cp] = v; }
+  const letters = 'etaoinshrdlucmfwypvbgkqjxz';
+  const avg = Math.round([...letters].reduce((s, ch) => s + w(ch.codePointAt(0)), 0) / letters.length);
+  return {
+    source: note,
+    ascent: Math.round(font.ascent * k), descent: Math.round(-font.descent * k),
+    cap: Math.round((font.capHeight || font.ascent * 0.72) * k), x: Math.round((font.xHeight || font.ascent * 0.52) * k),
+    avg, cjk: w(0x4e2d) ?? 1000, ascii, extra,
+  };
+}
+
+const faces = {};
+for (const [name, [file, index, note]] of Object.entries(SOURCES)) {
+  if (!existsSync(file)) { console.warn(`skip ${name}: ${file} not found`); continue; }
+  faces[name] = buildFace(file, index, note);
+}
+if (faces.mono) faces['mono-bold'] = { ...faces.mono, source: 'same advance as mono' };
+
+const stylesDir = path.join(root, 'styles');
+const read = (id) => {
+  const file = path.join(stylesDir, id, 'style.json');
+  return existsSync(file) ? { style: JSON.parse(readFileSync(file, 'utf8')), metrics: null } : null;
+};
+let written = 0;
+for (const id of readdirSync(stylesDir)) {
+  if (!read(id)) continue;
+  const { style } = resolveStyle(id, read);
+  // Concrete styles keep only the faces their text roles use; base styles keep
+  // every face of their fonts so project styles can extend them.
+  const keys = style.abstract ? Object.keys(style.fonts) : [...new Set(Object.values(style.type).map((t) => t.font))];
+  const wanted = new Set();
+  for (const key of keys) for (const m of [style.fonts[key]?.metrics, style.fonts[key]?.cjkMetrics]) {
+    if (!m) continue;
+    for (const suffix of ['', '-bold', '-italic']) if (faces[m + suffix]) wanted.add(m + suffix);
+  }
+  if (!wanted.size) continue;
+  const target = path.join(stylesDir, id, 'metrics.json');
+  const prevFaces = existsSync(target) ? JSON.parse(readFileSync(target, 'utf8')).faces : {};
+  const out = { note: 'Generated by scripts/tools/build-metrics.mjs. Advance widths in 1/1000 em.', faces: {} };
+  for (const name of [...wanted].sort()) out.faces[name] = faces[name] || prevFaces?.[name];
+  const json = JSON.stringify(out, null, 1).replace(/\[\s+([\d,\s]+?)\s+\]/g, (_, body) => `[${body.replace(/\s+/g, '')}]`);
+  writeFileSync(target, json + '\n');
+  written++;
+}
+console.log(`faces: ${Object.keys(faces).join(', ')}\nwrote metrics.json for ${written} style(s)`);

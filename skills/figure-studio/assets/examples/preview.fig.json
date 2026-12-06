@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "title": "Retrieval-augmented generation",
+  "pattern": "pipeline",
+  "nodes": [
+    { "id": "q", "kind": "data", "label": "Question" },
+    { "id": "enc", "kind": "module", "label": "Query encoder", "state": "frozen" },
+    { "id": "idx", "kind": "store", "label": "Vector index", "note": "120M passages" },
+    { "id": "rr", "kind": "module", "label": "Reranker", "state": "trainable", "focal": true },
+    { "id": "llm", "kind": "module", "label": "Generator", "glyph": "stack" },
+    { "id": "a", "kind": "artifact", "label": "Cited answer" }
+  ],
+  "edges": [
+    ["q", "enc"], ["enc", "idx", "vector"], ["idx", "rr", "top 100"], ["rr", "llm", "top 5"], ["llm", "a"],
+    { "from": "q", "to": "llm", "kind": "skip", "label": "question" }
+  ],
+  "groups": [{ "id": "retr", "label": "Retrieval", "members": ["enc", "idx", "rr"] }],
+  "mainPath": ["q", "enc", "idx", "rr", "llm", "a"],
+  "notes": [{ "at": "rr", "text": "our contribution" }]
+}
