@@ -1,0 +1,225 @@
+{
+  "schema": 2,
+  "kind": "architecture",
+  "title": "AI customer support platform",
+  "subtitle": "Production, one region",
+  "boundaries": [
+    {
+      "id": "edge",
+      "label": "Edge",
+      "type": "zone"
+    },
+    {
+      "id": "prod",
+      "label": "Production",
+      "type": "vpc"
+    },
+    {
+      "id": "svc",
+      "label": "Services",
+      "parent": "prod",
+      "type": "cluster"
+    },
+    {
+      "id": "data",
+      "label": "Data",
+      "parent": "prod",
+      "type": "zone"
+    }
+  ],
+  "components": [
+    {
+      "id": "user",
+      "label": "Customer",
+      "role": "user"
+    },
+    {
+      "id": "web",
+      "label": "Chat widget",
+      "role": "frontend",
+      "brand": "react",
+      "parent": "edge"
+    },
+    {
+      "id": "gw",
+      "label": "API gateway",
+      "role": "gateway",
+      "note": "rate limit",
+      "parent": "edge"
+    },
+    {
+      "id": "auth",
+      "label": "Auth",
+      "role": "security",
+      "parent": "edge"
+    },
+    {
+      "id": "conv",
+      "label": "Conversation",
+      "role": "service",
+      "note": "sessions, routing",
+      "brand": "go",
+      "parent": "svc",
+      "focal": true,
+      "metrics": {
+        "chats / min": "1,240",
+        "p95 latency": "120 ms"
+      }
+    },
+    {
+      "id": "agent",
+      "label": "Agent runtime",
+      "role": "ai",
+      "note": "tool calls",
+      "brand": "python",
+      "parent": "svc",
+      "metrics": {
+        "p95 latency": "1.8 s",
+        "model calls / chat": "3.2",
+        "owner": "ai-platform"
+      }
+    },
+    {
+      "id": "rag",
+      "label": "Retriever",
+      "role": "service",
+      "note": "hybrid search",
+      "parent": "svc"
+    },
+    {
+      "id": "llm",
+      "label": "LLM API",
+      "role": "external",
+      "brand": "openai"
+    },
+    {
+      "id": "pg",
+      "label": "Tickets DB",
+      "role": "database",
+      "brand": "postgresql",
+      "parent": "data"
+    },
+    {
+      "id": "vec",
+      "label": "Vector index",
+      "role": "database",
+      "brand": "milvus",
+      "parent": "data"
+    },
+    {
+      "id": "redis",
+      "label": "Session cache",
+      "role": "cache",
+      "brand": "redis",
+      "parent": "data"
+    },
+    {
+      "id": "bus",
+      "label": "Event bus",
+      "role": "queue",
+      "brand": "apache-kafka",
+      "parent": "data"
+    },
+    {
+      "id": "crm",
+      "label": "CRM",
+      "role": "external"
+    }
+  ],
+  "connections": [
+    {
+      "from": "user",
+      "to": "web",
+      "kind": "emphasis"
+    },
+    {
+      "from": "web",
+      "to": "gw",
+      "label": "WebSocket",
+      "kind": "emphasis"
+    },
+    {
+      "from": "gw",
+      "to": "auth",
+      "label": "verify",
+      "kind": "security"
+    },
+    {
+      "from": "gw",
+      "to": "conv",
+      "kind": "emphasis"
+    },
+    {
+      "from": "conv",
+      "to": "redis",
+      "label": "state"
+    },
+    {
+      "from": "conv",
+      "to": "agent",
+      "kind": "emphasis"
+    },
+    {
+      "from": "agent",
+      "to": "rag",
+      "label": "query"
+    },
+    {
+      "from": "rag",
+      "to": "vec",
+      "label": "top-k"
+    },
+    {
+      "from": "agent",
+      "to": "llm",
+      "label": "prompt",
+      "kind": "emphasis"
+    },
+    {
+      "from": "agent",
+      "to": "pg",
+      "label": "tickets"
+    },
+    {
+      "from": "conv",
+      "to": "bus",
+      "label": "events",
+      "kind": "async"
+    },
+    {
+      "from": "bus",
+      "to": "crm",
+      "kind": "async"
+    }
+  ],
+  "mainPath": [
+    "user",
+    "web",
+    "gw",
+    "conv",
+    "agent",
+    "llm"
+  ],
+  "cards": [
+    {
+      "title": "Read it as",
+      "items": [
+        "Every chat goes gateway → conversation → agent.",
+        "Only the agent talks to the model."
+      ]
+    }
+  ],
+  "tiers": [
+    [
+      "user",
+      "edge"
+    ],
+    [
+      "prod"
+    ],
+    [
+      "llm",
+      "crm"
+    ]
+  ]
+}

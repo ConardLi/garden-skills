@@ -4,9 +4,7 @@
 
 [中文文档](./README.zh-CN.md) · [Back to the collection](../../README.md)
 
-![Six of the fourteen diagram kinds](../../dist/imgs/figure-studio/kinds-sheet.png)
-
-<sub>↑ Architecture, sequence, ER, state machine, timeline and trace waterfall, each solved by its own layout engine from a file with no coordinates.</sub>
+![Figure Studio Skill](../../dist/imgs/covers/figure-studio.webp)
 
 ---
 
@@ -30,11 +28,38 @@ Not for: data charts (bars, lines, scatter) and photo-real illustration.
 
 ---
 
+## Gallery
+
+Twelve figures, one per diagram kind or layout pattern, each in the style and medium that suits it. None has a coordinate in it: click a figure for its structure file in [`assets/examples/showcase`](./assets/examples/showcase). `node scripts/tools/build-gallery.mjs` redraws them.
+
+<table>
+<tr>
+<td align="center" width="25%"><a href="./assets/examples/showcase/ai-support.fig.json"><img src="../../dist/imgs/figure-studio/gallery/ai-support.webp" alt="AI support platform" /></a><br /><sub><code>architecture</code> · product-light<br />AI support platform</sub></td>
+<td align="center" width="25%"><a href="./assets/examples/showcase/rag-method.fig.json"><img src="../../dist/imgs/figure-studio/gallery/rag-method.webp" alt="RAG method figure" /></a><br /><sub><code>pipeline</code> · ml-paper-pastel<br />RAG method figure</sub></td>
+<td align="center" width="25%"><a href="./assets/examples/showcase/oauth-pkce.fig.json"><img src="../../dist/imgs/figure-studio/gallery/oauth-pkce.webp" alt="OAuth with PKCE" /></a><br /><sub><code>sequence</code> · product-dark<br />OAuth with PKCE</sub></td>
+<td align="center" width="25%"><a href="./assets/examples/showcase/order-lifecycle.fig.json"><img src="../../dist/imgs/figure-studio/gallery/order-lifecycle.webp" alt="Order state machine" /></a><br /><sub><code>lifecycle</code> · swiss-grid<br />Order state machine</sub></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="./assets/examples/showcase/commerce-erd.fig.json"><img src="../../dist/imgs/figure-studio/gallery/commerce-erd.webp" alt="Commerce schema" /></a><br /><sub><code>erd</code> · blueprint<br />Commerce schema</sub></td>
+<td align="center" width="25%"><a href="./assets/examples/showcase/release-workflow.fig.json"><img src="../../dist/imgs/figure-studio/gallery/release-workflow.webp" alt="Release pipeline" /></a><br /><sub><code>workflow</code> · console-dark<br />Release pipeline</sub></td>
+<td align="center" width="25%"><a href="./assets/examples/showcase/payment-incident.fig.json"><img src="../../dist/imgs/figure-studio/gallery/payment-incident.webp" alt="Payment incident" /></a><br /><sub><code>timeline</code> · editorial-hairline<br />Payment incident</sub></td>
+<td align="center" width="25%"><a href="./assets/examples/showcase/checkout-trace.fig.json"><img src="../../dist/imgs/figure-studio/gallery/checkout-trace.webp" alt="Checkout trace" /></a><br /><sub><code>waterfall</code> · product-light<br />Checkout trace</sub></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="./assets/examples/showcase/system-design.fig.json"><img src="../../dist/imgs/figure-studio/gallery/system-design.webp" alt="System design map" /></a><br /><sub><code>mindmap</code> · sticky-notes<br />System design map</sub></td>
+<td align="center" width="25%"><a href="./assets/examples/showcase/nsfc-roadmap.fig.json"><img src="../../dist/imgs/figure-studio/gallery/nsfc-roadmap.webp" alt="Grant roadmap (Chinese)" /></a><br /><sub><code>layers</code> · cn-thesis<br />Grant roadmap (Chinese)</sub></td>
+<td align="center" width="25%"><a href="./assets/examples/showcase/paper-panels.fig.json"><img src="../../dist/imgs/figure-studio/gallery/paper-panels.webp" alt="Paper figure (a)(b)(c)" /></a><br /><sub><code>multipanel</code> · journal-plain<br />Paper figure (a)(b)(c)</sub></td>
+<td align="center" width="25%"><a href="./assets/examples/showcase/data-flywheel.fig.json"><img src="../../dist/imgs/figure-studio/gallery/data-flywheel.webp" alt="Data flywheel" /></a><br /><sub><code>cycle</code> · chalkboard<br />Data flywheel</sub></td>
+</tr>
+</table>
+
+---
+
 ## Three deliverables, one source
 
 **One interactive viewer.** `finalize` writes one self-contained HTML file with no external requests, for screen figures and print figures alike. The figure fills the page like a proof on a light table, with crop marks and a scale bar; the interface floats above it with three buttons: Adjust, Present, Export. Readers zoom and pan, search nodes, source files, styles and formats from one command palette (`/` or `⌘K`), click a box for a detail card with metrics and verified source, trace upstream and downstream, probe the route between two nodes, light up one role, switch named views and drill into C4 containers. An architecture with more than 30 components opens on a grouped overview, one box per boundary; a box opens the full figure at that boundary. Adjust opens a proof book: this very figure in every style, best suited first; pick one, or another format, and it is laid out in a background worker and re-proofed on the table, nodes travelling to their new places. The same panel simulates grayscale and three kinds of colour blindness side by side, places paper figures on a true-size journal page and marks every failed check on the figure. Exports (SVG, PNG, PPTX, draw.io, Excalidraw) follow what is on screen, and "Copy command" gives the line that produces the same figure as a submission PDF.
 
-![Interactive viewer with a route highlighted](../../dist/imgs/figure-studio/reader.png)
+![Interactive viewer with a node's detail card open](../../dist/imgs/figure-studio/reader.webp)
 
 **A publication figure.** For print, slides and social, the canvas is the final size: a Nature single-column figure is 89 mm wide and 6 pt text prints at 6 pt. Geometry, font size, contrast, colour-vision deficiency and greyscale are checked before anything is delivered. A failure names the rule, the measured value and content-level repairs, never "move this box 12 px". Fixed-size media re-solve the layout: state machines turn vertical, ER domains wrap, timelines compress, multi-panel figures change their column count.
 
@@ -48,7 +73,7 @@ Not for: data charts (bars, lines, scatter) and photo-real illustration.
 
 **Diffs that align by id.** `fig diff old.fig.json new.fig.json` writes a Before / Changes / After page. Elements match by `id`, never by position, so a renamed box shows as changed rather than removed and added. Multi-panel figures are compared panel by panel.
 
-![Diff page](../../dist/imgs/figure-studio/diff.png)
+![Diff page](../../dist/imgs/figure-studio/diff.webp)
 
 **Formulas in labels.** Write `$\sigma(QK^\top/\sqrt{d_k})V$` in any label. It is measured and set as live SVG text with sub- and superscripts, fractions and radicals, and exported to office formats as Unicode.
 
@@ -58,7 +83,7 @@ Not for: data charts (bars, lines, scatter) and photo-real illustration.
 
 ## Seventeen styles
 
-![The seven newer styles on one figure](../../dist/imgs/figure-studio/styles-sheet.png)
+![One structure file in twelve of the seventeen styles](../../dist/imgs/figure-studio/styles.webp)
 
 | Family | Styles |
 |---|---|

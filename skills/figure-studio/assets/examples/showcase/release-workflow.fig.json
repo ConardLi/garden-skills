@@ -1,0 +1,144 @@
+{
+  "schema": 2,
+  "kind": "workflow",
+  "title": "Release pipeline",
+  "lanes": [
+    {
+      "id": "dev",
+      "label": "Developer"
+    },
+    {
+      "id": "ci",
+      "label": "CI"
+    },
+    {
+      "id": "rev",
+      "label": "Reviewer"
+    },
+    {
+      "id": "cd",
+      "label": "Deploy"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "pr",
+      "lane": "dev",
+      "label": "Open PR",
+      "type": "start"
+    },
+    {
+      "id": "test",
+      "lane": "ci",
+      "label": "Lint + test",
+      "brand": "github-actions"
+    },
+    {
+      "id": "green",
+      "lane": "ci",
+      "label": "Green?",
+      "type": "decision"
+    },
+    {
+      "id": "fix",
+      "lane": "dev",
+      "label": "Fix"
+    },
+    {
+      "id": "review",
+      "lane": "rev",
+      "label": "Code review"
+    },
+    {
+      "id": "stage",
+      "lane": "cd",
+      "label": "Deploy staging",
+      "brand": "kubernetes"
+    },
+    {
+      "id": "canary",
+      "lane": "cd",
+      "label": "Canary 5%"
+    },
+    {
+      "id": "ok",
+      "lane": "cd",
+      "label": "SLO ok?",
+      "type": "decision"
+    },
+    {
+      "id": "full",
+      "lane": "cd",
+      "label": "Roll out 100%",
+      "type": "end"
+    },
+    {
+      "id": "back",
+      "lane": "cd",
+      "label": "Roll back",
+      "type": "error"
+    }
+  ],
+  "edges": [
+    [
+      "pr",
+      "test"
+    ],
+    [
+      "test",
+      "green"
+    ],
+    {
+      "from": "green",
+      "to": "review",
+      "label": "yes"
+    },
+    {
+      "from": "green",
+      "to": "fix",
+      "label": "no"
+    },
+    {
+      "from": "fix",
+      "to": "test",
+      "kind": "feedback",
+      "label": "push"
+    },
+    {
+      "from": "review",
+      "to": "stage",
+      "label": "approve"
+    },
+    [
+      "stage",
+      "canary"
+    ],
+    [
+      "canary",
+      "ok"
+    ],
+    {
+      "from": "ok",
+      "to": "full",
+      "label": "yes"
+    },
+    {
+      "from": "ok",
+      "to": "back",
+      "label": "no"
+    }
+  ],
+  "mainPath": [
+    "pr",
+    "test",
+    "green",
+    "review",
+    "stage",
+    "canary",
+    "ok",
+    "full"
+  ],
+  "layout": {
+    "wrap": 2
+  }
+}

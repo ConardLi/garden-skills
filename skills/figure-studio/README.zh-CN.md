@@ -4,9 +4,7 @@
 
 [English](./README.md) · [返回集合首页](../../README.zh-CN.md)
 
-![十四种图种中的六种](../../dist/imgs/figure-studio/kinds-sheet.png)
-
-<sub>↑ 架构图、时序图、ER 图、状态机、时间线和调用瀑布，各由自己的排版引擎从一份没有坐标的文件算出来。</sub>
+![Figure Studio Skill](../../dist/imgs/covers/figure-studio.webp)
 
 ---
 
@@ -30,11 +28,38 @@ Agent 只写一份结构文件：有哪些东西、谁连着谁、谁和谁一�
 
 ---
 
+## 示例
+
+十二张图，每种图种或版式一张，各用最合适的画风和去处。文件里都没有坐标：点开图就是它的结构文件，都在 [`assets/examples/showcase`](./assets/examples/showcase)。`node scripts/tools/build-gallery.mjs` 能重新画出这些图。
+
+<table>
+<tr>
+<td align="center" width="25%"><a href="./assets/examples/showcase/ai-support.fig.json"><img src="../../dist/imgs/figure-studio/gallery/ai-support.webp" alt="AI 客服平台" /></a><br /><sub><code>architecture</code> · product-light<br />AI 客服平台</sub></td>
+<td align="center" width="25%"><a href="./assets/examples/showcase/rag-method.fig.json"><img src="../../dist/imgs/figure-studio/gallery/rag-method.webp" alt="RAG 方法图" /></a><br /><sub><code>pipeline</code> · ml-paper-pastel<br />RAG 方法图</sub></td>
+<td align="center" width="25%"><a href="./assets/examples/showcase/oauth-pkce.fig.json"><img src="../../dist/imgs/figure-studio/gallery/oauth-pkce.webp" alt="OAuth PKCE 登录" /></a><br /><sub><code>sequence</code> · product-dark<br />OAuth PKCE 登录</sub></td>
+<td align="center" width="25%"><a href="./assets/examples/showcase/order-lifecycle.fig.json"><img src="../../dist/imgs/figure-studio/gallery/order-lifecycle.webp" alt="订单状态机" /></a><br /><sub><code>lifecycle</code> · swiss-grid<br />订单状态机</sub></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="./assets/examples/showcase/commerce-erd.fig.json"><img src="../../dist/imgs/figure-studio/gallery/commerce-erd.webp" alt="电商数据模型" /></a><br /><sub><code>erd</code> · blueprint<br />电商数据模型</sub></td>
+<td align="center" width="25%"><a href="./assets/examples/showcase/release-workflow.fig.json"><img src="../../dist/imgs/figure-studio/gallery/release-workflow.webp" alt="发布流程" /></a><br /><sub><code>workflow</code> · console-dark<br />发布流程</sub></td>
+<td align="center" width="25%"><a href="./assets/examples/showcase/payment-incident.fig.json"><img src="../../dist/imgs/figure-studio/gallery/payment-incident.webp" alt="支付事故时间线" /></a><br /><sub><code>timeline</code> · editorial-hairline<br />支付事故时间线</sub></td>
+<td align="center" width="25%"><a href="./assets/examples/showcase/checkout-trace.fig.json"><img src="../../dist/imgs/figure-studio/gallery/checkout-trace.webp" alt="下单链路追踪" /></a><br /><sub><code>waterfall</code> · product-light<br />下单链路追踪</sub></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="./assets/examples/showcase/system-design.fig.json"><img src="../../dist/imgs/figure-studio/gallery/system-design.webp" alt="系统设计脑图" /></a><br /><sub><code>mindmap</code> · sticky-notes<br />系统设计脑图</sub></td>
+<td align="center" width="25%"><a href="./assets/examples/showcase/nsfc-roadmap.fig.json"><img src="../../dist/imgs/figure-studio/gallery/nsfc-roadmap.webp" alt="国自然技术路线图" /></a><br /><sub><code>layers</code> · cn-thesis<br />国自然技术路线图</sub></td>
+<td align="center" width="25%"><a href="./assets/examples/showcase/paper-panels.fig.json"><img src="../../dist/imgs/figure-studio/gallery/paper-panels.webp" alt="论文多分图" /></a><br /><sub><code>multipanel</code> · journal-plain<br />论文多分图</sub></td>
+<td align="center" width="25%"><a href="./assets/examples/showcase/data-flywheel.fig.json"><img src="../../dist/imgs/figure-studio/gallery/data-flywheel.webp" alt="数据飞轮" /></a><br /><sub><code>cycle</code> · chalkboard<br />数据飞轮</sub></td>
+</tr>
+</table>
+
+---
+
 ## 一份结构，三种交付
 
 **一个交互式查看器。** 不管是屏幕上看的图还是要印刷的图，`finalize` 都写出一个自包含的 HTML 文件，不发任何外部请求。图像看样台上的样张一样铺满页面，四角有裁切标记，左下是比例尺；界面浮在上面，只有调整、演示、导出三个按钮。读者可以缩放拖动，在一个命令面板里（`/` 或 `⌘K`）搜节点、源码文件、画风和版面，点方块看带关键指标和核验源码的详情卡，追上游和下游，探查两个节点之间的路径，按角色筛选，切换视角，进入 C4 容器的下一层。超过 30 个组件的架构图先打开分组概览，每个边界一个框，点开回到完整的图里那一块。「调整」里是打样册：这张图本身在每种画风下的缩略图，适合当前版面的排在前面；挑一种画风或换个版面，浏览器后台重新排版，排好后样张被重新打样，节点移到新位置。同一个面板能并排模拟灰度和三种色盲，把论文图放进按真实尺寸画的期刊页面，并在图上圈出每一条没过的质量检查。导出的 SVG、PNG、PPTX、draw.io、Excalidraw 跟随页面上看到的样子，「复制参数」给出一行命令，在命令行出同一张图的投稿用 PDF。
 
-![高亮了一条路径的交互式查看器](../../dist/imgs/figure-studio/reader.png)
+![打开了节点详情卡的交互式查看器](../../dist/imgs/figure-studio/reader.webp)
 
 **发表用图。** 印刷、幻灯片和社交平台用的图，画布就是最终尺寸：Nature 单栏图宽 89 mm，6 pt 的字印出来就是 6 pt。交付前检查几何、字号、对比度、色盲和灰度。没过的回执会写明哪条规则、量到多少、内容上可以怎么改，不会让你把哪个框挪 12 px。尺寸固定的去处会重新排版：状态机改成竖排，ER 的分域折行，时间线压缩，多分图改列数。
 
@@ -48,7 +73,7 @@ Agent 只写一份结构文件：有哪些东西、谁连着谁、谁和谁一�
 
 **按 id 对齐的对比。** `fig diff old.fig.json new.fig.json` 写出一个「改前 / 改动 / 改后」（Before / Changes / After）页面。元素按 `id` 匹配，不按位置，所以改了名的方块显示为改动，而不是删掉一个再加一个。多分图逐个分图比较。
 
-![对比页](../../dist/imgs/figure-studio/diff.png)
+![对比页](../../dist/imgs/figure-studio/diff.webp)
 
 **标签里的公式。** 任何标签里都可以写 `$\sigma(QK^\top/\sqrt{d_k})V$`。它会先量出尺寸，再排成真正的 SVG 文字，支持上下标、分式和根号；导出到办公格式时转成 Unicode。
 
@@ -58,7 +83,7 @@ Agent 只写一份结构文件：有哪些东西、谁连着谁、谁和谁一�
 
 ## 十七种画风
 
-![七种新画风画同一张图](../../dist/imgs/figure-studio/styles-sheet.png)
+![同一份结构文件的十二种画风](../../dist/imgs/figure-studio/styles.webp)
 
 | 组 | 画风 |
 |---|---|

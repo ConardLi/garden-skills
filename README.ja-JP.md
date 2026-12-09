@@ -45,7 +45,7 @@
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="#figure-studio"><img src="./dist/imgs/figure-studio/kinds-sheet.png" alt="Figure Studio Skill" width="100%"></a>
+<a href="#figure-studio"><img src="./dist/imgs/covers/figure-studio.webp" alt="Figure Studio Skill" width="100%"></a>
 <br/><a href="#figure-studio"><strong>figure-studio</strong></a>
 <br/><sub>図をコードで描き、三つの形で納品</sub>
 </td>
@@ -347,7 +347,7 @@
 
 ### [`figure-studio`](./skills/figure-studio)
 
-![14 種類の図のうち 6 種類](./dist/imgs/figure-studio/kinds-sheet.png)
+![Figure Studio Skill](./dist/imgs/covers/figure-studio.webp)
 
 **カテゴリ:** 図解 / 研究用の図
 
@@ -365,11 +365,34 @@
 - **`fig diff` で変更を図示**：要素は位置ではなく `id` で揃え、追加・削除・変更・移動した要素をすべて一覧にする
 - **17 の画風とインライン数式**：研究・手描き・開発の 3 系統。どのラベルでも `$...$` は生きた SVG テキストとして組まれる
 
+12 の作例。それぞれに合う画風と寸法で描いています。クリックすると構造ファイルが開きます。
+
 <table>
 <tr>
-<td align="center" width="33%"><a href="./skills/figure-studio/README.md#three-deliverables-one-source"><img src="./dist/imgs/figure-studio/reader.png" alt="対話型リーダー" /></a><br /><sub>対話型リーダー</sub></td>
-<td align="center" width="33%"><a href="./skills/figure-studio/README.md#what-else-it-does"><img src="./dist/imgs/figure-studio/diff.png" alt="差分" /></a><br /><sub>差分</sub></td>
-<td align="center" width="33%"><a href="./skills/figure-studio/README.md#seventeen-styles"><img src="./dist/imgs/figure-studio/styles-sheet.png" alt="画風" /></a><br /><sub>画風</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/ai-support.fig.json"><img src="./dist/imgs/figure-studio/gallery/ai-support.webp" alt="AI サポート基盤" /></a><br /><sub><code>architecture</code> · product-light<br />AI サポート基盤</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/rag-method.fig.json"><img src="./dist/imgs/figure-studio/gallery/rag-method.webp" alt="RAG の手法図" /></a><br /><sub><code>pipeline</code> · ml-paper-pastel<br />RAG の手法図</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/oauth-pkce.fig.json"><img src="./dist/imgs/figure-studio/gallery/oauth-pkce.webp" alt="OAuth と PKCE" /></a><br /><sub><code>sequence</code> · product-dark<br />OAuth と PKCE</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/order-lifecycle.fig.json"><img src="./dist/imgs/figure-studio/gallery/order-lifecycle.webp" alt="注文の状態遷移" /></a><br /><sub><code>lifecycle</code> · swiss-grid<br />注文の状態遷移</sub></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/commerce-erd.fig.json"><img src="./dist/imgs/figure-studio/gallery/commerce-erd.webp" alt="EC のデータモデル" /></a><br /><sub><code>erd</code> · blueprint<br />EC のデータモデル</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/release-workflow.fig.json"><img src="./dist/imgs/figure-studio/gallery/release-workflow.webp" alt="リリース手順" /></a><br /><sub><code>workflow</code> · console-dark<br />リリース手順</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/payment-incident.fig.json"><img src="./dist/imgs/figure-studio/gallery/payment-incident.webp" alt="決済障害のタイムライン" /></a><br /><sub><code>timeline</code> · editorial-hairline<br />決済障害のタイムライン</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/checkout-trace.fig.json"><img src="./dist/imgs/figure-studio/gallery/checkout-trace.webp" alt="決済のトレース" /></a><br /><sub><code>waterfall</code> · product-light<br />決済のトレース</sub></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/system-design.fig.json"><img src="./dist/imgs/figure-studio/gallery/system-design.webp" alt="システム設計マップ" /></a><br /><sub><code>mindmap</code> · sticky-notes<br />システム設計マップ</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/nsfc-roadmap.fig.json"><img src="./dist/imgs/figure-studio/gallery/nsfc-roadmap.webp" alt="研究計画のロードマップ（中国語）" /></a><br /><sub><code>layers</code> · cn-thesis<br />研究計画のロードマップ（中国語）</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/paper-panels.fig.json"><img src="./dist/imgs/figure-studio/gallery/paper-panels.webp" alt="論文の複数パネル図" /></a><br /><sub><code>multipanel</code> · journal-plain<br />論文の複数パネル図</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/data-flywheel.fig.json"><img src="./dist/imgs/figure-studio/gallery/data-flywheel.webp" alt="データフライホイール" /></a><br /><sub><code>cycle</code> · chalkboard<br />データフライホイール</sub></td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td align="center" width="33%"><a href="./skills/figure-studio/README.md#three-deliverables-one-source"><img src="./dist/imgs/figure-studio/reader.webp" alt="対話型リーダー" /></a><br /><sub>対話型リーダー</sub></td>
+<td align="center" width="33%"><a href="./skills/figure-studio/README.md#what-else-it-does"><img src="./dist/imgs/figure-studio/diff.webp" alt="差分" /></a><br /><sub>差分</sub></td>
+<td align="center" width="33%"><a href="./skills/figure-studio/README.md#seventeen-styles"><img src="./dist/imgs/figure-studio/styles.webp" alt="画風" /></a><br /><sub>画風</sub></td>
 </tr>
 </table>
 

@@ -45,7 +45,7 @@
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="#figure-studio"><img src="./dist/imgs/figure-studio/kinds-sheet.png" alt="Figure Studio Skill" width="100%"></a>
+<a href="#figure-studio"><img src="./dist/imgs/covers/figure-studio.webp" alt="Figure Studio Skill" width="100%"></a>
 <br/><a href="#figure-studio"><strong>figure-studio</strong></a>
 <br/><sub>Diagrams as code, three deliverables</sub>
 </td>
@@ -351,7 +351,7 @@ Links: [README](./skills/kb-retriever/README.md) · [SKILL.md](./skills/kb-retri
 
 ### [`figure-studio`](./skills/figure-studio)
 
-![Six of the fourteen diagram kinds](./dist/imgs/figure-studio/kinds-sheet.png)
+![Figure Studio Skill](./dist/imgs/covers/figure-studio.webp)
 
 **Category:** Diagrams / Scientific Figures
 
@@ -369,11 +369,34 @@ Highlights:
 - **`fig diff` for changes**: elements are matched by `id`, never by position, and every added, removed, changed and moved element is listed
 - **17 styles and inline formulas**: science, hand-drawn and engineering families; `$...$` in any label is set as live SVG text
 
+Twelve examples, each in the style and size that suits it. Click one for its structure file.
+
 <table>
 <tr>
-<td align="center" width="33%"><a href="./skills/figure-studio/README.md#three-deliverables-one-source"><img src="./dist/imgs/figure-studio/reader.png" alt="Interactive reader" /></a><br /><sub>Interactive reader</sub></td>
-<td align="center" width="33%"><a href="./skills/figure-studio/README.md#what-else-it-does"><img src="./dist/imgs/figure-studio/diff.png" alt="Diff" /></a><br /><sub>Diff</sub></td>
-<td align="center" width="33%"><a href="./skills/figure-studio/README.md#seventeen-styles"><img src="./dist/imgs/figure-studio/styles-sheet.png" alt="Styles" /></a><br /><sub>Styles</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/ai-support.fig.json"><img src="./dist/imgs/figure-studio/gallery/ai-support.webp" alt="AI support platform" /></a><br /><sub><code>architecture</code> · product-light<br />AI support platform</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/rag-method.fig.json"><img src="./dist/imgs/figure-studio/gallery/rag-method.webp" alt="RAG method figure" /></a><br /><sub><code>pipeline</code> · ml-paper-pastel<br />RAG method figure</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/oauth-pkce.fig.json"><img src="./dist/imgs/figure-studio/gallery/oauth-pkce.webp" alt="OAuth with PKCE" /></a><br /><sub><code>sequence</code> · product-dark<br />OAuth with PKCE</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/order-lifecycle.fig.json"><img src="./dist/imgs/figure-studio/gallery/order-lifecycle.webp" alt="Order state machine" /></a><br /><sub><code>lifecycle</code> · swiss-grid<br />Order state machine</sub></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/commerce-erd.fig.json"><img src="./dist/imgs/figure-studio/gallery/commerce-erd.webp" alt="Commerce schema" /></a><br /><sub><code>erd</code> · blueprint<br />Commerce schema</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/release-workflow.fig.json"><img src="./dist/imgs/figure-studio/gallery/release-workflow.webp" alt="Release pipeline" /></a><br /><sub><code>workflow</code> · console-dark<br />Release pipeline</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/payment-incident.fig.json"><img src="./dist/imgs/figure-studio/gallery/payment-incident.webp" alt="Payment incident" /></a><br /><sub><code>timeline</code> · editorial-hairline<br />Payment incident</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/checkout-trace.fig.json"><img src="./dist/imgs/figure-studio/gallery/checkout-trace.webp" alt="Checkout trace" /></a><br /><sub><code>waterfall</code> · product-light<br />Checkout trace</sub></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/system-design.fig.json"><img src="./dist/imgs/figure-studio/gallery/system-design.webp" alt="System design map" /></a><br /><sub><code>mindmap</code> · sticky-notes<br />System design map</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/nsfc-roadmap.fig.json"><img src="./dist/imgs/figure-studio/gallery/nsfc-roadmap.webp" alt="Grant roadmap (Chinese)" /></a><br /><sub><code>layers</code> · cn-thesis<br />Grant roadmap (Chinese)</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/paper-panels.fig.json"><img src="./dist/imgs/figure-studio/gallery/paper-panels.webp" alt="Paper figure (a)(b)(c)" /></a><br /><sub><code>multipanel</code> · journal-plain<br />Paper figure (a)(b)(c)</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/data-flywheel.fig.json"><img src="./dist/imgs/figure-studio/gallery/data-flywheel.webp" alt="Data flywheel" /></a><br /><sub><code>cycle</code> · chalkboard<br />Data flywheel</sub></td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td align="center" width="33%"><a href="./skills/figure-studio/README.md#three-deliverables-one-source"><img src="./dist/imgs/figure-studio/reader.webp" alt="Interactive reader" /></a><br /><sub>Interactive reader</sub></td>
+<td align="center" width="33%"><a href="./skills/figure-studio/README.md#what-else-it-does"><img src="./dist/imgs/figure-studio/diff.webp" alt="Diff" /></a><br /><sub>Diff</sub></td>
+<td align="center" width="33%"><a href="./skills/figure-studio/README.md#seventeen-styles"><img src="./dist/imgs/figure-studio/styles.webp" alt="Styles" /></a><br /><sub>Styles</sub></td>
 </tr>
 </table>
 

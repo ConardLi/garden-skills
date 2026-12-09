@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "title": "Data flywheel",
+  "pattern": "cycle",
+  "nodes": [
+    {
+      "id": "use",
+      "label": "People use it"
+    },
+    {
+      "id": "log",
+      "kind": "data",
+      "label": "Log feedback"
+    },
+    {
+      "id": "label",
+      "label": "Label hard cases"
+    },
+    {
+      "id": "train",
+      "label": "Retrain",
+      "focal": true
+    },
+    {
+      "id": "eval",
+      "label": "Evaluate"
+    },
+    {
+      "id": "ship",
+      "label": "Ship"
+    },
+    {
+      "id": "lake",
+      "kind": "store",
+      "label": "Data lake"
+    }
+  ],
+  "edges": [
+    [
+      "use",
+      "log"
+    ],
+    [
+      "log",
+      "label"
+    ],
+    [
+      "label",
+      "train"
+    ],
+    [
+      "train",
+      "eval"
+    ],
+    [
+      "eval",
+      "ship"
+    ],
+    [
+      "ship",
+      "use"
+    ],
+    [
+      "log",
+      "lake",
+      "store"
+    ],
+    [
+      "lake",
+      "train",
+      "replay"
+    ]
+  ],
+  "mainPath": [
+    "use",
+    "log",
+    "label",
+    "train",
+    "eval",
+    "ship"
+  ]
+}

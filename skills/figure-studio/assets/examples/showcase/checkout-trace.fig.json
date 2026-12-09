@@ -1,0 +1,97 @@
+{
+  "schema": 2,
+  "kind": "waterfall",
+  "title": "POST /checkout, trace 4bf92f",
+  "unit": "ms",
+  "spans": [
+    {
+      "id": "root",
+      "name": "POST /checkout",
+      "service": "gateway",
+      "start": 0,
+      "duration": 612
+    },
+    {
+      "id": "auth",
+      "name": "auth.verify",
+      "service": "auth",
+      "start": 4,
+      "duration": 38,
+      "parent": "root"
+    },
+    {
+      "id": "cart",
+      "name": "cart.load",
+      "service": "cart",
+      "start": 46,
+      "duration": 96,
+      "parent": "root"
+    },
+    {
+      "id": "cartdb",
+      "name": "SELECT cart_items",
+      "service": "postgres",
+      "start": 52,
+      "duration": 71,
+      "parent": "cart"
+    },
+    {
+      "id": "stock",
+      "name": "inventory.reserve",
+      "service": "inventory",
+      "start": 46,
+      "duration": 140,
+      "parent": "root"
+    },
+    {
+      "id": "lock",
+      "name": "redis SETNX",
+      "service": "redis",
+      "start": 50,
+      "duration": 9,
+      "parent": "stock"
+    },
+    {
+      "id": "price",
+      "name": "pricing.quote",
+      "service": "pricing",
+      "start": 190,
+      "duration": 168,
+      "parent": "root"
+    },
+    {
+      "id": "tax",
+      "name": "tax.calc",
+      "service": "tax",
+      "start": 198,
+      "duration": 151,
+      "parent": "price",
+      "status": "retry",
+      "detail": "first call timed out at 80 ms"
+    },
+    {
+      "id": "pay",
+      "name": "payments.charge",
+      "service": "payments",
+      "start": 362,
+      "duration": 231,
+      "parent": "root"
+    },
+    {
+      "id": "psp",
+      "name": "PSP authorize",
+      "service": "psp",
+      "start": 371,
+      "duration": 205,
+      "parent": "pay"
+    },
+    {
+      "id": "evt",
+      "name": "publish order.created",
+      "service": "kafka",
+      "start": 596,
+      "duration": 11,
+      "parent": "root"
+    }
+  ]
+}

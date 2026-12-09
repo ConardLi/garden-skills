@@ -1,11 +1,16 @@
-// Maintainer tool: README gallery images for the schema 2 kinds and the HTML deliverables.
+// Maintainer tool: the README images for figure-studio.
 //   node scripts/tools/build-gallery.mjs [outDir]   (default: <repo>/dist/imgs/figure-studio)
-// Needs a local Chrome/Edge/Chromium. Writes PNGs only; nothing here ships in the skill's output.
-import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+// Needs a local Chrome/Edge/Chromium; nothing else. Writes WebP only; nothing here ships in the skill's output.
+//   gallery/<name>.webp   one 4:3 card per showcase figure (assets/examples/showcase), on the figure's own paper
+//   reader.webp           the interactive reader with a node's detail card open
+//   diff.webp             the Before / Changes / After page for a revised version of the same figure
+//   styles.webp           one structure file in twelve styles
+// The cover lives with the other skill covers (temp/posters/cover.html, dist/imgs/covers/figure-studio.webp).
+import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, copyFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { produce } from '../lib/engine.mjs';
 import { sheetSvg } from '../lib/compose.mjs';
 import { findBrowser, svgToPng } from '../lib/browser.mjs';
@@ -13,50 +18,118 @@ import { findBrowser, svgToPng } from '../lib/browser.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const skill = path.resolve(here, '..', '..');
 const out = path.resolve(process.argv[2] ?? path.join(skill, '..', '..', 'dist', 'imgs', 'figure-studio'));
-const fig = (rel) => JSON.parse(readFileSync(path.join(skill, 'assets', 'examples', rel), 'utf8'));
+const examples = path.join(skill, 'assets', 'examples');
+const showcaseDir = path.join(examples, 'showcase');
 const browser = findBrowser();
 if (!browser) { console.error('needs a local Chrome, Edge or Chromium'); process.exit(1); }
-mkdirSync(out, { recursive: true });
+mkdirSync(path.join(out, 'gallery'), { recursive: true });
 const tmp = mkdtempSync(path.join(os.tmpdir(), 'fs-gallery-'));
 
-// 1. Six schema 2 kinds in one style, each solved on its own.
-const timeline = fig('v2/timeline.fig.json');
-timeline.links = [['deploy', 'alert', 'causes'], ['rollback', 'ok']].filter(([a, b]) => timeline.events.some((e) => e.id === a) && timeline.events.some((e) => e.id === b));
-const kinds = [['architecture', fig('v2/architecture.fig.json')], ['sequence', fig('v2/sequence.fig.json')], ['erd', fig('v2/erd.fig.json')], ['lifecycle', fig('v2/lifecycle.fig.json')], ['timeline', timeline], ['waterfall', fig('v2/waterfall.fig.json')]];
-const tiles = kinds.map(([k, raw]) => {
-  const p = produce(raw, { style: 'editorial-hairline', medium: 'doc.wide', cjk: false });
-  if (!p.ok) throw new Error(`${k}: ${p.diagnostics.filter((d) => d.severity === 'error').map((d) => d.code)}`);
-  const s = p.result.scene;
-  return { svg: p.rendered.svg, width: s.width, height: s.height, label: `kind: ${k}`, sub: 'editorial-hairline', status: p.status };
-});
-const sheet = sheetSvg(tiles, { columns: 2, title: 'One engine, fourteen diagram kinds — six of them', maxTileWidth: 720 });
-svgToPng(sheet.svg, path.join(out, 'kinds-sheet.png'), { width: sheet.width, height: sheet.height, unit: 'px', scale: 2 });
+// Showcase: one figure per kind or pattern, each in the style and medium that suits it best.
+// Order is the README order (four per row).
+const SHOWCASE = [
+  ['ai-support', 'product-light', 'doc.canvas'],
+  ['rag-method', 'ml-paper-pastel', 'paper.nature.double'],
+  ['oauth-pkce', 'product-dark', 'doc.wide'],
+  ['order-lifecycle', 'swiss-grid', 'doc.wide'],
+  ['commerce-erd', 'blueprint', 'doc.canvas'],
+  ['release-workflow', 'console-dark', 'doc.canvas'],
+  ['payment-incident', 'editorial-hairline', 'doc.wide'],
+  ['checkout-trace', 'product-light', 'doc.wide'],
+  ['system-design', 'sticky-notes', 'doc.wide'],
+  ['nsfc-roadmap', 'cn-thesis', 'grant.nsfc'],
+  ['paper-panels', 'journal-plain', 'paper.nature.double'],
+  ['data-flywheel', 'chalkboard', 'doc.wide'],
+];
 
-// 2. Screenshots of the HTML deliverables, produced by the real CLI.
 const cli = path.join(skill, 'scripts', 'fig.mjs');
-const node = (args) => { const r = spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8' }); if (r.status > 1) throw new Error(r.stderr); return r; };
-const shot = (html, png, w = 1440, h = 900) => {
-  const profile = mkdtempSync(path.join(os.tmpdir(), 'fs-chrome-'));
-  spawnSync(browser, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', `--user-data-dir=${profile}`, `--window-size=${w},${h}`, '--force-device-scale-factor=2', '--virtual-time-budget=4000', `--screenshot=${png}`, html.startsWith('/') ? `file://${html}` : html], { timeout: 60000 });
-  rmSync(profile, { recursive: true, force: true });
+const fig = (args, cwd = tmp) => {
+  const r = spawnSync(process.execPath, [cli, ...args, '--offline'], { encoding: 'utf8', cwd });
+  if (r.status !== 0) throw new Error(`fig ${args.join(' ')}\n${r.stdout}\n${r.stderr}`);
+  return r;
 };
+const chrome = (args) => {
+  const profile = mkdtempSync(path.join(os.tmpdir(), 'fs-chrome-'));
+  const r = spawnSync(browser, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', `--user-data-dir=${profile}`, ...args], { timeout: 90000, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
+  rmSync(profile, { recursive: true, force: true });
+  return r;
+};
+const shot = (url, png, w = 1440, h = 900) => chrome([`--window-size=${w},${h}`, '--force-device-scale-factor=2', '--virtual-time-budget=6000', `--screenshot=${png}`, url]);
 
-const arch = path.join(tmp, 'checkout.fig.json');
-writeFileSync(arch, JSON.stringify(fig('v2/architecture.fig.json')));
-node(['finalize', arch, '--style', 'console-dark', '--out', tmp, '--json']);
-shot(`${path.join(tmp, 'checkout.html')}?theme=dark&style=console-dark&route=user~pg`, path.join(out, 'reader.png'));
+// PNG -> WebP through a canvas in the same browser: the image is fitted into a w x h frame on `bg`,
+// `margin` (a fraction of the frame) on every side. Chrome encodes the WebP; no image library needed.
+let n = 0;
+const toWebp = (png, file, { w, h, bg = '#ffffff', margin = 0, quality = 0.88 }) => {
+  const page = path.join(tmp, `webp-${n++}.html`);
+  writeFileSync(page, `<!doctype html><body><script>
+const img = new Image();
+img.onload = () => {
+  const c = document.createElement('canvas'); c.width = ${w}; c.height = ${h};
+  const g = c.getContext('2d'); g.fillStyle = ${JSON.stringify(bg)}; g.fillRect(0, 0, ${w}, ${h});
+  const k = Math.min(${w} * (1 - 2 * ${margin}) / img.width, ${h} * (1 - 2 * ${margin}) / img.height);
+  const dw = Math.round(img.width * k), dh = Math.round(img.height * k);
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(img, Math.round((${w} - dw) / 2), Math.round((${h} - dh) / 2), dw, dh);
+  document.body.textContent = c.toDataURL('image/webp', ${quality});
+};
+img.src = 'data:image/png;base64,${readFileSync(png).toString('base64')}';
+</script></body>`);
+  const r = chrome(['--virtual-time-budget=20000', '--dump-dom', pathToFileURL(page).href]);
+  const m = /data:image\/webp;base64,([A-Za-z0-9+/=]+)/.exec(r.stdout ?? '');
+  if (!m) throw new Error(`WebP encoding failed for ${png}: ${(r.stderr || '').split('\n').slice(-3).join(' ')}`);
+  writeFileSync(file, Buffer.from(m[1], 'base64'));
+};
+const paperOf = (svgFile) => /<rect id="fig-paper"[^>]*fill="([^"]+)"/.exec(readFileSync(svgFile, 'utf8'))?.[1] ?? '#ffffff';
 
-const head = structuredClone(fig('v2/architecture.fig.json'));
-const els = head.components ?? head.nodes, links = head.connections ?? head.edges;
-els.find((n) => n.id === 'cart').label = 'Cart v2';
-els.push({ id: 'edgecache', role: 'cache', label: 'Edge cache' });
-links.push({ from: 'cdn', to: 'edgecache', label: 'GET' });
-const bus = links.findIndex((e) => e.to === 'bus');
-if (bus >= 0) links.splice(bus, 1);
-const headFile = path.join(tmp, 'checkout-next.fig.json');
-writeFileSync(headFile, JSON.stringify(head));
-node(['diff', arch, headFile, '--out', tmp, '--json']);
-shot(path.join(tmp, 'checkout-next.diff.html'), path.join(out, 'diff.png'));
+// Work on copies so the brand marks file sits next to every figure and nothing is written into the skill.
+for (const f of [...SHOWCASE.map(([name]) => `${name}.fig.json`), 'fig-brands.json']) copyFileSync(path.join(showcaseDir, f), path.join(tmp, f));
+
+// 1. Showcase cards.
+for (const [name, style, medium] of SHOWCASE) {
+  fig(['export', `${name}.fig.json`, '--style', style, '--medium', medium, '--to', 'svg,png', '--out', 'out', '--json']);
+  const base = path.join(tmp, 'out', name);
+  toWebp(`${base}.png`, path.join(out, 'gallery', `${name}.webp`), { w: 1440, h: 1080, bg: paperOf(`${base}.svg`), margin: 0.07 });
+  console.log('gallery', name, style, medium);
+}
+
+// 2. The interactive reader, opened on one node so its detail card shows.
+fig(['finalize', 'ai-support.fig.json', '--out', 'html', '--no-browser-check', '--json']);
+const readerPng = path.join(tmp, 'reader.png');
+shot(`${pathToFileURL(path.join(tmp, 'html', 'ai-support.html')).href}?focus=agent&theme=light`, readerPng);
+toWebp(readerPng, path.join(out, 'reader.webp'), { w: 2000, h: 1250 });
+
+// 3. A revision of the same figure: a guardrail before the model, the retriever renamed, the CRM gone.
+const head = JSON.parse(readFileSync(path.join(tmp, 'ai-support.fig.json'), 'utf8'));
+head.components = head.components.filter((c) => c.id !== 'crm');
+head.connections = head.connections.filter((e) => e.from !== 'crm' && e.to !== 'crm');
+Object.assign(head.components.find((c) => c.id === 'rag'), { label: 'Hybrid retriever', note: 'BM25 + vectors' });
+head.components.splice(head.components.findIndex((c) => c.id === 'agent') + 1, 0, { id: 'guard', label: 'Guardrails', role: 'policy', note: 'PII filter', parent: 'svc' });
+head.connections.find((e) => e.from === 'agent' && e.to === 'llm').from = 'guard';
+head.connections.push({ from: 'agent', to: 'guard', kind: 'emphasis' });
+head.mainPath = ['user', 'web', 'gw', 'conv', 'agent', 'guard', 'llm'];
+head.tiers = [['user', 'edge'], ['prod'], ['llm']];
+writeFileSync(path.join(tmp, 'ai-support-next.fig.json'), JSON.stringify(head));
+fig(['diff', 'ai-support.fig.json', 'ai-support-next.fig.json', '--style', 'product-light', '--out', 'html', '--json']);
+const diffPng = path.join(tmp, 'diff.png');
+shot(pathToFileURL(path.join(tmp, 'html', 'ai-support-next.diff.html')).href, diffPng);
+toWebp(diffPng, path.join(out, 'diff.webp'), { w: 2000, h: 1250 });
+
+// 4. One structure file in twelve styles, four from each family.
+const FAMILY = {
+  'ml-paper-pastel': 'science', 'journal-plain': 'science', 'textbook-line': 'science',
+  'sketch-marker': 'hand-drawn', 'whiteboard': 'hand-drawn', 'chalkboard': 'hand-drawn', 'sticky-notes': 'hand-drawn', 'pencil-draft': 'hand-drawn', 'notebook': 'hand-drawn',
+  'product-light': 'engineering', 'blueprint': 'engineering', 'console-dark': 'engineering',
+};
+const agent = JSON.parse(readFileSync(path.join(examples, 'agent.fig.json'), 'utf8'));
+const tiles = Object.entries(FAMILY).map(([style, family]) => {
+  const p = produce(structuredClone(agent), { style, medium: 'doc.wide', cjk: false });
+  if (!p.ok) throw new Error(`${style}: ${p.diagnostics.filter((d) => d.severity === 'error').map((d) => d.code)}`);
+  return { svg: p.rendered.svg, width: p.result.scene.width, height: p.result.scene.height, label: style, sub: family, status: p.status };
+});
+const sheet = sheetSvg(tiles, { columns: 3, title: 'One structure file, twelve of the seventeen styles', maxTileWidth: 620 });
+const stylesPng = path.join(tmp, 'styles.png');
+svgToPng(sheet.svg, stylesPng, { width: sheet.width, height: sheet.height, unit: 'px', scale: 2 });
+toWebp(stylesPng, path.join(out, 'styles.webp'), { w: 2000, h: 1250, bg: '#f3f1ec' });
 
 rmSync(tmp, { recursive: true, force: true });
-console.log(`wrote kinds-sheet.png, reader.png, diff.png to ${out}`);
+console.log(`wrote gallery/*.webp, reader.webp, diff.webp and styles.webp to ${out}`);

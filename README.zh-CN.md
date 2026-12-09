@@ -45,7 +45,7 @@
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="#figure-studio"><img src="./dist/imgs/figure-studio/kinds-sheet.png" alt="Figure Studio Skill" width="100%"></a>
+<a href="#figure-studio"><img src="./dist/imgs/covers/figure-studio.webp" alt="Figure Studio Skill" width="100%"></a>
 <br/><a href="#figure-studio"><strong>figure-studio</strong></a>
 <br/><sub>用代码画图，一份结构三种交付</sub>
 </td>
@@ -352,7 +352,7 @@
 
 ### [`figure-studio`](./skills/figure-studio)
 
-![十四种图种中的六种](./dist/imgs/figure-studio/kinds-sheet.png)
+![Figure Studio Skill](./dist/imgs/covers/figure-studio.webp)
 
 **类别：** 图解 / 科研绘图
 
@@ -370,11 +370,34 @@
 - **`fig diff` 画改动**：按 `id` 对齐元素，不按位置；增、删、改、移动的元素逐个列出
 - **17 种画风和行内公式**：分科研、手绘、工程三组；任何标签里写 `$...$` 都会排成真正的 SVG 文字
 
+十二个示例，各用最合适的画风和尺寸。点开能看到它的结构文件。
+
 <table>
 <tr>
-<td align="center" width="33%"><a href="./skills/figure-studio/README.zh-CN.md#一份结构三种交付"><img src="./dist/imgs/figure-studio/reader.png" alt="交互式阅读页" /></a><br /><sub>交互式阅读页</sub></td>
-<td align="center" width="33%"><a href="./skills/figure-studio/README.zh-CN.md#还能做什么"><img src="./dist/imgs/figure-studio/diff.png" alt="对比" /></a><br /><sub>对比</sub></td>
-<td align="center" width="33%"><a href="./skills/figure-studio/README.zh-CN.md#十七种画风"><img src="./dist/imgs/figure-studio/styles-sheet.png" alt="画风" /></a><br /><sub>画风</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/ai-support.fig.json"><img src="./dist/imgs/figure-studio/gallery/ai-support.webp" alt="AI 客服平台" /></a><br /><sub><code>architecture</code> · product-light<br />AI 客服平台</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/rag-method.fig.json"><img src="./dist/imgs/figure-studio/gallery/rag-method.webp" alt="RAG 方法图" /></a><br /><sub><code>pipeline</code> · ml-paper-pastel<br />RAG 方法图</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/oauth-pkce.fig.json"><img src="./dist/imgs/figure-studio/gallery/oauth-pkce.webp" alt="OAuth PKCE 登录" /></a><br /><sub><code>sequence</code> · product-dark<br />OAuth PKCE 登录</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/order-lifecycle.fig.json"><img src="./dist/imgs/figure-studio/gallery/order-lifecycle.webp" alt="订单状态机" /></a><br /><sub><code>lifecycle</code> · swiss-grid<br />订单状态机</sub></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/commerce-erd.fig.json"><img src="./dist/imgs/figure-studio/gallery/commerce-erd.webp" alt="电商数据模型" /></a><br /><sub><code>erd</code> · blueprint<br />电商数据模型</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/release-workflow.fig.json"><img src="./dist/imgs/figure-studio/gallery/release-workflow.webp" alt="发布流程" /></a><br /><sub><code>workflow</code> · console-dark<br />发布流程</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/payment-incident.fig.json"><img src="./dist/imgs/figure-studio/gallery/payment-incident.webp" alt="支付事故时间线" /></a><br /><sub><code>timeline</code> · editorial-hairline<br />支付事故时间线</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/checkout-trace.fig.json"><img src="./dist/imgs/figure-studio/gallery/checkout-trace.webp" alt="下单链路追踪" /></a><br /><sub><code>waterfall</code> · product-light<br />下单链路追踪</sub></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/system-design.fig.json"><img src="./dist/imgs/figure-studio/gallery/system-design.webp" alt="系统设计脑图" /></a><br /><sub><code>mindmap</code> · sticky-notes<br />系统设计脑图</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/nsfc-roadmap.fig.json"><img src="./dist/imgs/figure-studio/gallery/nsfc-roadmap.webp" alt="国自然技术路线图" /></a><br /><sub><code>layers</code> · cn-thesis<br />国自然技术路线图</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/paper-panels.fig.json"><img src="./dist/imgs/figure-studio/gallery/paper-panels.webp" alt="论文多分图" /></a><br /><sub><code>multipanel</code> · journal-plain<br />论文多分图</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/data-flywheel.fig.json"><img src="./dist/imgs/figure-studio/gallery/data-flywheel.webp" alt="数据飞轮" /></a><br /><sub><code>cycle</code> · chalkboard<br />数据飞轮</sub></td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td align="center" width="33%"><a href="./skills/figure-studio/README.zh-CN.md#一份结构三种交付"><img src="./dist/imgs/figure-studio/reader.webp" alt="交互式阅读页" /></a><br /><sub>交互式阅读页</sub></td>
+<td align="center" width="33%"><a href="./skills/figure-studio/README.zh-CN.md#还能做什么"><img src="./dist/imgs/figure-studio/diff.webp" alt="对比" /></a><br /><sub>对比</sub></td>
+<td align="center" width="33%"><a href="./skills/figure-studio/README.zh-CN.md#十七种画风"><img src="./dist/imgs/figure-studio/styles.webp" alt="画风" /></a><br /><sub>画风</sub></td>
 </tr>
 </table>
 

@@ -1,0 +1,116 @@
+{
+  "schema": 2,
+  "kind": "lifecycle",
+  "title": "Order lifecycle",
+  "states": [
+    {
+      "id": "start",
+      "label": "Cart",
+      "type": "start"
+    },
+    {
+      "id": "pending",
+      "label": "Pending payment",
+      "type": "waiting"
+    },
+    {
+      "id": "paid",
+      "label": "Paid"
+    },
+    {
+      "id": "packed",
+      "label": "Packed"
+    },
+    {
+      "id": "shipped",
+      "label": "Shipped",
+      "note": "tracking no."
+    },
+    {
+      "id": "delivered",
+      "label": "Delivered",
+      "type": "success"
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "type": "terminal"
+    },
+    {
+      "id": "cancelled",
+      "label": "Cancelled",
+      "type": "failure"
+    },
+    {
+      "id": "refund",
+      "label": "Refund requested",
+      "type": "waiting"
+    },
+    {
+      "id": "refunded",
+      "label": "Refunded",
+      "type": "terminal"
+    }
+  ],
+  "transitions": [
+    [
+      "start",
+      "pending",
+      "checkout"
+    ],
+    [
+      "pending",
+      "paid",
+      "payment ok"
+    ],
+    [
+      "pending",
+      "cancelled",
+      "timeout 30 min"
+    ],
+    [
+      "paid",
+      "packed",
+      "pick"
+    ],
+    [
+      "packed",
+      "shipped",
+      "hand over"
+    ],
+    [
+      "shipped",
+      "delivered",
+      "signed"
+    ],
+    [
+      "delivered",
+      "closed",
+      "7 days"
+    ],
+    [
+      "delivered",
+      "refund",
+      "return"
+    ],
+    [
+      "paid",
+      "refund",
+      "cancel"
+    ],
+    [
+      "refund",
+      "refunded",
+      "approved"
+    ]
+  ],
+  "mainPath": [
+    "start",
+    "pending",
+    "paid",
+    "packed",
+    "shipped",
+    "delivered",
+    "closed"
+  ]
+}

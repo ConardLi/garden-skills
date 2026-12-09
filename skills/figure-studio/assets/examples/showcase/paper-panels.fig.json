@@ -1,0 +1,193 @@
+{
+  "schema": 2,
+  "kind": "multipanel",
+  "title": "Method overview",
+  "panels": [
+    {
+      "label": "Pre-training",
+      "figure": {
+        "kind": "pipeline",
+        "nodes": [
+          {
+            "id": "x",
+            "kind": "data",
+            "label": "Image",
+            "glyph": "image"
+          },
+          {
+            "id": "mask",
+            "kind": "operator",
+            "label": "×"
+          },
+          {
+            "id": "enc",
+            "kind": "module",
+            "label": "ViT encoder",
+            "glyph": "encoder",
+            "state": "trainable"
+          },
+          {
+            "id": "dec",
+            "kind": "module",
+            "label": "Decoder",
+            "glyph": "decoder",
+            "state": "trainable"
+          },
+          {
+            "id": "rec",
+            "kind": "data",
+            "label": "$\\hat{x}$",
+            "glyph": "featuremap"
+          }
+        ],
+        "edges": [
+          [
+            "x",
+            "mask",
+            "75% masked"
+          ],
+          [
+            "mask",
+            "enc"
+          ],
+          [
+            "enc",
+            "dec",
+            "$\\mathbf{z}$"
+          ],
+          [
+            "dec",
+            "rec"
+          ]
+        ],
+        "mainPath": [
+          "x",
+          "mask",
+          "enc",
+          "dec",
+          "rec"
+        ]
+      }
+    },
+    {
+      "label": "Fine-tuning",
+      "figure": {
+        "kind": "pipeline",
+        "nodes": [
+          {
+            "id": "x",
+            "kind": "data",
+            "label": "Image",
+            "glyph": "image"
+          },
+          {
+            "id": "enc",
+            "kind": "module",
+            "label": "ViT encoder",
+            "glyph": "encoder",
+            "state": "frozen"
+          },
+          {
+            "id": "head",
+            "kind": "module",
+            "label": "Linear head",
+            "state": "trainable",
+            "focal": true
+          },
+          {
+            "id": "y",
+            "kind": "data",
+            "label": "$p(y\\mid x)$"
+          }
+        ],
+        "edges": [
+          [
+            "x",
+            "enc"
+          ],
+          [
+            "enc",
+            "head",
+            "[CLS]"
+          ],
+          [
+            "head",
+            "y"
+          ]
+        ],
+        "mainPath": [
+          "x",
+          "enc",
+          "head",
+          "y"
+        ]
+      }
+    },
+    {
+      "label": "Attention block",
+      "figure": {
+        "kind": "pipeline",
+        "nodes": [
+          {
+            "id": "h",
+            "kind": "data",
+            "label": "$\\mathbf{h}_{l}$",
+            "glyph": "tokens"
+          },
+          {
+            "id": "ln",
+            "kind": "module",
+            "label": "LayerNorm"
+          },
+          {
+            "id": "att",
+            "kind": "module",
+            "label": "Attention",
+            "note": "$\\sigma(QK^\\top/\\sqrt{d_k})V$"
+          },
+          {
+            "id": "add",
+            "kind": "operator",
+            "label": "+"
+          },
+          {
+            "id": "o",
+            "kind": "data",
+            "label": "$\\mathbf{h}_{l+1}$",
+            "glyph": "tokens"
+          }
+        ],
+        "edges": [
+          [
+            "h",
+            "ln"
+          ],
+          [
+            "ln",
+            "att"
+          ],
+          [
+            "att",
+            "add"
+          ],
+          [
+            "add",
+            "o"
+          ],
+          {
+            "from": "h",
+            "to": "add",
+            "kind": "skip"
+          }
+        ],
+        "mainPath": [
+          "h",
+          "ln",
+          "att",
+          "add",
+          "o"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "schema": 2,
+  "kind": "erd",
+  "title": "Store schema",
+  "tables": [
+    {
+      "id": "users",
+      "domain": "identity",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "pk": true
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "unique": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        }
+      ]
+    },
+    {
+      "id": "addresses",
+      "domain": "identity",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "pk": true
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "ref": "users.id"
+        },
+        {
+          "name": "city",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "products",
+      "domain": "catalog",
+      "columns": [
+        {
+          "name": "sku",
+          "type": "text",
+          "pk": true
+        },
+        {
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "name": "price",
+          "type": "numeric"
+        }
+      ]
+    },
+    {
+      "id": "inventory",
+      "domain": "catalog",
+      "columns": [
+        {
+          "name": "sku",
+          "type": "text",
+          "pk": true,
+          "ref": "products.sku"
+        },
+        {
+          "name": "on_hand",
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "id": "orders",
+      "domain": "commerce",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "pk": true
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "ref": "users.id"
+        },
+        {
+          "name": "ship_to",
+          "type": "uuid",
+          "ref": "addresses.id"
+        },
+        {
+          "name": "status",
+          "type": "text"
+        },
+        {
+          "name": "total",
+          "type": "numeric"
+        }
+      ]
+    },
+    {
+      "id": "order_items",
+      "domain": "commerce",
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "uuid",
+          "ref": "orders.id"
+        },
+        {
+          "name": "sku",
+          "type": "text",
+          "ref": "products.sku"
+        },
+        {
+          "name": "qty",
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "id": "payments",
+      "domain": "commerce",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "pk": true
+        },
+        {
+          "name": "order_id",
+          "type": "uuid",
+          "ref": "orders.id",
+          "unique": true
+        },
+        {
+          "name": "amount",
+          "type": "numeric"
+        },
+        {
+          "name": "paid_at",
+          "type": "timestamptz",
+          "nullable": true
+        }
+      ]
+    }
+  ]
+}

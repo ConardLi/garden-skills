@@ -1,0 +1,115 @@
+{
+  "schema": 2,
+  "kind": "sequence",
+  "title": "OAuth 2.0 authorization code with PKCE",
+  "participants": [
+    {
+      "id": "user",
+      "label": "User",
+      "role": "user"
+    },
+    {
+      "id": "app",
+      "label": "Single-page app",
+      "role": "frontend"
+    },
+    {
+      "id": "as",
+      "label": "Authorization server",
+      "role": "security"
+    },
+    {
+      "id": "api",
+      "label": "Resource API"
+    }
+  ],
+  "messages": [
+    {
+      "from": "user",
+      "to": "app",
+      "label": "Sign in"
+    },
+    {
+      "from": "app",
+      "to": "app",
+      "label": "make PKCE pair"
+    },
+    {
+      "from": "app",
+      "to": "as",
+      "label": "GET /authorize?code_challenge",
+      "activate": true
+    },
+    {
+      "from": "as",
+      "to": "user",
+      "label": "login + consent",
+      "kind": "security"
+    },
+    {
+      "from": "user",
+      "to": "as",
+      "label": "approve"
+    },
+    {
+      "from": "as",
+      "to": "app",
+      "label": "302 redirect with code",
+      "kind": "return",
+      "deactivate": true
+    },
+    {
+      "from": "app",
+      "to": "as",
+      "label": "POST /token (code, verifier)",
+      "activate": true
+    },
+    {
+      "fragment": "alt",
+      "branches": [
+        {
+          "guard": "verifier ok",
+          "events": [
+            {
+              "from": "as",
+              "to": "app",
+              "label": "access + refresh token",
+              "kind": "return",
+              "deactivate": true
+            }
+          ]
+        },
+        {
+          "guard": "else",
+          "events": [
+            {
+              "from": "as",
+              "to": "app",
+              "label": "400 invalid_grant",
+              "kind": "return"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fragment": "loop",
+      "guard": "each call",
+      "events": [
+        {
+          "from": "app",
+          "to": "api",
+          "label": "GET /me (Bearer token)",
+          "activate": true
+        },
+        {
+          "from": "api",
+          "to": "app",
+          "label": "200 profile",
+          "kind": "return",
+          "deactivate": true
+        }
+      ]
+    }
+  ]
+}
