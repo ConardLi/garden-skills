@@ -1,0 +1,10 @@
+{
+  "schema": 1, "title": "数据飞轮", "pattern": "cycle",
+  "nodes": [
+    { "id": "use", "label": "用户使用" }, { "id": "log", "kind": "data", "label": "行为日志" },
+    { "id": "label", "label": "自动标注" }, { "id": "train", "label": "模型训练", "focal": true },
+    { "id": "ship", "label": "上线发布" }, { "id": "hub", "kind": "store", "label": "数据湖" }
+  ],
+  "edges": [["use", "log"], ["log", "label"], ["label", "train"], ["train", "ship"], ["ship", "use"], ["log", "hub", "沉淀"]],
+  "mainPath": ["use", "log", "label", "train", "ship"]
+}

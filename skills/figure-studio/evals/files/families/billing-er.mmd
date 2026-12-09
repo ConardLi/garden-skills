@@ -1,0 +1,31 @@
+erDiagram
+    CUSTOMER ||--o{ SUBSCRIPTION : owns
+    PLAN ||--o{ SUBSCRIPTION : "priced by"
+    SUBSCRIPTION ||--|{ INVOICE : bills
+    INVOICE ||--o{ PAYMENT : "settled by"
+    CUSTOMER {
+        uuid id PK
+        string email UK
+        timestamp created_at
+    }
+    PLAN {
+        uuid id PK
+        string name
+        int price_cents
+    }
+    SUBSCRIPTION {
+        uuid id PK
+        uuid customer_id FK
+        uuid plan_id FK
+        string status
+    }
+    INVOICE {
+        uuid id PK
+        uuid subscription_id FK
+        int amount_cents
+    }
+    PAYMENT {
+        uuid id PK
+        uuid invoice_id FK
+        string provider_ref
+    }

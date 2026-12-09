@@ -1,0 +1,95 @@
+{
+  "schema": 2,
+  "kind": "timeline",
+  "title": "Payments outage, 4 March",
+  "timezone": "UTC",
+  "lanes": [
+    {
+      "id": "sys",
+      "label": "Systems"
+    },
+    {
+      "id": "team",
+      "label": "On-call"
+    },
+    {
+      "id": "cust",
+      "label": "Customers"
+    }
+  ],
+  "events": [
+    {
+      "id": "deploy",
+      "at": "2026-03-04T09:00:00Z",
+      "title": "Deploy v42",
+      "lane": "sys",
+      "kind": "deploy",
+      "detail": "new retry policy"
+    },
+    {
+      "id": "alert",
+      "at": "2026-03-04T09:12:00Z",
+      "title": "5xx alert",
+      "lane": "sys",
+      "kind": "alert",
+      "detail": "error rate 8%"
+    },
+    {
+      "id": "tickets",
+      "at": "2026-03-04T09:14:00Z",
+      "title": "Support tickets spike",
+      "lane": "cust",
+      "kind": "incident"
+    },
+    {
+      "id": "page",
+      "at": "2026-03-04T09:15:00Z",
+      "title": "Page on-call",
+      "lane": "team",
+      "kind": "action"
+    },
+    {
+      "id": "diag",
+      "at": "2026-03-04T09:24:00Z",
+      "title": "Retry storm found",
+      "lane": "team",
+      "kind": "action"
+    },
+    {
+      "id": "rollback",
+      "at": "2026-03-04T09:31:00Z",
+      "title": "Roll back",
+      "lane": "team",
+      "kind": "mitigation"
+    },
+    {
+      "id": "ok",
+      "at": "2026-03-04T09:40:00Z",
+      "title": "Recovered",
+      "lane": "sys",
+      "kind": "recovery"
+    },
+    {
+      "id": "status",
+      "at": "2026-03-04T09:52:00Z",
+      "title": "Status page resolved",
+      "lane": "cust",
+      "kind": "resolved"
+    }
+  ],
+  "links": [
+    [
+      "deploy",
+      "alert",
+      "causes"
+    ],
+    [
+      "alert",
+      "page"
+    ],
+    [
+      "rollback",
+      "ok"
+    ]
+  ]
+}

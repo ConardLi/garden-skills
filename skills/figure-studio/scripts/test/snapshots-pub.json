@@ -1,0 +1,952 @@
+{
+ "v2:architecture/paper.nature.double/journal-plain": {
+  "svg": "73bbac8b638af068",
+  "status": "pass",
+  "size": "497x136"
+ },
+ "v2:architecture/paper.nature.double/ml-paper-pastel": {
+  "svg": "763c382b82f77b55",
+  "status": "pass",
+  "size": "497x138"
+ },
+ "v2:architecture/thesis.cn/print-grayscale": {
+  "svg": "efc05cb50bef0fb8",
+  "status": "pass",
+  "size": "293x569"
+ },
+ "v2:architecture/thesis.cn/cn-thesis": {
+  "svg": "cb719b8ec151dfb3",
+  "status": "pass",
+  "size": "293x569"
+ },
+ "v2:architecture/slide.16x9/editorial-hairline": {
+  "svg": "c7d07cdffbb11cff",
+  "status": "fail",
+  "size": "915x586"
+ },
+ "v2:architecture/slide.16x9/sketch-marker": {
+  "svg": "749ee8aa2f913ba3",
+  "status": "fail",
+  "size": "814x597"
+ },
+ "v2:architecture/social.xhs/sketch-marker": {
+  "svg": "8bbcc7e99dde10a7",
+  "status": "fail",
+  "size": "1080x1440"
+ },
+ "v2:architecture/social.xhs/notebook": {
+  "svg": "f36652d881f78ad4",
+  "status": "fail",
+  "size": "1080x1440"
+ },
+ "v2:architecture/doc.wide/editorial-hairline": {
+  "svg": "d322680811c1abae",
+  "status": "pass",
+  "size": "472x960"
+ },
+ "v2:architecture/doc.wide/swiss-grid": {
+  "svg": "18e961e8a8c004d3",
+  "status": "pass",
+  "size": "471x939"
+ },
+ "v2:c4/paper.nature.double/journal-plain": {
+  "svg": "bf3bffda01450fb7",
+  "status": "pass",
+  "size": "395x60"
+ },
+ "v2:c4/paper.nature.double/ml-paper-pastel": {
+  "svg": "2d8a0d7fb28ee1cb",
+  "status": "pass",
+  "size": "410x64"
+ },
+ "v2:c4/thesis.cn/print-grayscale": {
+  "svg": "e15183e6d530e6b1",
+  "status": "pass",
+  "size": "168x331"
+ },
+ "v2:c4/thesis.cn/cn-thesis": {
+  "svg": "93e4a68d039ec094",
+  "status": "pass",
+  "size": "177x334"
+ },
+ "v2:c4/slide.16x9/editorial-hairline": {
+  "svg": "eceb62cf90a78bd3",
+  "status": "pass",
+  "size": "800x348"
+ },
+ "v2:c4/slide.16x9/sketch-marker": {
+  "svg": "a5fb44be7a8186b5",
+  "status": "pass",
+  "size": "814x390"
+ },
+ "v2:c4/social.xhs/sketch-marker": {
+  "svg": "d33986c3713672c0",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v2:c4/social.xhs/notebook": {
+  "svg": "8ec7caaae193df15",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v2:c4/doc.wide/editorial-hairline": {
+  "svg": "1441dcc1ba137556",
+  "status": "pass",
+  "size": "944x149"
+ },
+ "v2:c4/doc.wide/swiss-grid": {
+  "svg": "9d7ed44cc752f669",
+  "status": "pass",
+  "size": "926x149"
+ },
+ "v2:class/paper.nature.double/journal-plain": {
+  "svg": "e5d2eada3bb07a35",
+  "status": "pass",
+  "size": "141x217"
+ },
+ "v2:class/paper.nature.double/ml-paper-pastel": {
+  "svg": "3916ed97e2605283",
+  "status": "pass",
+  "size": "148x226"
+ },
+ "v2:class/thesis.cn/print-grayscale": {
+  "svg": "3c49856f2e909a0c",
+  "status": "pass",
+  "size": "212x327"
+ },
+ "v2:class/thesis.cn/cn-thesis": {
+  "svg": "4027854babbda417",
+  "status": "pass",
+  "size": "212x327"
+ },
+ "v2:class/slide.16x9/editorial-hairline": {
+  "svg": "a6c147462763beb1",
+  "status": "fail",
+  "size": "368x558"
+ },
+ "v2:class/slide.16x9/sketch-marker": {
+  "svg": "b1c41a257591ea8e",
+  "status": "fail",
+  "size": "374x515"
+ },
+ "v2:class/social.xhs/sketch-marker": {
+  "svg": "03a0324a95c773f0",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v2:class/social.xhs/notebook": {
+  "svg": "0062879cef17cf60",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v2:class/doc.wide/editorial-hairline": {
+  "svg": "60e728a6b0dd5e60",
+  "status": "pass",
+  "size": "343x544"
+ },
+ "v2:class/doc.wide/swiss-grid": {
+  "svg": "2810d214573ebaac",
+  "status": "pass",
+  "size": "341x529"
+ },
+ "v2:dataflow/paper.nature.double/journal-plain": {
+  "svg": "7965b0ef9fbcfb41",
+  "status": "pass",
+  "size": "216x98"
+ },
+ "v2:dataflow/paper.nature.double/ml-paper-pastel": {
+  "svg": "846195bc8809ef09",
+  "status": "pass",
+  "size": "247x98"
+ },
+ "v2:dataflow/thesis.cn/print-grayscale": {
+  "svg": "454c78c323942e16",
+  "status": "pass",
+  "size": "317x142"
+ },
+ "v2:dataflow/thesis.cn/cn-thesis": {
+  "svg": "e39dfd47c58f3ca5",
+  "status": "pass",
+  "size": "318x142"
+ },
+ "v2:dataflow/slide.16x9/editorial-hairline": {
+  "svg": "e85a8ceacf348c88",
+  "status": "pass",
+  "size": "849x353"
+ },
+ "v2:dataflow/slide.16x9/sketch-marker": {
+  "svg": "694ffe13c5cfbf7d",
+  "status": "pass",
+  "size": "798x388"
+ },
+ "v2:dataflow/social.xhs/sketch-marker": {
+  "svg": "c5d557f4f19750f6",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v2:dataflow/social.xhs/notebook": {
+  "svg": "ea14a635cfc6128c",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v2:dataflow/doc.wide/editorial-hairline": {
+  "svg": "1ee2687db1680947",
+  "status": "pass",
+  "size": "527x230"
+ },
+ "v2:dataflow/doc.wide/swiss-grid": {
+  "svg": "9c710ab43df25bd1",
+  "status": "pass",
+  "size": "584x227"
+ },
+ "v2:erd/paper.nature.double/journal-plain": {
+  "svg": "7a0b96f5d2b5aa22",
+  "status": "pass",
+  "size": "305x166"
+ },
+ "v2:erd/paper.nature.double/ml-paper-pastel": {
+  "svg": "dd4af4eb6f94f709",
+  "status": "pass",
+  "size": "319x174"
+ },
+ "v2:erd/thesis.cn/print-grayscale": {
+  "svg": "ac95ae349ab4f228",
+  "status": "pass",
+  "size": "408x226"
+ },
+ "v2:erd/thesis.cn/cn-thesis": {
+  "svg": "0c449ecd0b1ac324",
+  "status": "pass",
+  "size": "408x226"
+ },
+ "v2:erd/slide.16x9/editorial-hairline": {
+  "svg": "e0f20d496507f820",
+  "status": "fail",
+  "size": "771x415"
+ },
+ "v2:erd/slide.16x9/sketch-marker": {
+  "svg": "ddb695463b3c7eae",
+  "status": "fail",
+  "size": "720x422"
+ },
+ "v2:erd/social.xhs/sketch-marker": {
+  "svg": "af170d90b41d2792",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v2:erd/social.xhs/notebook": {
+  "svg": "3d3d813f339270e3",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v2:erd/doc.wide/editorial-hairline": {
+  "svg": "99bc36ffb86bbd04",
+  "status": "pass",
+  "size": "746x408"
+ },
+ "v2:erd/doc.wide/swiss-grid": {
+  "svg": "89b16cefcf471bbf",
+  "status": "pass",
+  "size": "733x406"
+ },
+ "v2:lifecycle/paper.nature.double/journal-plain": {
+  "svg": "44ac3f606b5b7359",
+  "status": "pass",
+  "size": "397x79"
+ },
+ "v2:lifecycle/paper.nature.double/ml-paper-pastel": {
+  "svg": "d7ccf8f102da66f4",
+  "status": "pass",
+  "size": "421x82"
+ },
+ "v2:lifecycle/thesis.cn/print-grayscale": {
+  "svg": "e881f6ca8987ad02",
+  "status": "pass",
+  "size": "201x343"
+ },
+ "v2:lifecycle/thesis.cn/cn-thesis": {
+  "svg": "1f6e1be1a17c8944",
+  "status": "pass",
+  "size": "202x347"
+ },
+ "v2:lifecycle/slide.16x9/editorial-hairline": {
+  "svg": "78383561c2a37c40",
+  "status": "fail",
+  "size": "1024x203"
+ },
+ "v2:lifecycle/slide.16x9/sketch-marker": {
+  "svg": "4a333e57c954a19f",
+  "status": "fail",
+  "size": "960x203"
+ },
+ "v2:lifecycle/social.xhs/sketch-marker": {
+  "svg": "73cfb8452152e4e8",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v2:lifecycle/social.xhs/notebook": {
+  "svg": "4ef24cb5af1c970c",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v2:lifecycle/doc.wide/editorial-hairline": {
+  "svg": "5c6c0d005998d874",
+  "status": "pass",
+  "size": "988x196"
+ },
+ "v2:lifecycle/doc.wide/swiss-grid": {
+  "svg": "a870327fec1786a5",
+  "status": "pass",
+  "size": "998x195"
+ },
+ "v2:mindmap/paper.nature.double/journal-plain": {
+  "svg": "f93e80ee7c19eac2",
+  "status": "pass",
+  "size": "342x107"
+ },
+ "v2:mindmap/paper.nature.double/ml-paper-pastel": {
+  "svg": "9a2987d12ad24db6",
+  "status": "pass",
+  "size": "352x115"
+ },
+ "v2:mindmap/thesis.cn/print-grayscale": {
+  "svg": "6d9814a1831f2571",
+  "status": "pass",
+  "size": "414x135"
+ },
+ "v2:mindmap/thesis.cn/cn-thesis": {
+  "svg": "38e8fd216a89db32",
+  "status": "pass",
+  "size": "414x135"
+ },
+ "v2:mindmap/slide.16x9/editorial-hairline": {
+  "svg": "aec409fe2f853d44",
+  "status": "pass",
+  "size": "844x265"
+ },
+ "v2:mindmap/slide.16x9/sketch-marker": {
+  "svg": "fb795c4887d104b9",
+  "status": "pass",
+  "size": "745x295"
+ },
+ "v2:mindmap/social.xhs/sketch-marker": {
+  "svg": "93c980e41d42393f",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v2:mindmap/social.xhs/notebook": {
+  "svg": "b2c4a2a395254323",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v2:mindmap/doc.wide/editorial-hairline": {
+  "svg": "d5781de233d36335",
+  "status": "pass",
+  "size": "842x277"
+ },
+ "v2:mindmap/doc.wide/swiss-grid": {
+  "svg": "e3295bcba05f827a",
+  "status": "pass",
+  "size": "847x272"
+ },
+ "v2:multipanel/paper.nature.double/journal-plain": {
+  "svg": "1a790bc8d0399252",
+  "status": "pass",
+  "size": "347x66"
+ },
+ "v2:multipanel/paper.nature.double/ml-paper-pastel": {
+  "svg": "f15e76832d8af811",
+  "status": "pass",
+  "size": "382x68"
+ },
+ "v2:multipanel/thesis.cn/print-grayscale": {
+  "svg": "70703f75194ae67a",
+  "status": "pass",
+  "size": "258x207"
+ },
+ "v2:multipanel/thesis.cn/cn-thesis": {
+  "svg": "011138770065788a",
+  "status": "pass",
+  "size": "258x207"
+ },
+ "v2:multipanel/slide.16x9/editorial-hairline": {
+  "svg": "c080bf8269180d54",
+  "status": "pass",
+  "size": "552x383"
+ },
+ "v2:multipanel/slide.16x9/sketch-marker": {
+  "svg": "6f1882a49a4e624e",
+  "status": "pass",
+  "size": "470x375"
+ },
+ "v2:multipanel/social.xhs/sketch-marker": {
+  "svg": "8e2a05c0cf3133cf",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v2:multipanel/social.xhs/notebook": {
+  "svg": "e6ea5d9d4d74ba3e",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v2:multipanel/doc.wide/editorial-hairline": {
+  "svg": "9693ac6172df3c3f",
+  "status": "pass",
+  "size": "917x157"
+ },
+ "v2:multipanel/doc.wide/swiss-grid": {
+  "svg": "fea1cf3d8577717f",
+  "status": "pass",
+  "size": "899x162"
+ },
+ "v2:quadrant/paper.nature.double/journal-plain": {
+  "svg": "d59380f72e98350c",
+  "status": "pass",
+  "size": "302x251"
+ },
+ "v2:quadrant/paper.nature.double/ml-paper-pastel": {
+  "svg": "400c175b40123cd4",
+  "status": "fail",
+  "size": "313x260"
+ },
+ "v2:quadrant/thesis.cn/print-grayscale": {
+  "svg": "adf6894f64a55c16",
+  "status": "pass",
+  "size": "417x375"
+ },
+ "v2:quadrant/thesis.cn/cn-thesis": {
+  "svg": "70067a8bd088639e",
+  "status": "pass",
+  "size": "417x375"
+ },
+ "v2:quadrant/slide.16x9/editorial-hairline": {
+  "svg": "1657f76df2bf5e64",
+  "status": "pass",
+  "size": "845x386"
+ },
+ "v2:quadrant/slide.16x9/sketch-marker": {
+  "svg": "dc7978920f55cd45",
+  "status": "pass",
+  "size": "849x385"
+ },
+ "v2:quadrant/social.xhs/sketch-marker": {
+  "svg": "33dc46674d4b6069",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v2:quadrant/social.xhs/notebook": {
+  "svg": "f89370ddbb9a11cc",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v2:quadrant/doc.wide/editorial-hairline": {
+  "svg": "e2323789b6aa960b",
+  "status": "pass",
+  "size": "723x602"
+ },
+ "v2:quadrant/doc.wide/swiss-grid": {
+  "svg": "aeaa97d9dd8b6c12",
+  "status": "pass",
+  "size": "749x623"
+ },
+ "v2:sequence/paper.nature.double/journal-plain": {
+  "svg": "c2246237f034a0d4",
+  "status": "pass",
+  "size": "257x315"
+ },
+ "v2:sequence/paper.nature.double/ml-paper-pastel": {
+  "svg": "b0b8aec67fb1424c",
+  "status": "pass",
+  "size": "273x316"
+ },
+ "v2:sequence/thesis.cn/print-grayscale": {
+  "svg": "8732d084898454e3",
+  "status": "pass",
+  "size": "384x474"
+ },
+ "v2:sequence/thesis.cn/cn-thesis": {
+  "svg": "80f25a96ccff4d77",
+  "status": "pass",
+  "size": "384x474"
+ },
+ "v2:sequence/slide.16x9/editorial-hairline": {
+  "svg": "08c0cc49bdc8979e",
+  "status": "fail",
+  "size": "672x803"
+ },
+ "v2:sequence/slide.16x9/sketch-marker": {
+  "svg": "d1e04b7152c66418",
+  "status": "fail",
+  "size": "651x689"
+ },
+ "v2:sequence/social.xhs/sketch-marker": {
+  "svg": "0eed8fc9474f4f1a",
+  "status": "fail",
+  "size": "1080x1440"
+ },
+ "v2:sequence/social.xhs/notebook": {
+  "svg": "83f1254898b9fa7e",
+  "status": "fail",
+  "size": "1080x1440"
+ },
+ "v2:sequence/doc.wide/editorial-hairline": {
+  "svg": "74a55dc3638eae05",
+  "status": "pass",
+  "size": "651x717"
+ },
+ "v2:sequence/doc.wide/swiss-grid": {
+  "svg": "68b8766f69879dbf",
+  "status": "pass",
+  "size": "646x717"
+ },
+ "v2:timeline/paper.nature.double/journal-plain": {
+  "svg": "187b26e06e0fed6c",
+  "status": "pass",
+  "size": "519x133"
+ },
+ "v2:timeline/paper.nature.double/ml-paper-pastel": {
+  "svg": "7fe02624b19727d7",
+  "status": "pass",
+  "size": "519x141"
+ },
+ "v2:timeline/thesis.cn/print-grayscale": {
+  "svg": "6c79d0794178a6a8",
+  "status": "pass",
+  "size": "425x306"
+ },
+ "v2:timeline/thesis.cn/cn-thesis": {
+  "svg": "2c638dcc4845017a",
+  "status": "pass",
+  "size": "425x306"
+ },
+ "v2:timeline/slide.16x9/editorial-hairline": {
+  "svg": "635168f983f0871e",
+  "status": "fail",
+  "size": "864x423"
+ },
+ "v2:timeline/slide.16x9/sketch-marker": {
+  "svg": "2d7be772efc578d4",
+  "status": "fail",
+  "size": "864x406"
+ },
+ "v2:timeline/social.xhs/sketch-marker": {
+  "svg": "ba7a0fb61c759251",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v2:timeline/social.xhs/notebook": {
+  "svg": "078e7052fe408d2f",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v2:timeline/doc.wide/editorial-hairline": {
+  "svg": "c263aab1ab1ef5d7",
+  "status": "pass",
+  "size": "1080x333"
+ },
+ "v2:timeline/doc.wide/swiss-grid": {
+  "svg": "191c460ee862dc7e",
+  "status": "pass",
+  "size": "1080x332"
+ },
+ "v2:tree/paper.nature.double/journal-plain": {
+  "svg": "ed37c5fe4c016f02",
+  "status": "pass",
+  "size": "287x95"
+ },
+ "v2:tree/paper.nature.double/ml-paper-pastel": {
+  "svg": "163293c086234070",
+  "status": "pass",
+  "size": "324x102"
+ },
+ "v2:tree/thesis.cn/print-grayscale": {
+  "svg": "000b603377cd8e6e",
+  "status": "pass",
+  "size": "276x226"
+ },
+ "v2:tree/thesis.cn/cn-thesis": {
+  "svg": "161ab132c13c17e8",
+  "status": "pass",
+  "size": "276x226"
+ },
+ "v2:tree/slide.16x9/editorial-hairline": {
+  "svg": "ac12a6ea6287974b",
+  "status": "pass",
+  "size": "831x280"
+ },
+ "v2:tree/slide.16x9/sketch-marker": {
+  "svg": "00bd1ff506ed4f96",
+  "status": "pass",
+  "size": "844x319"
+ },
+ "v2:tree/social.xhs/sketch-marker": {
+  "svg": "d1c3a7026b6c1390",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v2:tree/social.xhs/notebook": {
+  "svg": "4af9f407602c2996",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v2:tree/doc.wide/editorial-hairline": {
+  "svg": "4a51159177b4da9d",
+  "status": "pass",
+  "size": "738x249"
+ },
+ "v2:tree/doc.wide/swiss-grid": {
+  "svg": "4c9be393faec888e",
+  "status": "pass",
+  "size": "758x242"
+ },
+ "v2:waterfall/paper.nature.double/journal-plain": {
+  "svg": "f180b74e602a6955",
+  "status": "pass",
+  "size": "335x118"
+ },
+ "v2:waterfall/paper.nature.double/ml-paper-pastel": {
+  "svg": "2e3679a253c6f753",
+  "status": "pass",
+  "size": "335x118"
+ },
+ "v2:waterfall/thesis.cn/print-grayscale": {
+  "svg": "4861dbba71b9e524",
+  "status": "pass",
+  "size": "425x177"
+ },
+ "v2:waterfall/thesis.cn/cn-thesis": {
+  "svg": "d64a6789c206bca5",
+  "status": "pass",
+  "size": "425x177"
+ },
+ "v2:waterfall/slide.16x9/editorial-hairline": {
+  "svg": "84fd14c8fd933d95",
+  "status": "pass",
+  "size": "864x359"
+ },
+ "v2:waterfall/slide.16x9/sketch-marker": {
+  "svg": "1055dfe97f9b12cd",
+  "status": "pass",
+  "size": "815x373"
+ },
+ "v2:waterfall/social.xhs/sketch-marker": {
+  "svg": "016a8d17826792b7",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v2:waterfall/social.xhs/notebook": {
+  "svg": "6470ddde8dbc5396",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v2:waterfall/doc.wide/editorial-hairline": {
+  "svg": "421603cf1a7196b6",
+  "status": "pass",
+  "size": "764x269"
+ },
+ "v2:waterfall/doc.wide/swiss-grid": {
+  "svg": "69f0108857a72573",
+  "status": "pass",
+  "size": "764x270"
+ },
+ "v2:workflow/paper.nature.double/journal-plain": {
+  "svg": "53d4728c50b9062c",
+  "status": "pass",
+  "size": "401x124"
+ },
+ "v2:workflow/paper.nature.double/ml-paper-pastel": {
+  "svg": "de4faa3505c6e19f",
+  "status": "pass",
+  "size": "424x137"
+ },
+ "v2:workflow/thesis.cn/print-grayscale": {
+  "svg": "0514a1e52e14ccdf",
+  "status": "pass",
+  "size": "349x365"
+ },
+ "v2:workflow/thesis.cn/cn-thesis": {
+  "svg": "e77996f429cc6170",
+  "status": "pass",
+  "size": "349x366"
+ },
+ "v2:workflow/slide.16x9/editorial-hairline": {
+  "svg": "49999115384be906",
+  "status": "fail",
+  "size": "884x393"
+ },
+ "v2:workflow/slide.16x9/sketch-marker": {
+  "svg": "6c14fa96b2b8a00f",
+  "status": "fail",
+  "size": "823x411"
+ },
+ "v2:workflow/social.xhs/sketch-marker": {
+  "svg": "4522de4db147e706",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v2:workflow/social.xhs/notebook": {
+  "svg": "896a199afe1ace5b",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v2:workflow/doc.wide/editorial-hairline": {
+  "svg": "554506a084200664",
+  "status": "pass",
+  "size": "1004x330"
+ },
+ "v2:workflow/doc.wide/swiss-grid": {
+  "svg": "d2f32a063d09d15b",
+  "status": "pass",
+  "size": "1020x327"
+ },
+ "v1:pipeline/paper.nature.double/journal-plain": {
+  "svg": "65c58d59eb27c111",
+  "status": "pass",
+  "size": "425x83"
+ },
+ "v1:pipeline/paper.nature.double/ml-paper-pastel": {
+  "svg": "274b2f4e104dfa71",
+  "status": "pass",
+  "size": "447x89"
+ },
+ "v1:pipeline/thesis.cn/print-grayscale": {
+  "svg": "57487db263f24769",
+  "status": "pass",
+  "size": "164x457"
+ },
+ "v1:pipeline/thesis.cn/cn-thesis": {
+  "svg": "6c482d17b0329197",
+  "status": "pass",
+  "size": "164x460"
+ },
+ "v1:pipeline/slide.16x9/editorial-hairline": {
+  "svg": "ef9c8f6a13d62360",
+  "status": "pass",
+  "size": "753x379"
+ },
+ "v1:pipeline/slide.16x9/sketch-marker": {
+  "svg": "2fa45f0faa62f100",
+  "status": "pass",
+  "size": "785x383"
+ },
+ "v1:pipeline/social.xhs/sketch-marker": {
+  "svg": "fec711636facca74",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v1:pipeline/social.xhs/notebook": {
+  "svg": "185e3e46a147a4e8",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v1:pipeline/doc.wide/editorial-hairline": {
+  "svg": "79327c0c5e5a8649",
+  "status": "pass",
+  "size": "1048x208"
+ },
+ "v1:pipeline/doc.wide/swiss-grid": {
+  "svg": "8dffba6ef611a5ca",
+  "status": "pass",
+  "size": "1033x207"
+ },
+ "v1:layers/paper.nature.double/journal-plain": {
+  "svg": "63d3111aee6c34ce",
+  "status": "pass",
+  "size": "266x174"
+ },
+ "v1:layers/paper.nature.double/ml-paper-pastel": {
+  "svg": "083e2632df67f82d",
+  "status": "pass",
+  "size": "281x189"
+ },
+ "v1:layers/thesis.cn/print-grayscale": {
+  "svg": "c410cd4daec9869b",
+  "status": "pass",
+  "size": "345x314"
+ },
+ "v1:layers/thesis.cn/cn-thesis": {
+  "svg": "45ebe6897267d464",
+  "status": "pass",
+  "size": "345x318"
+ },
+ "v1:layers/slide.16x9/editorial-hairline": {
+  "svg": "da230ffcedbeda24",
+  "status": "pass",
+  "size": "856x321"
+ },
+ "v1:layers/slide.16x9/sketch-marker": {
+  "svg": "b64e5e226b420576",
+  "status": "fail",
+  "size": "880x336"
+ },
+ "v1:layers/social.xhs/sketch-marker": {
+  "svg": "d23c40aaad55130b",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v1:layers/social.xhs/notebook": {
+  "svg": "2a80c0949eaea26e",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v1:layers/doc.wide/editorial-hairline": {
+  "svg": "a3a71c0522fdcaf3",
+  "status": "pass",
+  "size": "655x452"
+ },
+ "v1:layers/doc.wide/swiss-grid": {
+  "svg": "cce96639b42ef88b",
+  "status": "pass",
+  "size": "649x452"
+ },
+ "v1:tree/paper.nature.double/journal-plain": {
+  "svg": "3ffe557fc6db02a2",
+  "status": "pass",
+  "size": "189x123"
+ },
+ "v1:tree/paper.nature.double/ml-paper-pastel": {
+  "svg": "8bb80ded0b8ac953",
+  "status": "pass",
+  "size": "197x131"
+ },
+ "v1:tree/thesis.cn/print-grayscale": {
+  "svg": "1d8855a2846c6c35",
+  "status": "pass",
+  "size": "280x190"
+ },
+ "v1:tree/thesis.cn/cn-thesis": {
+  "svg": "bbd3b7a167a3a906",
+  "status": "pass",
+  "size": "280x190"
+ },
+ "v1:tree/slide.16x9/editorial-hairline": {
+  "svg": "beac017af25cdb6e",
+  "status": "pass",
+  "size": "837x280"
+ },
+ "v1:tree/slide.16x9/sketch-marker": {
+  "svg": "589b6fa7f5912cc2",
+  "status": "pass",
+  "size": "502x376"
+ },
+ "v1:tree/social.xhs/sketch-marker": {
+  "svg": "82415228c32e1697",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v1:tree/social.xhs/notebook": {
+  "svg": "16f37b6ad836f0de",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v1:tree/doc.wide/editorial-hairline": {
+  "svg": "db9591bfeaaabfd7",
+  "status": "pass",
+  "size": "468x317"
+ },
+ "v1:tree/doc.wide/swiss-grid": {
+  "svg": "09446cf327caf8ef",
+  "status": "pass",
+  "size": "477x312"
+ },
+ "v1:cycle/paper.nature.double/journal-plain": {
+  "svg": "944e4e38b9e5a416",
+  "status": "pass",
+  "size": "169x112"
+ },
+ "v1:cycle/paper.nature.double/ml-paper-pastel": {
+  "svg": "1e9ffefe7b215756",
+  "status": "pass",
+  "size": "184x100"
+ },
+ "v1:cycle/thesis.cn/print-grayscale": {
+  "svg": "780373891bc0d0d3",
+  "status": "pass",
+  "size": "273x149"
+ },
+ "v1:cycle/thesis.cn/cn-thesis": {
+  "svg": "d8f68284a71a4925",
+  "status": "pass",
+  "size": "273x148"
+ },
+ "v1:cycle/slide.16x9/editorial-hairline": {
+  "svg": "4bb895ed30932968",
+  "status": "pass",
+  "size": "703x381"
+ },
+ "v1:cycle/slide.16x9/sketch-marker": {
+  "svg": "8ca704e67e8b3600",
+  "status": "pass",
+  "size": "693x394"
+ },
+ "v1:cycle/social.xhs/sketch-marker": {
+  "svg": "2d063ece3d6ed723",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v1:cycle/social.xhs/notebook": {
+  "svg": "16fd2cccf95ddea3",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v1:cycle/doc.wide/editorial-hairline": {
+  "svg": "86eb65856d192b5d",
+  "status": "pass",
+  "size": "430x235"
+ },
+ "v1:cycle/doc.wide/swiss-grid": {
+  "svg": "bfa1e0be19a88515",
+  "status": "pass",
+  "size": "423x232"
+ },
+ "v1:compare/paper.nature.double/journal-plain": {
+  "svg": "cb1b2e32935115f1",
+  "status": "pass",
+  "size": "174x96"
+ },
+ "v1:compare/paper.nature.double/ml-paper-pastel": {
+  "svg": "1b26e2d0e167f559",
+  "status": "pass",
+  "size": "181x104"
+ },
+ "v1:compare/thesis.cn/print-grayscale": {
+  "svg": "2ea7e114aabc02f3",
+  "status": "pass",
+  "size": "268x149"
+ },
+ "v1:compare/thesis.cn/cn-thesis": {
+  "svg": "f8b7b8b0e90ddb8e",
+  "status": "pass",
+  "size": "268x149"
+ },
+ "v1:compare/slide.16x9/editorial-hairline": {
+  "svg": "644e24e40530ea79",
+  "status": "pass",
+  "size": "682x385"
+ },
+ "v1:compare/slide.16x9/sketch-marker": {
+  "svg": "116e752320d6a25e",
+  "status": "pass",
+  "size": "634x376"
+ },
+ "v1:compare/social.xhs/sketch-marker": {
+  "svg": "c4653d034b9f9116",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v1:compare/social.xhs/notebook": {
+  "svg": "365e7c53864530fa",
+  "status": "pass",
+  "size": "1080x1440"
+ },
+ "v1:compare/doc.wide/editorial-hairline": {
+  "svg": "6d089621cb91ee71",
+  "status": "pass",
+  "size": "425x247"
+ },
+ "v1:compare/doc.wide/swiss-grid": {
+  "svg": "0b90459b3845629e",
+  "status": "pass",
+  "size": "422x245"
+ }
+}

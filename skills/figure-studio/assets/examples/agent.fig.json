@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "title": "Multi-modal agent with tool use",
+  "pattern": "pipeline",
+  "nodes": [
+    { "id": "user", "kind": "actor", "label": "User", "glyph": "user" },
+    { "id": "img", "kind": "data", "label": "Image", "glyph": "image" },
+    { "id": "venc", "kind": "module", "label": "Vision Encoder", "state": "frozen", "glyph": "encoder" },
+    { "id": "proj", "kind": "module", "label": "Projector", "state": "trainable" },
+    { "id": "llm", "kind": "module", "label": "LLM Planner", "focal": true },
+    { "id": "mem", "kind": "store", "label": "Memory" },
+    { "id": "tools", "kind": "external", "label": "Tool APIs" },
+    { "id": "obs", "kind": "data", "label": "Observation" },
+    { "id": "ans", "kind": "artifact", "label": "Answer" }
+  ],
+  "edges": [
+    ["user", "llm", "prompt"], ["img", "venc"], ["venc", "proj", "patches"], ["proj", "llm", "tokens"],
+    ["llm", "mem", "write"], { "from": "mem", "to": "llm", "kind": "feedback", "label": "read" },
+    ["llm", "tools", "call"], ["tools", "obs"], { "from": "obs", "to": "llm", "kind": "feedback" },
+    ["llm", "ans"]
+  ],
+  "mainPath": ["img", "venc", "proj", "llm", "ans"]
+}

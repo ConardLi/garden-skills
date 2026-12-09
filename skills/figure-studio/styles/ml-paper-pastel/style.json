@@ -1,0 +1,117 @@
+{
+  "id": "ml-paper-pastel",
+  "name": "机器学习论文·柔和色",
+  "nameEn": "ML paper pastel",
+  "extends": "_base",
+  "family": "science",
+  "metrics": {
+    "node": {
+      "radius": 6.5
+    },
+    "group": {
+      "radius": 9
+    }
+  },
+  "type": {
+    "label": {
+      "weight": 400
+    },
+    "group": {
+      "weight": 700
+    }
+  },
+  "shape": {
+    "data": "rect",
+    "actor": "pill",
+    "event": "ellipse"
+  },
+  "node": {
+    "focalWidth": 1.9,
+    "dataRadius": 1.5
+  },
+  "edge": {
+    "geometry": "orthogonal",
+    "radius": 5,
+    "head": "triangle",
+    "width": 1,
+    "label": "on"
+  },
+  "group": {
+    "fill": "tint",
+    "stroke": "dashed",
+    "dash": [
+      4,
+      3
+    ],
+    "width": 0.8,
+    "title": "inside"
+  },
+  "color": {
+    "paper": "#ffffff",
+    "ink": "#1f2933",
+    "muted": "#5c6773",
+    "line": "#46505b",
+    "palette": "tol-light",
+    "roles": {
+      "module": "blue",
+      "data": "yellow",
+      "store": "mint",
+      "actor": "pink",
+      "decision": "orange",
+      "event": "h:305",
+      "external": "gray",
+      "operator": "gray",
+      "artifact": "cyan"
+    },
+    "node": {
+      "fill": {
+        "l": 0.93,
+        "cMax": 0.055
+      },
+      "stroke": {
+        "l": 0.56,
+        "cMax": 0.125
+      },
+      "text": "ink"
+    },
+    "focal": {
+      "anchor": "okabe-ito:vermilion",
+      "mode": "both",
+      "fill": {
+        "l": 0.92,
+        "cMax": 0.075
+      },
+      "stroke": {
+        "l": 0.58,
+        "c": 0.17
+      }
+    },
+    "states": {
+      "trainable": "okabe-ito:vermilion",
+      "frozen": "okabe-ito:sky",
+      "error": "h:27",
+      "active": "okabe-ito:green"
+    },
+    "stateRecolor": true,
+    "groups": [
+      "blue",
+      "h:95",
+      "mint",
+      "h:305"
+    ],
+    "group": {
+      "fill": {
+        "l": 0.975,
+        "cMax": 0.018
+      },
+      "stroke": {
+        "l": 0.62,
+        "cMax": 0.075
+      },
+      "text": {
+        "l": 0.44,
+        "cMax": 0.09
+      }
+    }
+  }
+}

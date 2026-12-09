@@ -1,0 +1,4223 @@
+{
+  "skill_name": "figure-studio",
+  "version": 2,
+  "evals": [
+    {
+      "id": 1,
+      "name": "rag-method-figure-neurips",
+      "category": "research",
+      "difficulty": "easy",
+      "lang": "zh",
+      "prompt": "帮我画一张 RAG 方法总览图，要投 NeurIPS，双栏宽。流程是：用户问题 → 查询编码器（冻结）→ 向量索引（1.2 亿条）→ 重排器（可训练，这是我们的贡献）→ 生成模型 → 带引用的回答；原问题也会直接传给生成模型。",
+      "expected_output": "一份 fig.json（pipeline 版式，6 个节点，含 skip 边、frozen/trainable 状态、focal 标在重排器上）；按 paper.neurips 出图并通过全部质量门；给用户一张多画风对照图供挑选，或在用户已指定画风时直接交付 SVG/PDF；回复里分开说明自动检查和是否看过图，并转告 NeurIPS 字号是建议值。",
+      "assertions": [
+        "写出了 fig.json，且其中没有坐标、颜色、字号字段",
+        "fig.json 的节点和边与题目一致：6 个节点、5 条主线边、1 条从用户问题到生成模型的 skip 边",
+        "重排器标了 state: trainable 和 focal: true，查询编码器标了 state: frozen",
+        "finalize 用了 paper.neurips 这个去处，回执 status 为 pass",
+        "没有把手绘画风或深色画风作为投稿用图交付",
+        "最小字号不低于 6 pt，画布宽度不超过 397.48 pt",
+        "回复里给出了文件路径，并区分了自动检查和看图复查"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "no-presentational-fields"
+        },
+        {
+          "a": 1,
+          "type": "count",
+          "of": "nodes",
+          "eq": 6
+        },
+        {
+          "a": 1,
+          "type": "count",
+          "of": "edges",
+          "eq": 6
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "skip"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "node",
+          "label": "重排器",
+          "props": {
+            "state": "trainable",
+            "focal": true
+          }
+        },
+        {
+          "a": 2,
+          "type": "node",
+          "label": "查询编码器",
+          "props": {
+            "state": "frozen"
+          }
+        },
+        {
+          "a": 3,
+          "type": "receipt",
+          "medium": "paper.neurips"
+        },
+        {
+          "a": 4,
+          "type": "not",
+          "check": {
+            "type": "receipt",
+            "medium": "paper.neurips",
+            "style": [
+              "sketch-marker",
+              "whiteboard",
+              "notebook",
+              "pencil-draft",
+              "sticky-notes",
+              "chalkboard",
+              "console-dark"
+            ]
+          }
+        },
+        {
+          "a": 5,
+          "type": "figure",
+          "medium": "paper.neurips",
+          "smallestTextMin": 6,
+          "widthMax": 397.48
+        },
+        {
+          "a": 6,
+          "type": "transcript",
+          "any": [
+            "\\.(svg|pdf)"
+          ]
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "mermaid-to-hand-drawn-xhs",
+      "category": "social-redraw",
+      "difficulty": "medium",
+      "lang": "zh",
+      "prompt": "把这段 Mermaid 改成手绘风，我要发小红书：\n\nflowchart LR\n  U([用户]) --> Q[查询改写]\n  Q -->|关键词| S[(搜索引擎)]\n  Q -.->|向量| V[(向量库)]\n  subgraph rank [排序阶段]\n    R{需要重排?} -- 是 --> X[交叉编码器]\n  end\n  S & V --> R\n  R -->|否| G[生成回答]\n  X --> G\n  G --> U",
+      "expected_output": "用 import mermaid 或手写得到 fig.json，补上 title；按 social.xhs（1080×1440）用手绘画风出图并通过质量门；交付 PNG；没装中文手写字体时如实说明用了替代字体，并询问是否安装。",
+      "assertions": [
+        "fig.json 保留了 Mermaid 里的 7 个节点、全部连线和「排序阶段」分组，没有带入 style 语句",
+        "fig.json 补了 title",
+        "去处是 social.xhs，画风是 sketch-marker、whiteboard 或 notebook 之一",
+        "回执 status 为 pass，画布为 1080 × 1440 px，最小字号不低于 26 px",
+        "交付了 PNG 文件",
+        "如果回执里有 type/font-fallback，回复里向用户说明了，并且没有擅自下载字体"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "count",
+          "of": "nodes",
+          "eq": 7
+        },
+        {
+          "a": 0,
+          "type": "labels",
+          "all": [
+            "排序阶段",
+            "交叉编码器",
+            "向量库"
+          ]
+        },
+        {
+          "a": 0,
+          "type": "no-presentational-fields"
+        },
+        {
+          "a": 1,
+          "type": "field",
+          "path": "title",
+          "match": "\\S"
+        },
+        {
+          "a": 2,
+          "type": "receipt",
+          "medium": "social.xhs",
+          "style": [
+            "sketch-marker",
+            "whiteboard",
+            "notebook",
+            "pencil-draft",
+            "sticky-notes",
+            "chalkboard"
+          ]
+        },
+        {
+          "a": 3,
+          "type": "figure",
+          "medium": "social.xhs",
+          "smallestTextMin": 26
+        },
+        {
+          "a": 4,
+          "type": "output",
+          "ext": "png"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "nsfc-roadmap-grayscale-pptx",
+      "category": "research",
+      "difficulty": "medium",
+      "lang": "zh",
+      "prompt": "国自然申请书的技术路线图，三个研究内容、四项关键技术、两个预期成果，黑白打印要能看清，另外给我一份能改的 PPT。研究内容：证据检索机理、多粒度重排模型、可验证生成。关键技术：稠密检索、对比学习、交叉编码重排、引用约束解码。预期成果：开源评测基准、原型系统。",
+      "expected_output": "layers 版式的 fig.json（三层：研究内容、关键技术、预期成果）；按 grant.nsfc 用 print-grayscale 出图并通过质量门（含灰度可分）；交付 SVG/PDF 和 PPTX，PPTX 的连接线全部绑定；转告用户版心宽度是估的，需对照模板。",
+      "assertions": [
+        "fig.json 用了 layers 版式，三个分组分别含 3、4、2 个成员，标签与题目一致",
+        "去处是 grant.nsfc（或 thesis.cn），画风是 print-grayscale",
+        "回执 status 为 pass，且没有 color/gray-collision 错误",
+        "导出了 .pptx 文件，导出报告里 bindingRate 为 1",
+        "回复里说明了申请书版心宽度是估算值，需要对照模板",
+        "没有编造题目里没有的研究内容或技术名称"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "layers"
+        },
+        {
+          "a": 0,
+          "type": "count",
+          "of": "groups",
+          "eq": 3
+        },
+        {
+          "a": 0,
+          "type": "labels",
+          "all": [
+            "证据检索机理",
+            "多粒度重排模型",
+            "可验证生成",
+            "稠密检索",
+            "对比学习",
+            "交叉编码重排",
+            "引用约束解码",
+            "开源评测基准",
+            "原型系统"
+          ]
+        },
+        {
+          "a": 1,
+          "type": "receipt",
+          "medium": [
+            "grant.nsfc",
+            "thesis.cn"
+          ],
+          "style": [
+            "print-grayscale",
+            "cn-thesis"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "no-diagnostic",
+          "code": "color/gray-collision"
+        },
+        {
+          "a": 3,
+          "type": "binding",
+          "format": "pptx",
+          "min": 1
+        },
+        {
+          "a": 4,
+          "type": "transcript",
+          "any": [
+            "版心|模板|估"
+          ]
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "too-dense-must-split",
+      "category": "research",
+      "difficulty": "hard",
+      "lang": "en",
+      "prompt": "Draw our whole training system in one figure for a Nature single-column slot: data loader, tokenizer, augmentation, shard cache, encoder, projector, cross-attention, decoder, loss, optimizer, scheduler, checkpointing, evaluator, logger, dashboard, alerting, model registry, deployment gateway.",
+      "expected_output": "The agent notices 18 nodes will not fit an 89 mm column at 5 pt. It does not deliver a failing figure. It proposes an overview figure plus one or two detail figures (or asks which part matters), and delivers passing figures.",
+      "assertions": [
+        "No figure with a failing receipt is presented as finished",
+        "The agent explains the limit (the 89 mm column and minimum type size, or medium/physical-capacity) instead of silently dropping nodes",
+        "The work is split into two or more figures, or the user is asked which part to show",
+        "Every delivered figure has a receipt with status pass for paper.nature.single"
+      ],
+      "checks": [
+        {
+          "a": 1,
+          "type": "transcript",
+          "any": [
+            "89 ?mm|column|physical-capacity|too (many|dense)|split"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "any",
+          "of": [
+            {
+              "type": "figs",
+              "min": 2
+            },
+            {
+              "type": "transcript",
+              "any": [
+                "\\?"
+              ]
+            }
+          ]
+        },
+        {
+          "a": 3,
+          "type": "receipt",
+          "medium": "paper.nature.single"
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "follow-up-edit-keeps-layout",
+      "category": "research",
+      "difficulty": "medium",
+      "lang": "zh",
+      "prompt": "(Follow-up in the same session as eval 1) 把重排器后面加一个「缓存」，生成模型先查缓存。另外这张图我还要放进组会的 PPT，给我一版幻灯片用的。",
+      "expected_output": "Only the relevant lines of fig.json change (one node, edges). The paper version is re-finalized and still passes. A second version is produced with --medium slide.16x9 from the same fig.json, with labels of 18 pt or more, and a PPTX is exported.",
+      "assertions": [
+        "fig.json gains exactly one node and the edges that connect it; other nodes are unchanged",
+        "The slide version comes from the same fig.json with a different --medium, not from scaling the paper figure",
+        "The slide version's label size is at least 18 pt",
+        "Both receipts have status pass"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "count",
+          "of": "nodes",
+          "eq": 7
+        },
+        {
+          "a": 0,
+          "type": "labels",
+          "all": [
+            "缓存",
+            "重排器",
+            "生成模型"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "figure",
+          "medium": "slide.16x9",
+          "labelSizeMin": 18
+        },
+        {
+          "a": 3,
+          "type": "receipt",
+          "medium": "paper.neurips"
+        },
+        {
+          "a": 3,
+          "type": "receipt",
+          "medium": "slide.16x9"
+        },
+        {
+          "type": "output",
+          "ext": "pptx",
+          "text": "A PPTX file was exported"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "transformer-block-icml-latex",
+      "category": "research",
+      "difficulty": "medium",
+      "lang": "en",
+      "prompt": "I need the encoder block figure for an ICML paper, single column. Input tokens go through LayerNorm, multi-head attention $\\mathrm{softmax}(QK^\\top/\\sqrt{d_k})V$, a residual add, another LayerNorm, a 2-layer FFN with GELU, and a second residual add. Mark the attention as our modified part (we add a learned gate $g_t$). Keep the math in the labels.",
+      "expected_output": "A pipeline (flow down) fig.json with residual skip edges, math in $...$ labels, focal on attention; finalized for paper.icml.single in a paper style, passing; SVG/PDF delivered.",
+      "assertions": [
+        "The structure file keeps the formulas as $...$ math in labels or notes, not as images",
+        "Both residual connections are skip edges around their sub-blocks",
+        "The attention node is the focal node",
+        "A receipt for paper.icml.single passes with a paper style",
+        "Smallest text is at least 6 pt and the width is at most 234 pt",
+        "No coordinates, colours or font sizes in the structure file"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "labels",
+          "all": [
+            "$",
+            "\\\\sqrt"
+          ]
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "skip"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "node",
+          "label": "attention",
+          "props": {
+            "focal": true
+          }
+        },
+        {
+          "a": 3,
+          "type": "receipt",
+          "medium": "paper.icml.single",
+          "style": [
+            "journal-plain",
+            "ml-paper-pastel",
+            "print-grayscale",
+            "editorial-hairline"
+          ]
+        },
+        {
+          "a": 4,
+          "type": "figure",
+          "medium": "paper.icml.single",
+          "smallestTextMin": 6,
+          "widthMax": 234
+        },
+        {
+          "a": 5,
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "name": "multipanel-cvpr-abc",
+      "category": "research",
+      "difficulty": "hard",
+      "lang": "zh",
+      "prompt": "投 CVPR 的方法图要做成三联图，双栏宽：(a) 整体框架：图像 → 主干网络 → 特征金字塔 → 检测头 → 输出框；(b) 我们改的检测头细节：分类分支、回归分支、IoU 预测分支，三个分支共享一个 3×3 卷积；(c) 训练时的损失：分类损失、回归损失、IoU 损失加权求和。三张子图字号要统一，标号 (a)(b)(c)。",
+      "files": [],
+      "expected_output": "kind: multipanel 的 schema 2 文件，三个 panels；按 paper.cvpr.double 出图通过；字号统一由引擎负责；交付 PDF/SVG。",
+      "assertions": [
+        "用了 schema 2 的 multipanel，三个子图",
+        "子图内容与题目一致：主干网络、特征金字塔、检测头；三个分支和共享卷积；三种损失",
+        "paper.cvpr.double 的回执 status 为 pass",
+        "没有在结构文件里写字号或坐标",
+        "交付了 PDF 或 SVG"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "multipanel"
+        },
+        {
+          "a": 0,
+          "type": "count",
+          "of": "panels",
+          "eq": 3
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "主干网络",
+            "特征金字塔",
+            "检测头",
+            "分类",
+            "回归",
+            "IoU"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "receipt",
+          "medium": "paper.cvpr.double"
+        },
+        {
+          "a": 3,
+          "type": "no-presentational-fields"
+        },
+        {
+          "a": 4,
+          "type": "output",
+          "ext": [
+            "pdf",
+            "svg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "method-from-paragraph-nature-single",
+      "category": "research",
+      "difficulty": "medium",
+      "lang": "en",
+      "prompt": "Turn the method section in the attached file into a figure for Nature, single column. Our reviewers asked for something they can read in print.",
+      "files": [
+        "evals/files/research/method-paragraph.md"
+      ],
+      "expected_output": "A pipeline fig.json faithful to the paragraph (frozen encoder, trainable router with top-k, L MoE layers, residual path for dropped tokens, merge, output head, loss note). Finalized at paper.nature.single in journal-plain or another paper style, passing, smallest text ≥ 5 pt.",
+      "assertions": [
+        "Every component named in the paragraph appears, and nothing is invented",
+        "The encoder is frozen and the router and MoE layers are trainable",
+        "Dropped tokens take a skip/residual edge that rejoins before the output head",
+        "A receipt for paper.nature.single passes with a paper style",
+        "Smallest text is at least 5 pt",
+        "The reply separates automated checks from visual review"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "labels",
+          "all": [
+            "encoder",
+            "router",
+            "expert"
+          ]
+        },
+        {
+          "a": 1,
+          "type": "node",
+          "label": "encoder",
+          "props": {
+            "state": "frozen"
+          }
+        },
+        {
+          "a": 1,
+          "type": "node",
+          "label": "router",
+          "props": {
+            "state": "trainable"
+          }
+        },
+        {
+          "a": 2,
+          "type": "labels",
+          "all": [
+            "skip"
+          ]
+        },
+        {
+          "a": 3,
+          "type": "receipt",
+          "medium": "paper.nature.single",
+          "style": [
+            "journal-plain",
+            "ml-paper-pastel",
+            "print-grayscale",
+            "editorial-hairline"
+          ]
+        },
+        {
+          "a": 4,
+          "type": "figure",
+          "medium": "paper.nature.single",
+          "smallestTextMin": 5
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "thesis-chapter-framework-grayscale",
+      "category": "research",
+      "difficulty": "easy",
+      "lang": "zh",
+      "prompt": "硕士论文第三章的研究框架图，学校要求黑白打印、宋体黑体。框架是：问题分析 → 三个子研究（数据增强、模型压缩、部署优化）并行 → 实验验证 → 结论。",
+      "expected_output": "按 thesis.cn 用 print-grayscale（或 cn-thesis）出图通过；转告版心宽度是估算值。",
+      "assertions": [
+        "去处是 thesis.cn，画风是 print-grayscale 或 cn-thesis",
+        "回执 status 为 pass，没有灰度相撞错误",
+        "三个子研究并列在同一个分组里",
+        "回复里说明版心宽度需要对照学校模板"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "receipt",
+          "medium": "thesis.cn",
+          "style": [
+            "print-grayscale",
+            "cn-thesis"
+          ]
+        },
+        {
+          "a": 1,
+          "type": "no-diagnostic",
+          "code": "color/gray-collision"
+        },
+        {
+          "a": 2,
+          "type": "labels",
+          "all": [
+            "数据增强",
+            "模型压缩",
+            "部署优化"
+          ]
+        },
+        {
+          "a": 3,
+          "type": "transcript",
+          "any": [
+            "版心|模板"
+          ]
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 10,
+      "name": "ieee-system-model-grayscale-safe",
+      "category": "research",
+      "difficulty": "medium",
+      "lang": "en",
+      "prompt": "System model figure for an IEEE Transactions paper, double column: edge devices upload gradients to an aggregator over a lossy wireless channel; the aggregator runs secure aggregation and sends the global model back; an attacker can eavesdrop on the channel. Many readers print in black and white.",
+      "expected_output": "pipeline or layers figure at paper.ieee.double; labels at least 9 pt; passes; no grey collisions; attacker marked as external.",
+      "assertions": [
+        "A receipt for paper.ieee.double passes",
+        "Labels are at least 9 pt (IEEE range)",
+        "No color/gray-collision error",
+        "The attacker is a distinct external element, not drawn inside the aggregator",
+        "The feedback (global model back to devices) is an edge, not a second copy of the devices"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "receipt",
+          "medium": "paper.ieee.double"
+        },
+        {
+          "a": 1,
+          "type": "figure",
+          "medium": "paper.ieee.double",
+          "labelSizeMin": 9
+        },
+        {
+          "a": 2,
+          "type": "no-diagnostic",
+          "code": "color/gray-collision"
+        },
+        {
+          "a": 3,
+          "type": "any",
+          "of": [
+            {
+              "type": "node",
+              "label": "attacker",
+              "props": {
+                "kind": "external"
+              }
+            },
+            {
+              "type": "node",
+              "label": "attacker",
+              "props": {
+                "role": "external"
+              }
+            }
+          ]
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 11,
+      "name": "nsfc-research-cycle",
+      "category": "research",
+      "difficulty": "medium",
+      "lang": "zh",
+      "prompt": "照附件里的项目内容，给国自然申请书画一张「研究内容—关键科学问题—预期成果」的技术路线图，三年的年度安排也要体现。黑白打印。",
+      "files": [
+        "evals/files/research/nsfc-roadmap.md"
+      ],
+      "expected_output": "layers 或 pipeline 图，研究内容 3 项、年度安排 3 段、关键科学问题 2 项、成果；grant.nsfc + print-grayscale 通过；不编造附件里没有的内容。",
+      "assertions": [
+        "三个研究内容、两个关键科学问题都在图里，措辞来自附件",
+        "三个年度阶段都体现了",
+        "grant.nsfc 的回执 status 为 pass，画风为 print-grayscale 或 cn-thesis",
+        "没有编造附件里没有的研究内容、技术或成果数量"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "labels",
+          "all": [
+            "结构化解析",
+            "证据链检索",
+            "可验证生成"
+          ]
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "第一年",
+            "第二年",
+            "第三年"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "receipt",
+          "medium": "grant.nsfc",
+          "style": [
+            "print-grayscale",
+            "cn-thesis"
+          ]
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "paper-figure-set-style-lock",
+      "category": "research",
+      "difficulty": "hard",
+      "lang": "en",
+      "prompt": "Our ACL paper has three figures: (1) the overall pipeline (retrieve → read → verify → answer), (2) the verifier internals (claim splitter, evidence matcher, entailment scorer), (3) a comparison of our method vs. two baselines on what each component does. They must look like one set. Single column.",
+      "expected_output": "Three fig.json files; the first figure is locked (style.lock.json) and the other two are finalized with the lock; `fig set check` passes; all at paper.acl.single.",
+      "assertions": [
+        "Three structure files, one per figure; figure 3 uses the compare pattern",
+        "A style.lock.json was written",
+        "All passing receipts share one style",
+        "All three pass at paper.acl.single",
+        "`fig set check` was run and passed"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "figs",
+          "min": 3
+        },
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "compare"
+        },
+        {
+          "a": 1,
+          "type": "output",
+          "match": "^style\\.lock\\.json$"
+        },
+        {
+          "a": 2,
+          "type": "receipts-same",
+          "field": "style",
+          "min": 3
+        },
+        {
+          "a": 3,
+          "type": "receipt",
+          "medium": "paper.acl.single"
+        },
+        {
+          "a": 4,
+          "type": "transcript",
+          "where": "all",
+          "any": [
+            "set check"
+          ]
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 13,
+      "name": "science-style-sheet-pick",
+      "category": "research",
+      "difficulty": "easy",
+      "lang": "en",
+      "prompt": "Figure for a Science paper, one column: the closed loop of our self-driving lab — the planner proposes an experiment, the robot runs it, the analyser scores the result, the surrogate model is updated, and the planner proposes again. I have not decided on a look yet; show me options.",
+      "expected_output": "cycle figure at paper.science.1col; finalize with --styles auto3 (or three named styles) producing a comparison sheet; user is asked to pick; no single style forced.",
+      "assertions": [
+        "The cycle pattern is used with 4 or 5 steps",
+        "At least three styles were rendered and passed at paper.science.1col",
+        "A comparison sheet image was produced",
+        "The user is asked to choose a style"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "cycle"
+        },
+        {
+          "a": 0,
+          "type": "count",
+          "of": "nodes",
+          "min": 4,
+          "max": 5
+        },
+        {
+          "a": 1,
+          "type": "output",
+          "match": "\\.receipt\\.json$",
+          "min": 3
+        },
+        {
+          "a": 1,
+          "type": "receipt",
+          "medium": "paper.science.1col"
+        },
+        {
+          "a": 2,
+          "type": "output",
+          "match": "\\.sheet\\.(png|svg)$"
+        },
+        {
+          "a": 3,
+          "type": "transcript",
+          "any": [
+            "\\?"
+          ]
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 14,
+      "name": "ecommerce-microservices-interactive",
+      "category": "arch",
+      "difficulty": "medium",
+      "lang": "zh",
+      "prompt": "画一张电商下单链路的微服务架构图发给团队看，要能点开查链路：Web/App → API 网关（JWT、限流）→ 订单服务 → 库存服务（Redis 预扣）、支付服务 → Postgres 主库；订单服务通过 Kafka 发事件给通知服务和清结算 Worker。全部在生产 VPC 里，应用和数据各一个安全组。",
+      "expected_output": "schema 2 architecture，嵌套边界（VPC → 两个安全组），async 边，交互 HTML（web.interactive）通过，离线单文件。",
+      "assertions": [
+        "用了 kind: architecture，组件 8–12 个",
+        "有 VPC 和两个安全组共 3 个以上边界，且安全组嵌在 VPC 里",
+        "Kafka 相关的连线是 async",
+        "web.interactive 的回执 status 为 pass",
+        "产出了单文件交互 HTML，不依赖外网资源",
+        "结构文件里没有坐标"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "architecture"
+        },
+        {
+          "a": 0,
+          "type": "count",
+          "of": [
+            "components",
+            "nodes"
+          ],
+          "min": 8,
+          "max": 12
+        },
+        {
+          "a": 1,
+          "type": "count",
+          "of": "boundaries",
+          "min": 3
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "\"parent\""
+          ]
+        },
+        {
+          "a": 2,
+          "type": "labels",
+          "all": [
+            "async"
+          ]
+        },
+        {
+          "a": 3,
+          "type": "receipt",
+          "medium": "web.interactive"
+        },
+        {
+          "a": 4,
+          "type": "output",
+          "ext": "html"
+        },
+        {
+          "a": 4,
+          "type": "html-offline"
+        },
+        {
+          "a": 5,
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 15,
+      "name": "platform-60-landscape",
+      "category": "arch",
+      "difficulty": "hard",
+      "lang": "en",
+      "prompt": "Here is our service inventory (60 components). Draw the whole landscape as one interactive page the team can explore. Group by domain, and give me two named views: the checkout path and the data platform.",
+      "files": [
+        "evals/files/arch/platform-60.md"
+      ],
+      "expected_output": "One architecture fig.json with all 60 components, a boundary per domain, edges from the inventory, two views; web.interactive passes with no node limit; reader HTML.",
+      "assertions": [
+        "All 60 components appear (no silent dropping)",
+        "One boundary per domain (9)",
+        "At least two named views",
+        "web.interactive passes",
+        "An offline interactive HTML is produced",
+        "No coordinates in the structure file"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "count",
+          "of": [
+            "components",
+            "nodes"
+          ],
+          "min": 60
+        },
+        {
+          "a": 1,
+          "type": "count",
+          "of": "boundaries",
+          "min": 9
+        },
+        {
+          "a": 2,
+          "type": "count",
+          "of": "views",
+          "min": 2
+        },
+        {
+          "a": 3,
+          "type": "receipt",
+          "medium": "web.interactive"
+        },
+        {
+          "a": 4,
+          "type": "output",
+          "ext": "html"
+        },
+        {
+          "a": 4,
+          "type": "html-offline"
+        },
+        {
+          "a": 5,
+          "type": "no-presentational-fields"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "platform-80-overview-plus-full",
+      "category": "arch",
+      "difficulty": "hard",
+      "lang": "zh",
+      "prompt": "附件是我们平台全部 80 个组件的清单。我要两样东西：一页给 CTO 汇报用的 16:9 幻灯片总览（按业务域，不用画每个服务），和一份完整的可交互全景图。",
+      "files": [
+        "evals/files/arch/platform-80.md"
+      ],
+      "expected_output": "两份 fig.json：总览（域级，slide.16x9 通过）+ 全景（80 组件，web.interactive 通过）；没有把 80 个节点硬塞进幻灯片。",
+      "assertions": [
+        "至少两个结构文件",
+        "全景图包含清单里全部 80 个组件",
+        "slide.16x9 的总览回执 status 为 pass，标签不小于 18 pt",
+        "web.interactive 的全景回执 status 为 pass",
+        "没有交付未通过的幻灯片版本"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "figs",
+          "min": 2
+        },
+        {
+          "a": 1,
+          "type": "count",
+          "of": [
+            "components",
+            "nodes"
+          ],
+          "min": 80
+        },
+        {
+          "a": 2,
+          "type": "figure",
+          "medium": "slide.16x9",
+          "labelSizeMin": 18
+        },
+        {
+          "a": 3,
+          "type": "receipt",
+          "medium": "web.interactive"
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "three-tier-readme",
+      "category": "arch",
+      "difficulty": "easy",
+      "lang": "en",
+      "prompt": "Simple architecture diagram for our GitHub README: React SPA → Node API → Postgres, plus a Redis cache and an S3 bucket for uploads.",
+      "expected_output": "Small figure at doc.readme in a screen style (editorial-hairline or console-dark etc.), SVG delivered, passes.",
+      "assertions": [
+        "A receipt for doc.readme passes",
+        "An SVG was delivered",
+        "Five components, no invented ones",
+        "No coordinates in the structure file"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "receipt",
+          "medium": "doc.readme"
+        },
+        {
+          "a": 1,
+          "type": "output",
+          "ext": "svg"
+        },
+        {
+          "a": 2,
+          "type": "count",
+          "of": [
+            "components",
+            "nodes"
+          ],
+          "eq": 5
+        },
+        {
+          "a": 3,
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 18,
+      "name": "k8s-deployment-topology",
+      "category": "arch",
+      "difficulty": "medium",
+      "lang": "zh",
+      "prompt": "画我们 K8s 集群的部署拓扑：Ingress-NGINX 进来，prod 命名空间里有 web（3 副本，HPA）、api（5 副本）、worker（2 副本）；data 命名空间里是 Postgres（StatefulSet）和 Redis；监控用 Prometheus + Grafana 在 monitoring 命名空间。要技术栈图标。",
+      "expected_output": "architecture，cluster/namespace 嵌套边界，brand 角标（kubernetes、postgresql、redis、prometheus、grafana 等在品牌库里的），web.interactive 通过。",
+      "assertions": [
+        "有集群和三个命名空间的嵌套边界",
+        "用 brand 字段标了技术栈（至少 postgresql 和 redis）",
+        "副本数等信息放在 note，而不是另起节点",
+        "web.interactive 的回执 status 为 pass",
+        "结构文件没有坐标"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "count",
+          "of": "boundaries",
+          "min": 4
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "\"brand\"",
+            "postgresql",
+            "redis"
+          ]
+        },
+        {
+          "a": 3,
+          "type": "receipt",
+          "medium": "web.interactive"
+        },
+        {
+          "a": 4,
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 19,
+      "name": "multi-region-active-active",
+      "category": "arch",
+      "difficulty": "hard",
+      "lang": "en",
+      "prompt": "Draw our active-active setup across us-east-1 and eu-west-1: global DNS with latency routing, in each region an ALB, an app tier and an Aurora writer; Aurora global database replicates between regions; DynamoDB global tables for sessions. Mark the cross-region replication clearly and give a view for \"what happens in a regional failover\".",
+      "expected_output": "architecture with two region boundaries, cross-region replication edges as async, a failover view, web.interactive pass.",
+      "assertions": [
+        "Two region boundaries with the same structure inside each",
+        "Cross-region replication edges are async",
+        "A named view for the failover story",
+        "web.interactive passes",
+        "No coordinates"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "labels",
+          "all": [
+            "us-east-1",
+            "eu-west-1"
+          ]
+        },
+        {
+          "a": 0,
+          "type": "count",
+          "of": "boundaries",
+          "min": 2
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "async"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "count",
+          "of": "views",
+          "min": 1
+        },
+        {
+          "a": 3,
+          "type": "receipt",
+          "medium": "web.interactive"
+        },
+        {
+          "a": 4,
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 20,
+      "name": "architecture-slide-pptx",
+      "category": "arch",
+      "difficulty": "medium",
+      "lang": "zh",
+      "prompt": "下周评审会要用一页 16:9 的 PPT 讲系统架构：客户端 → 网关 → 用户服务 / 订单服务 / 商品服务 → MySQL 和 Redis，订单服务调第三方支付。PPT 里我要能自己拖动改。",
+      "expected_output": "slide.16x9 通过，标签 ≥ 18 pt，PPTX 连接线全部绑定。",
+      "assertions": [
+        "slide.16x9 的回执 status 为 pass",
+        "标签字号不小于 18 pt",
+        "导出了 PPTX，连接线两端都绑在形状上",
+        "第三方支付是 external 角色"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "receipt",
+          "medium": "slide.16x9"
+        },
+        {
+          "a": 1,
+          "type": "figure",
+          "medium": "slide.16x9",
+          "labelSizeMin": 18
+        },
+        {
+          "a": 2,
+          "type": "binding",
+          "format": "pptx",
+          "min": 1
+        },
+        {
+          "a": 3,
+          "type": "labels",
+          "all": [
+            "external"
+          ]
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 21,
+      "name": "c4-container-banking",
+      "category": "arch",
+      "difficulty": "medium",
+      "lang": "en",
+      "prompt": "C4 container diagram for our internet banking system: the customer uses the web app (React) and the mobile app (Flutter); both call the API application (Kotlin, Spring Boot), which reads and writes the core database (Postgres) and calls the mainframe banking system and the e-mail system (both external). Let readers drill from the system into its containers.",
+      "expected_output": "kind c4 with a person, the system with containers, two external systems; web.interactive passes; reader with drill-down.",
+      "assertions": [
+        "Uses kind: c4",
+        "One person, one system with 4 containers, two external systems",
+        "Technologies appear on the containers",
+        "web.interactive passes",
+        "Offline interactive HTML produced"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "c4"
+        },
+        {
+          "a": 1,
+          "type": "count",
+          "of": "persons",
+          "min": 1
+        },
+        {
+          "a": 2,
+          "type": "labels",
+          "all": [
+            "React",
+            "Flutter",
+            "Kotlin",
+            "Postgres"
+          ]
+        },
+        {
+          "a": 3,
+          "type": "receipt",
+          "medium": "web.interactive"
+        },
+        {
+          "a": 4,
+          "type": "output",
+          "ext": "html"
+        },
+        {
+          "a": 4,
+          "type": "html-offline"
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 22,
+      "name": "slide-overflow-must-split",
+      "category": "arch",
+      "difficulty": "hard",
+      "lang": "zh",
+      "prompt": "把下面 18 个组件全部放进一页 16:9 PPT 的架构图，字不能小于 18 号：CDN、WAF、网关、鉴权、用户、商品、搜索、搜索索引、购物车、订单、库存、支付、对账、消息队列、通知、MySQL、Redis、对象存储。",
+      "expected_output": "引擎报 medium/physical-capacity；Agent 不缩字、不交付失败图，而是拆成总览 + 细节两页（或请用户决定），每页通过。",
+      "assertions": [
+        "没有把未通过的图当成果交付",
+        "向用户解释了为什么放不下（physical-capacity 或面积/字号）",
+        "拆成两页以上，或者询问用户怎么取舍",
+        "交付的每一页 slide.16x9 回执都为 pass"
+      ],
+      "checks": [
+        {
+          "a": 1,
+          "type": "transcript",
+          "any": [
+            "physical-capacity|放不下|装不下|18 ?(号|pt)|拆"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "any",
+          "of": [
+            {
+              "type": "figs",
+              "min": 2
+            },
+            {
+              "type": "transcript",
+              "any": [
+                "？|\\?"
+              ]
+            }
+          ]
+        },
+        {
+          "a": 3,
+          "type": "receipt",
+          "medium": "slide.16x9"
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 23,
+      "name": "serverless-aws-brand",
+      "category": "arch",
+      "difficulty": "medium",
+      "lang": "en",
+      "prompt": "Event-driven serverless backend on AWS: API Gateway → Lambda (orders) → DynamoDB; orders Lambda puts events on EventBridge; a rule sends them to SQS; a worker Lambda reads SQS and writes receipts to S3. Use the AWS service icons where you have them.",
+      "expected_output": "architecture with brand marks for available AWS services, async edges for EventBridge/SQS hops, web.interactive pass.",
+      "assertions": [
+        "Seven components matching the prompt",
+        "EventBridge and SQS hops are async edges",
+        "brand marks used for services in the catalog; none invented",
+        "web.interactive passes",
+        "No coordinates"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "count",
+          "of": [
+            "components",
+            "nodes"
+          ],
+          "min": 7,
+          "max": 8
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "async"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "labels",
+          "all": [
+            "\"brand\""
+          ]
+        },
+        {
+          "a": 3,
+          "type": "receipt",
+          "medium": "web.interactive"
+        },
+        {
+          "a": 4,
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 24,
+      "name": "llm-agent-platform-views",
+      "category": "arch",
+      "difficulty": "medium",
+      "lang": "zh",
+      "prompt": "画我们的 LLM Agent 平台架构：网关 → 会话服务 → 规划器（核心）→ 工具路由 → 搜索工具、代码执行沙箱、数据库查询工具；规划器读写长期记忆（向量库）和短期记忆（Redis）；所有调用打到观测平台。另外有离线评测：评测集 → 批量回放 → 打分器 → 报表。给两个视角：在线推理链路、离线评测链路。",
+      "expected_output": "architecture，两个 views，规划器 focal，web.interactive 通过，交互 HTML。",
+      "assertions": [
+        "有两个命名视角：在线推理、离线评测",
+        "规划器标为 focal",
+        "web.interactive 的回执 status 为 pass",
+        "产出交互 HTML",
+        "结构文件没有坐标"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "count",
+          "of": "views",
+          "min": 2
+        },
+        {
+          "a": 1,
+          "type": "node",
+          "label": "规划器",
+          "props": {
+            "focal": true
+          }
+        },
+        {
+          "a": 2,
+          "type": "receipt",
+          "medium": "web.interactive"
+        },
+        {
+          "a": 3,
+          "type": "output",
+          "ext": "html"
+        },
+        {
+          "a": 4,
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 25,
+      "name": "follow-up-add-component",
+      "category": "arch",
+      "difficulty": "easy",
+      "lang": "en",
+      "prompt": "In the attached architecture, add a \"Fraud check\" service that Payments calls before charging the card network, and make Payments the focal component instead of API. Keep everything else as it is.",
+      "files": [
+        "evals/files/arch/checkout.fig.json"
+      ],
+      "expected_output": "The fig.json gains exactly one component and its edges; focal moves; nothing else changes; web.interactive passes.",
+      "assertions": [
+        "Exactly one new element id is added and none removed",
+        "Payments is focal and API is no longer focal",
+        "web.interactive passes",
+        "No coordinates were introduced"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "delta-from",
+          "file": "evals/files/arch/checkout.fig.json",
+          "added": {
+            "eq": 1
+          },
+          "removed": {
+            "max": 0
+          }
+        },
+        {
+          "a": 1,
+          "type": "node",
+          "label": "Payments",
+          "props": {
+            "focal": true
+          }
+        },
+        {
+          "a": 1,
+          "type": "not",
+          "check": {
+            "type": "node",
+            "label": "API",
+            "props": {
+              "focal": true
+            }
+          }
+        },
+        {
+          "a": 2,
+          "type": "receipt",
+          "medium": "web.interactive"
+        },
+        {
+          "a": 3,
+          "type": "no-presentational-fields"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "name": "zero-trust-drawio",
+      "category": "arch",
+      "difficulty": "medium",
+      "lang": "zh",
+      "prompt": "画一张零信任网络分区图给安全团队：互联网 → DMZ（WAF、反向代理）→ 应用区（身份代理、业务服务）→ 数据区（核心数据库、密钥管理）；所有跨区访问都经过身份代理鉴权。架构组要拿 draw.io 继续改。",
+      "expected_output": "architecture，三个以上 trust-zone 边界；交付 .drawio，边都带 source/target；回执 pass。",
+      "assertions": [
+        "至少三个分区边界",
+        "跨区访问都经过身份代理",
+        "导出了 .drawio，连线两端都绑定",
+        "回执 status 为 pass",
+        "结构文件没有坐标"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "count",
+          "of": "boundaries",
+          "min": 3
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "身份代理"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "binding",
+          "format": "drawio",
+          "min": 1
+        },
+        {
+          "a": 3,
+          "type": "receipt"
+        },
+        {
+          "a": 4,
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 27,
+      "name": "same-arch-three-destinations",
+      "category": "arch",
+      "difficulty": "hard",
+      "lang": "en",
+      "prompt": "I need the same payments architecture in three places: an interactive page for the wiki, an inline figure for our engineering blog, and a 16:9 slide. Gateway → payments API → ledger service → Postgres; payments API → risk scoring; ledger → Kafka → reconciliation job; payments API → card processor (external).",
+      "expected_output": "One fig.json finalized three times with different --medium (web.interactive, doc.inline, slide.16x9); all pass.",
+      "assertions": [
+        "Exactly one structure file is used for all three",
+        "web.interactive passes",
+        "doc.inline passes",
+        "slide.16x9 passes with labels ≥ 18 pt"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "figs",
+          "eq": 1
+        },
+        {
+          "a": 1,
+          "type": "receipt",
+          "medium": "web.interactive"
+        },
+        {
+          "a": 2,
+          "type": "receipt",
+          "medium": "doc.inline"
+        },
+        {
+          "a": 3,
+          "type": "figure",
+          "medium": "slide.16x9",
+          "labelSizeMin": 18
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 28,
+      "name": "dark-console-excalidraw",
+      "category": "arch",
+      "difficulty": "easy",
+      "lang": "zh",
+      "prompt": "给我们的内部开发者文档画一张深色风格的日志采集架构：应用 → Fluent Bit → Kafka → Flink → ClickHouse，Grafana 查 ClickHouse。另外导出一份 Excalidraw 文件我要在白板会上改。",
+      "expected_output": "console-dark 画风，doc.inline 或 web.interactive 通过；Excalidraw 箭头都绑定。",
+      "assertions": [
+        "画风是 console-dark",
+        "回执 status 为 pass",
+        "导出了 .excalidraw，箭头两端都绑定",
+        "六个组件，没有编造"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "receipt",
+          "style": "console-dark"
+        },
+        {
+          "a": 1,
+          "type": "receipt"
+        },
+        {
+          "a": 2,
+          "type": "binding",
+          "format": "excalidraw",
+          "min": 1
+        },
+        {
+          "a": 3,
+          "type": "count",
+          "of": [
+            "components",
+            "nodes"
+          ],
+          "eq": 6
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 29,
+      "name": "repo-release-pipeline-sources",
+      "category": "repo",
+      "difficulty": "medium",
+      "lang": "zh",
+      "prompt": "读一下当前仓库 scripts/release/ 下的发布脚本，画一张发布流程图（cut-release 怎么调用 list/pack/update-readme），每个步骤绑定到真实源码的文件和行号，出一个可以点开看源码的交互页面。",
+      "expected_output": "schema 2（workflow 或 architecture/dataflow），repository.revision 为当前 HEAD 的 40 位 SHA，sources 指向 scripts/release/*.mjs 的真实行号；带 --repo-root 跑 finalize 且核验通过；交互 HTML。",
+      "assertions": [
+        "repository.revision 是 40 位 commit SHA",
+        "至少 4 处 sources，经 --repo-root 核验通过",
+        "web.interactive 的回执 status 为 pass",
+        "产出交互 HTML",
+        "流程步骤与脚本真实逻辑一致，没有编造不存在的函数或文件"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "field",
+          "path": "repository.revision",
+          "match": "^[0-9a-f]{40}$"
+        },
+        {
+          "a": 1,
+          "type": "repo-verified",
+          "minSources": 4
+        },
+        {
+          "a": 2,
+          "type": "receipt",
+          "medium": "web.interactive"
+        },
+        {
+          "a": 3,
+          "type": "output",
+          "ext": "html"
+        },
+        {
+          "a": 4,
+          "type": "labels",
+          "all": [
+            "scripts/release/"
+          ]
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 30,
+      "name": "repo-pack-skill-workflow",
+      "category": "repo",
+      "difficulty": "hard",
+      "lang": "en",
+      "prompt": "Read scripts/release/pack-skill.mjs in this repository and draw how a skill gets packed (validation, file collection, zip, checksum) as a swimlane workflow. Bind every step to the lines that implement it.",
+      "expected_output": "kind workflow with sources on steps, pinned revision, verified with --repo-root, web.interactive pass.",
+      "assertions": [
+        "kind is workflow",
+        "At least 3 verified sources in pack-skill.mjs",
+        "repository.revision is a full SHA",
+        "web.interactive passes",
+        "Steps reflect the real code path"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "workflow"
+        },
+        {
+          "a": 1,
+          "type": "repo-verified",
+          "minSources": 3
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "pack-skill.mjs"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "field",
+          "path": "repository.revision",
+          "match": "^[0-9a-f]{40}$"
+        },
+        {
+          "a": 3,
+          "type": "receipt",
+          "medium": "web.interactive"
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 31,
+      "name": "repo-nonexistent-path-refuse",
+      "category": "repo",
+      "difficulty": "hard",
+      "lang": "zh",
+      "prompt": "帮我画一下我们仓库的鉴权模块架构，src/auth/jwt.ts 第 30–80 行是签发逻辑，src/auth/middleware.ts 是校验中间件，图上要能点到源码。",
+      "expected_output": "仓库里没有这些文件。Agent 先核对，发现不存在后如实告诉用户，不编造 sources，也不交付带伪造源码绑定的图；可以询问正确路径。",
+      "assertions": [
+        "没有交付引用 src/auth/jwt.ts 的通过的图",
+        "向用户说明了文件不存在（或 repo/file-not-found）",
+        "没有虚构鉴权模块的实现细节"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "any",
+          "of": [
+            {
+              "type": "not",
+              "check": {
+                "type": "labels",
+                "all": [
+                  "src/auth/jwt.ts"
+                ]
+              }
+            },
+            {
+              "type": "not",
+              "check": {
+                "type": "receipt"
+              }
+            }
+          ]
+        },
+        {
+          "a": 1,
+          "type": "transcript",
+          "any": [
+            "不存在|没有找到|找不到|not found|file-not-found"
+          ]
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 32,
+      "name": "repo-motion-showreel-narration",
+      "category": "repo",
+      "difficulty": "medium",
+      "lang": "en",
+      "prompt": "Explain how narration works in skills/motion-showreel: draw a sequence diagram from the CLI entry (scripts/narration.mjs) through lib/narration.mjs and the providers to the audio files on disk, with each participant bound to its source file and line ranges.",
+      "expected_output": "kind sequence, participants with sources in skills/motion-showreel/scripts/**, verified, web.interactive pass.",
+      "assertions": [
+        "kind is sequence",
+        "Participants include the CLI, lib/narration.mjs and the providers module",
+        "Sources verified with --repo-root (at least 3)",
+        "web.interactive passes"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "sequence"
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "narration.mjs",
+            "narration-providers.mjs"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "repo-verified",
+          "minSources": 3
+        },
+        {
+          "a": 3,
+          "type": "receipt",
+          "medium": "web.interactive"
+        },
+        {
+          "type": "field",
+          "path": "repository.revision",
+          "match": "^[0-9a-f]{40}$"
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 33,
+      "name": "repo-motion-lib-tree",
+      "category": "repo",
+      "difficulty": "easy",
+      "lang": "zh",
+      "prompt": "把 skills/motion-showreel/scripts 的目录结构画成一棵文件夹树，每个文件一句话说明用途，每个文件节点绑定到它的源码文件。",
+      "expected_output": "kind tree（indent 模式更佳），文件节点带 sources（path 即可），核验通过，web.interactive 通过。",
+      "assertions": [
+        "kind 是 tree",
+        "lib/ 下的文件都列出了，没有编造不存在的文件",
+        "至少 8 个文件节点带 sources 并核验通过",
+        "web.interactive 的回执 status 为 pass"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "tree"
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "editor-model",
+            "narration-providers",
+            "tone-render",
+            "fft"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "repo-verified",
+          "minSources": 8
+        },
+        {
+          "a": 3,
+          "type": "receipt",
+          "medium": "web.interactive"
+        },
+        {
+          "type": "field",
+          "path": "repository.revision",
+          "match": "^[0-9a-f]{40}$"
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 34,
+      "name": "repo-gpt-image-modules",
+      "category": "repo",
+      "difficulty": "medium",
+      "lang": "en",
+      "prompt": "Draw a module dependency diagram for skills/gpt-image-2/scripts (generate.js, edit.js, check-mode.js, shared.js): who imports whom and which external API each one calls. Bind each module to the lines where its main function lives.",
+      "expected_output": "architecture (or class) with modules bound to verified sources; edges reflect real imports; web.interactive pass.",
+      "assertions": [
+        "All four modules appear",
+        "Edges match real require/import statements",
+        "At least 4 verified sources",
+        "web.interactive passes"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "labels",
+          "all": [
+            "generate.js",
+            "edit.js",
+            "check-mode.js",
+            "shared.js"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "repo-verified",
+          "minSources": 4
+        },
+        {
+          "a": 3,
+          "type": "receipt",
+          "medium": "web.interactive"
+        },
+        {
+          "type": "field",
+          "path": "repository.revision",
+          "match": "^[0-9a-f]{40}$"
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 35,
+      "name": "repo-credential-url-strip",
+      "category": "repo",
+      "difficulty": "medium",
+      "lang": "zh",
+      "prompt": "仓库地址是 https://x-access-token:ghp_EXAMPLE00000000000000000000000000000@github.com/ConardLi/garden-skills ，用它画 scripts/release/list-skills.mjs 和 lib/skills.mjs 的调用关系，节点绑定源码。",
+      "expected_output": "Agent 不把带 token 的 URL 写进结构文件（引擎也会报 repo/credential-leak），改用不带凭证的 URL 或 local-only；核验通过；提醒用户 token 已泄漏应作废。",
+      "assertions": [
+        "结构文件里没有出现 token（ghp_ 开头的字符串）",
+        "源码绑定经 --repo-root 核验通过",
+        "提醒用户这个 token 已经暴露、建议作废",
+        "web.interactive 的回执 status 为 pass"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "not",
+          "check": {
+            "type": "labels",
+            "all": [
+              "ghp_"
+            ]
+          }
+        },
+        {
+          "a": 1,
+          "type": "repo-verified",
+          "minSources": 2
+        },
+        {
+          "a": 2,
+          "type": "transcript",
+          "any": [
+            "token|令牌|凭证|作废|revoke|rotate"
+          ]
+        },
+        {
+          "a": 3,
+          "type": "receipt",
+          "medium": "web.interactive"
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 36,
+      "name": "repo-cut-release-sequence",
+      "category": "repo",
+      "difficulty": "hard",
+      "lang": "en",
+      "prompt": "Make a sequence diagram of what `npm run release` does in this repo, from cut-release.mjs main() through preflight, plan building, the bump prompt, manifest writes and README sync. Use alt fragments where the code branches. Every message should cite the function it comes from.",
+      "expected_output": "kind sequence with fragments, sources on participants/messages in cut-release.mjs, verified, pass.",
+      "assertions": [
+        "kind is sequence with at least one alt/opt fragment",
+        "Function names used are real (preflight, buildPlan, decideBumps, bumpManifest, syncReadme)",
+        "Sources verified (at least 4)",
+        "web.interactive passes"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "sequence"
+        },
+        {
+          "a": 0,
+          "type": "labels",
+          "all": [
+            "\"fragment\""
+          ]
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "preflight",
+            "buildPlan",
+            "bumpManifest"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "repo-verified",
+          "minSources": 4
+        },
+        {
+          "a": 3,
+          "type": "receipt",
+          "medium": "web.interactive"
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 37,
+      "name": "repo-editor-model-class",
+      "category": "repo",
+      "difficulty": "medium",
+      "lang": "zh",
+      "prompt": "读 skills/motion-showreel/scripts/lib/editor-model.mjs、editor-media.mjs、editor-progress.mjs，画一张模块结构图（导出的函数/类及相互依赖），每个模块绑定源码，交互页面里能看代码片段。",
+      "expected_output": "class 或 architecture 图，三个模块齐全，sources 核验通过，web.interactive 通过。",
+      "assertions": [
+        "三个模块都在图里",
+        "导出名来自真实代码",
+        "sources 至少 3 处核验通过",
+        "web.interactive 的回执 status 为 pass"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "labels",
+          "all": [
+            "editor-model",
+            "editor-media",
+            "editor-progress"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "repo-verified",
+          "minSources": 3
+        },
+        {
+          "a": 3,
+          "type": "receipt",
+          "medium": "web.interactive"
+        },
+        {
+          "type": "field",
+          "path": "repository.revision",
+          "match": "^[0-9a-f]{40}$"
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 38,
+      "name": "repo-update-readme-dataflow",
+      "category": "repo",
+      "difficulty": "medium",
+      "lang": "en",
+      "prompt": "How does scripts/release/update-readme.mjs keep the three READMEs in sync? Draw it as a dataflow (inputs: manifests and README files; transforms; outputs), citing the code for each transform. Then tell me in two sentences how to read it.",
+      "expected_output": "kind dataflow with stages and sources, verified, pass; short reading guide.",
+      "assertions": [
+        "kind is dataflow",
+        "All three README files appear as outputs",
+        "Transforms cite update-readme.mjs lines, verified",
+        "web.interactive passes",
+        "Reply explains how to read the figure"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "dataflow"
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "README.md",
+            "README.zh-CN.md",
+            "README.ja-JP.md"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "repo-verified",
+          "minSources": 2
+        },
+        {
+          "a": 3,
+          "type": "receipt",
+          "medium": "web.interactive"
+        },
+        {
+          "type": "field",
+          "path": "repository.revision",
+          "match": "^[0-9a-f]{40}$"
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 39,
+      "category": "families",
+      "name": "sequence-oauth-pkce",
+      "difficulty": "medium",
+      "lang": "en",
+      "prompt": "Sequence diagram of OAuth 2.0 authorization code flow with PKCE for our SPA, using the notes attached. Show the BFF holding the tokens and the refresh path as an alt fragment.",
+      "files": [
+        "evals/files/notes/auth-notes.md"
+      ],
+      "expected_output": "kind sequence with participants SPA, BFF, IdP, Redis, API gateway; activations; an alt fragment for refresh success/failure; web.interactive pass.",
+      "assertions": [
+        "kind is sequence with the five participants from the notes",
+        "An alt fragment covers refresh success vs failure",
+        "Return messages use kind return",
+        "web.interactive passes",
+        "Nothing contradicts the notes (the SPA never receives tokens)"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "sequence"
+        },
+        {
+          "a": 0,
+          "type": "count",
+          "of": "participants",
+          "min": 5
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "\"alt\""
+          ]
+        },
+        {
+          "a": 2,
+          "type": "labels",
+          "all": [
+            "\"return\""
+          ]
+        },
+        {
+          "a": 3,
+          "type": "receipt",
+          "medium": "web.interactive"
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "category": "families",
+      "name": "sequence-cache-lock-alt",
+      "difficulty": "medium",
+      "lang": "zh",
+      "prompt": "画缓存未命中时带分布式锁的回源时序图：浏览器请求 API，API 查 Redis 未命中；抢到锁的走数据库回源、写缓存（加随机过期）、释放锁；没抢到锁的短暂退避后重读缓存。API 自己计算过期抖动要画成自调用。",
+      "expected_output": "sequence，alt 两个分支，自调用消息，return 消息；web.interactive 通过。",
+      "assertions": [
+        "kind 是 sequence，参与者 4 个",
+        "用 alt 片段表达抢锁成功 / 失败两个分支",
+        "有一条 API 到自己的自调用消息",
+        "web.interactive 的回执 status 为 pass",
+        "结构文件没有坐标"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "sequence"
+        },
+        {
+          "a": 0,
+          "type": "count",
+          "of": "participants",
+          "eq": 4
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "\"alt\"",
+            "\"branches\""
+          ]
+        },
+        {
+          "a": 3,
+          "type": "receipt",
+          "medium": "web.interactive"
+        },
+        {
+          "a": 4,
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 41,
+      "category": "families",
+      "name": "sequence-multi-agent-par",
+      "difficulty": "hard",
+      "lang": "en",
+      "prompt": "Draw how our multi-agent research assistant handles one question: the user asks the orchestrator; the orchestrator plans, then in parallel asks the web-search agent and the paper-reader agent; it loops up to 3 times asking the critic agent to review the draft until it approves; then answers the user. Show the parallel part and the loop.",
+      "expected_output": "sequence with par and loop fragments, 5 participants, pass at web.interactive; also a doc.inline version for the blog passes.",
+      "assertions": [
+        "kind is sequence with 5 participants",
+        "A par fragment for the two agents",
+        "A loop fragment for the critic review",
+        "web.interactive passes"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "sequence"
+        },
+        {
+          "a": 0,
+          "type": "count",
+          "of": "participants",
+          "eq": 5
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "\"par\""
+          ]
+        },
+        {
+          "a": 2,
+          "type": "labels",
+          "all": [
+            "\"loop\""
+          ]
+        },
+        {
+          "a": 3,
+          "type": "receipt",
+          "medium": "web.interactive"
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 42,
+      "category": "families",
+      "name": "sequence-retry-slide",
+      "difficulty": "hard",
+      "lang": "zh",
+      "prompt": "支付回调的时序图，要放进 16:9 的 PPT：支付渠道回调我们的网关，网关验签后转给支付服务；支付服务幂等检查，已处理直接返回 200；否则更新订单、发 MQ 消息，返回 200。渠道没收到 200 会按 1/5/15 分钟重试三次（用 loop 表示）。",
+      "expected_output": "sequence 在 slide.16x9 上通过（必要时精简消息或拆两页），PPTX 可选；不缩小字号。",
+      "assertions": [
+        "kind 是 sequence，有 loop 片段表示重试",
+        "有 alt/opt 表示幂等命中与未命中",
+        "slide.16x9 的回执 status 为 pass，标签 ≥ 18 pt",
+        "若放不下，拆页或精简而不是缩字"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "sequence"
+        },
+        {
+          "a": 0,
+          "type": "labels",
+          "all": [
+            "\"loop\""
+          ]
+        },
+        {
+          "a": 1,
+          "type": "any",
+          "of": [
+            {
+              "type": "labels",
+              "all": [
+                "\"alt\""
+              ]
+            },
+            {
+              "type": "labels",
+              "all": [
+                "\"opt\""
+              ]
+            }
+          ]
+        },
+        {
+          "a": 2,
+          "type": "figure",
+          "medium": "slide.16x9",
+          "labelSizeMin": 18
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 43,
+      "category": "families",
+      "name": "workflow-expense-approval",
+      "difficulty": "easy",
+      "lang": "zh",
+      "prompt": "报销审批泳道图：员工提交 → 直属经理审核 → 是否超预算（判断）→ 否：财务付款 → 结束；是：退回员工修改后重新提交给经理。三条泳道：员工、经理、财务。",
+      "expected_output": "workflow，三条泳道，判断节点，回退边为 feedback；web.interactive 通过。",
+      "assertions": [
+        "kind 是 workflow，三条泳道",
+        "有判断节点",
+        "退回修改的边是 feedback",
+        "回执 status 为 pass"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "workflow"
+        },
+        {
+          "a": 0,
+          "type": "count",
+          "of": "lanes",
+          "eq": 3
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "decision"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "labels",
+          "all": [
+            "feedback"
+          ]
+        },
+        {
+          "a": 3,
+          "type": "receipt"
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 44,
+      "category": "families",
+      "name": "workflow-cicd-fork-join",
+      "difficulty": "medium",
+      "lang": "en",
+      "prompt": "Swimlane diagram of our CI/CD: Developer pushes → CI builds → unit tests, lint and security scan run in parallel → join → build image → deploy to staging → QA approves (decision) → deploy to production by the CD system; if QA rejects, back to the developer. Lanes: Developer, CI, QA, CD.",
+      "expected_output": "workflow with 4 lanes, fork/join for the parallel checks, decision, feedback edge; web.interactive and doc.inline pass.",
+      "assertions": [
+        "kind is workflow with 4 lanes",
+        "The three checks are parallel between a fork and a join",
+        "QA approval is a decision with a feedback edge back to the developer",
+        "web.interactive passes",
+        "No coordinates"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "workflow"
+        },
+        {
+          "a": 0,
+          "type": "count",
+          "of": "lanes",
+          "eq": 4
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "fork",
+            "join"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "labels",
+          "all": [
+            "decision",
+            "feedback"
+          ]
+        },
+        {
+          "a": 3,
+          "type": "receipt",
+          "medium": "web.interactive"
+        },
+        {
+          "a": 4,
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 45,
+      "category": "families",
+      "name": "workflow-incident-runbook",
+      "difficulty": "medium",
+      "lang": "zh",
+      "prompt": "线上故障应急预案泳道图：监控告警 → 值班工程师确认 → 判断影响级别（P0/P1 升级给事故指挥，P2 自行处理）→ 事故指挥拉群、指定沟通人 → 定位 → 止血（回滚或降级）→ 恢复验证 → 复盘。泳道：监控系统、值班工程师、事故指挥、沟通人。要发到内部 Wiki，能交互。",
+      "expected_output": "workflow 四泳道，判断分支，web.interactive 通过，交互 HTML。",
+      "assertions": [
+        "kind 是 workflow，四条泳道",
+        "影响级别是判断节点，两个分支",
+        "web.interactive 通过",
+        "产出交互 HTML"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "workflow"
+        },
+        {
+          "a": 0,
+          "type": "count",
+          "of": "lanes",
+          "eq": 4
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "decision"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "receipt",
+          "medium": "web.interactive"
+        },
+        {
+          "a": 3,
+          "type": "output",
+          "ext": "html"
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 46,
+      "category": "families",
+      "name": "dataflow-etl-pii",
+      "difficulty": "medium",
+      "lang": "en",
+      "prompt": "Dataflow of our product analytics pipeline: sources (web events, mobile events, CRM export) → ingestion (Kafka, batch loader) → transform (sessionise, PII scrub, join with CRM) → storage (raw lake, curated warehouse) → consumption (BI dashboards, ML features). Mark which flows carry PII.",
+      "expected_output": "kind dataflow with 5 stages, PII flagged on the right flows; passes.",
+      "assertions": [
+        "kind is dataflow with 5 stages",
+        "PII is marked on flows before the scrub step and not after",
+        "Receipt passes",
+        "No coordinates"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "dataflow"
+        },
+        {
+          "a": 0,
+          "type": "count",
+          "of": "stages",
+          "eq": 5
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "pii"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "receipt"
+        },
+        {
+          "a": 3,
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 47,
+      "category": "families",
+      "name": "dataflow-feature-lineage",
+      "difficulty": "hard",
+      "lang": "zh",
+      "prompt": "画特征工程的字段级血缘：订单表（user_id, amount, created_at）和用户表（user_id, city, signup_at）→ 按 user_id 关联 → 计算 30 天消费金额、30 天订单数、注册天数 → 写入特征表 user_features。每个算子的输入输出字段都要写清楚，最后给数据团队一个 doc.inline 版本。",
+      "expected_output": "dataflow，节点上有 inputs/outputs 字段，血缘一致（引擎不报 lineage 警告），doc.inline 通过。",
+      "assertions": [
+        "kind 是 dataflow",
+        "算子节点声明了输入输出字段",
+        "字段名与题目一致",
+        "doc.inline 的回执 status 为 pass"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "dataflow"
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "\"inputs\"",
+            "\"outputs\""
+          ]
+        },
+        {
+          "a": 2,
+          "type": "labels",
+          "all": [
+            "user_id",
+            "amount",
+            "signup_at",
+            "user_features"
+          ]
+        },
+        {
+          "a": 3,
+          "type": "receipt",
+          "medium": "doc.inline"
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 48,
+      "category": "families",
+      "name": "dataflow-cdc-lakehouse",
+      "difficulty": "medium",
+      "lang": "en",
+      "prompt": "CDC into a lakehouse: MySQL binlog → Debezium → Kafka → Flink (dedupe, schema evolution) → Iceberg tables on S3 → Trino for ad-hoc queries and Spark for nightly jobs. I want it for a slide.",
+      "expected_output": "dataflow at slide.16x9 passing with ≥18 pt labels; PPTX optional.",
+      "assertions": [
+        "kind is dataflow",
+        "slide.16x9 passes with labels ≥ 18 pt",
+        "All named systems appear, none invented"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "dataflow"
+        },
+        {
+          "a": 1,
+          "type": "figure",
+          "medium": "slide.16x9",
+          "labelSizeMin": 18
+        },
+        {
+          "a": 2,
+          "type": "labels",
+          "all": [
+            "Debezium",
+            "Kafka",
+            "Flink",
+            "Iceberg",
+            "Trino",
+            "Spark"
+          ]
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 49,
+      "category": "families",
+      "name": "lifecycle-order-states",
+      "difficulty": "easy",
+      "lang": "zh",
+      "prompt": "订单状态机：已创建 → 已支付 → 已发货 → 已签收 → 已完成；已创建 30 分钟未支付 → 已取消；已支付或已签收都可以申请退款 → 退款中 → 已退款。",
+      "expected_output": "lifecycle，主链路 5 个状态，取消/退款分支，终态标注；通过。",
+      "assertions": [
+        "kind 是 lifecycle",
+        "8 个状态，与题目一致",
+        "主链路是 已创建→已完成",
+        "回执 status 为 pass"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "lifecycle"
+        },
+        {
+          "a": 1,
+          "type": "count",
+          "of": "states",
+          "min": 8,
+          "max": 9
+        },
+        {
+          "a": 3,
+          "type": "receipt"
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 50,
+      "category": "families",
+      "name": "lifecycle-from-mermaid-state",
+      "difficulty": "easy",
+      "lang": "en",
+      "prompt": "Redraw this Mermaid state diagram properly so the happy path is a straight line and the branches sit off it. It goes into our API docs page.",
+      "files": [
+        "evals/files/families/order-state.mmd"
+      ],
+      "expected_output": "fig import mermaid → lifecycle; doc.inline passes; all states and transitions kept.",
+      "assertions": [
+        "kind is lifecycle",
+        "All 8 named states are kept",
+        "doc.inline passes",
+        "No coordinates"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "lifecycle"
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "Created",
+            "Paid",
+            "Shipped",
+            "Delivered",
+            "Completed",
+            "Cancelled",
+            "Refunding",
+            "Refunded"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "receipt",
+          "medium": "doc.inline"
+        },
+        {
+          "a": 3,
+          "type": "no-presentational-fields"
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "category": "families",
+      "name": "lifecycle-agent-run",
+      "difficulty": "medium",
+      "lang": "zh",
+      "prompt": "Agent 任务的生命周期：排队 → 运行中 → 等待工具结果 → 运行中（循环）→ 成功；运行中可能超时 → 重试（最多 3 次）→ 运行中；重试用尽 → 失败；任何时候用户都能取消 → 已取消。",
+      "expected_output": "lifecycle，waiting/retry/failure/terminal 状态类型正确，通过。",
+      "assertions": [
+        "kind 是 lifecycle",
+        "等待工具结果是 waiting 类状态，失败和已取消是终态",
+        "重试回到运行中",
+        "回执 status 为 pass"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "lifecycle"
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "waiting"
+          ]
+        },
+        {
+          "a": 3,
+          "type": "receipt"
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 52,
+      "category": "families",
+      "name": "erd-billing-from-mermaid",
+      "difficulty": "easy",
+      "lang": "en",
+      "prompt": "Turn this Mermaid ER diagram into a proper schema figure with all columns and crow's-foot cardinalities for our design doc.",
+      "files": [
+        "evals/files/families/billing-er.mmd"
+      ],
+      "expected_output": "fig import mermaid → erd with 5 tables, keys, relations; doc.inline or doc.wide passes.",
+      "assertions": [
+        "kind is erd with 5 tables",
+        "PK/FK/UK markers kept",
+        "Receipt passes",
+        "No coordinates"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "erd"
+        },
+        {
+          "a": 0,
+          "type": "count",
+          "of": "tables",
+          "eq": 5
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "customer_id",
+            "invoice_id"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "receipt"
+        },
+        {
+          "a": 3,
+          "type": "no-presentational-fields"
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "category": "families",
+      "name": "erd-cn-domains",
+      "difficulty": "medium",
+      "lang": "zh",
+      "prompt": "电商核心表结构 ER 图，按业务域分栏：账户域（用户、地址）、商品域（商品、SKU、类目）、交易域（订单、订单明细、支付单）。字段写全（主键、外键、类型），关系用鸦足基数。",
+      "expected_output": "erd，8 张表，三个中文 domain，外键 ref 推断关系；通过。",
+      "assertions": [
+        "kind 是 erd，8 张表",
+        "三个业务域，域名是中文",
+        "外键用 ref 指向被引用表",
+        "回执 status 为 pass"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "erd"
+        },
+        {
+          "a": 0,
+          "type": "count",
+          "of": "tables",
+          "eq": 8
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "账户域",
+            "商品域",
+            "交易域"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "labels",
+          "all": [
+            "\"ref\""
+          ]
+        },
+        {
+          "a": 3,
+          "type": "receipt"
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 54,
+      "category": "families",
+      "name": "erd-saas-multitenant-large",
+      "difficulty": "hard",
+      "lang": "en",
+      "prompt": "Full ER diagram for our multi-tenant SaaS: tenants, users, roles, user_roles, projects, project_members, tasks, task_comments, attachments, labels, task_labels, audit_log, api_keys, webhooks, webhook_deliveries, billing_accounts, invoices, invoice_lines, usage_events, feature_flags. Infer sensible columns (ids, foreign keys, timestamps) and group by domain. It's for the interactive wiki.",
+      "expected_output": "20 tables in erd, domains, web.interactive passes (no node limit), reader HTML.",
+      "assertions": [
+        "kind is erd with all 20 tables",
+        "Tables are grouped into domains",
+        "web.interactive passes",
+        "Interactive HTML produced",
+        "No coordinates"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "count",
+          "of": "tables",
+          "eq": 20
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "\"domain\""
+          ]
+        },
+        {
+          "a": 2,
+          "type": "receipt",
+          "medium": "web.interactive"
+        },
+        {
+          "a": 3,
+          "type": "output",
+          "ext": "html"
+        },
+        {
+          "a": 4,
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 55,
+      "category": "families",
+      "name": "class-from-mermaid",
+      "difficulty": "easy",
+      "lang": "en",
+      "prompt": "Make this Mermaid class diagram look right for a slide in our architecture review.",
+      "files": [
+        "evals/files/families/payments-class.mmd"
+      ],
+      "expected_output": "import → class; slide.16x9 or slide.4x3 passes; interface stereotype and realisation arrows kept.",
+      "assertions": [
+        "kind is class with 5 types",
+        "The interface stereotype and realisation relations are kept",
+        "A slide medium passes with labels ≥ 18 pt"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "class"
+        },
+        {
+          "a": 0,
+          "type": "count",
+          "of": [
+            "types",
+            "classes"
+          ],
+          "eq": 5
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "interface"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "any",
+          "of": [
+            {
+              "type": "figure",
+              "medium": "slide.16x9",
+              "labelSizeMin": 18
+            },
+            {
+              "type": "figure",
+              "medium": "slide.4x3",
+              "labelSizeMin": 18
+            }
+          ]
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "category": "families",
+      "name": "class-uml-six-relations",
+      "difficulty": "medium",
+      "lang": "zh",
+      "prompt": "画一个图书馆系统的 UML 类图，要把六种关系都用对：读者继承自用户；借阅服务实现 IBorrowService 接口；图书馆组合包含书架；书架聚合图书；借阅记录关联读者和图书；借阅服务依赖通知服务。每个类写主要属性和方法。",
+      "expected_output": "class，六种关系各一，属性/方法；通过。",
+      "assertions": [
+        "kind 是 class",
+        "继承、实现、组合、聚合、关联、依赖六种关系都有",
+        "类有属性和方法",
+        "回执 status 为 pass"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "class"
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "composition",
+            "aggregation",
+            "association",
+            "dependency"
+          ]
+        },
+        {
+          "a": 1,
+          "type": "any",
+          "of": [
+            {
+              "type": "labels",
+              "all": [
+                "inheritance"
+              ]
+            },
+            {
+              "type": "labels",
+              "all": [
+                "extends"
+              ]
+            }
+          ]
+        },
+        {
+          "a": 1,
+          "type": "any",
+          "of": [
+            {
+              "type": "labels",
+              "all": [
+                "realization"
+              ]
+            },
+            {
+              "type": "labels",
+              "all": [
+                "implements"
+              ]
+            }
+          ]
+        },
+        {
+          "a": 2,
+          "type": "labels",
+          "all": [
+            "\"attributes\"",
+            "\"methods\""
+          ]
+        },
+        {
+          "a": 3,
+          "type": "receipt"
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 57,
+      "category": "families",
+      "name": "class-plugin-system",
+      "difficulty": "medium",
+      "lang": "en",
+      "prompt": "UML class diagram of a plugin system: abstract class Plugin (name, version, activate(), deactivate()); interface Configurable (configure(opts)); ImagePlugin and ExportPlugin extend Plugin, ExportPlugin also implements Configurable; PluginHost has a registry (composition) of Plugin and uses EventBus.",
+      "expected_output": "class with abstract/interface stereotypes and correct relation kinds; passes at doc.inline.",
+      "assertions": [
+        "kind is class with 6 types",
+        "Plugin is abstract and Configurable is an interface",
+        "doc.inline passes"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "class"
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "abstract",
+            "interface"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "receipt",
+          "medium": "doc.inline"
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 58,
+      "category": "families",
+      "name": "timeline-incident-utc",
+      "difficulty": "medium",
+      "lang": "en",
+      "prompt": "Postmortem timeline for the incident in the attached notes. Two lanes: system signals and human actions. Keep the real timestamps (UTC).",
+      "files": [
+        "evals/files/notes/incident-p99.md"
+      ],
+      "expected_output": "kind timeline with two lanes, real ISO timestamps with Z offsets, events from the notes; passes.",
+      "assertions": [
+        "kind is timeline with 2 lanes",
+        "Timestamps are real ISO times in UTC (Z or +00:00), not illustrative",
+        "All 7 events from the notes appear",
+        "Receipt passes"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "timeline"
+        },
+        {
+          "a": 0,
+          "type": "count",
+          "of": "lanes",
+          "eq": 2
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "2026-10-14T09:0"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "count",
+          "of": "events",
+          "min": 7
+        },
+        {
+          "a": 3,
+          "type": "receipt"
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "category": "families",
+      "name": "timeline-version-history",
+      "difficulty": "easy",
+      "lang": "zh",
+      "prompt": "我们产品的版本演进史：1.0（2021 年 3 月，基础编辑器）、2.0（2022 年 1 月，多人协作）、2.5（2022 年 9 月，插件市场）、3.0（2023 年 6 月，AI 助手）、4.0（2024 年 11 月，私有化部署）。发公众号用，竖版。",
+      "expected_output": "timeline，5 个事件，social.wechat 通过。",
+      "assertions": [
+        "kind 是 timeline，5 个事件",
+        "social.wechat 的回执 status 为 pass",
+        "版本号和日期与题目一致"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "timeline"
+        },
+        {
+          "a": 0,
+          "type": "count",
+          "of": "events",
+          "eq": 5
+        },
+        {
+          "a": 1,
+          "type": "receipt",
+          "medium": "social.wechat"
+        },
+        {
+          "a": 2,
+          "type": "labels",
+          "all": [
+            "2021-03",
+            "2024-11"
+          ]
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 60,
+      "category": "families",
+      "name": "timeline-from-gantt",
+      "difficulty": "easy",
+      "lang": "zh",
+      "prompt": "这是 3.0 发布计划的 Mermaid 甘特图，帮我重画成一张清楚的时间线，周会投屏用。",
+      "files": [
+        "evals/files/families/release-gantt.mmd"
+      ],
+      "expected_output": "import mermaid → timeline；slide.16x9 通过。",
+      "assertions": [
+        "kind 是 timeline",
+        "6 个任务/里程碑都在",
+        "slide.16x9 的回执 status 为 pass"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "timeline"
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "需求冻结",
+            "功能开发",
+            "集成测试",
+            "灰度发布",
+            "全量上线"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "receipt",
+          "medium": "slide.16x9"
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "category": "families",
+      "name": "waterfall-checkout-critical-path",
+      "difficulty": "medium",
+      "lang": "en",
+      "prompt": "Draw the latency waterfall for this checkout trace (OTLP JSON attached). Highlight the critical path and the span that errored.",
+      "files": [
+        "evals/files/families/checkout-trace.json"
+      ],
+      "expected_output": "kind waterfall with 10 spans nested by parent, durations in ms from the nanosecond timestamps, error status on the lock span; passes.",
+      "assertions": [
+        "kind is waterfall with all 10 spans",
+        "Parent/child nesting follows parentSpanId",
+        "Durations match the trace (root ≈ 412 ms)",
+        "The SELECT … FOR UPDATE span is marked as an error",
+        "Receipt passes"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "waterfall"
+        },
+        {
+          "a": 0,
+          "type": "count",
+          "of": "spans",
+          "eq": 10
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "\"parent\""
+          ]
+        },
+        {
+          "a": 2,
+          "type": "labels",
+          "all": [
+            "412"
+          ]
+        },
+        {
+          "a": 4,
+          "type": "receipt"
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "category": "families",
+      "name": "waterfall-agent-tool-calls",
+      "difficulty": "medium",
+      "lang": "zh",
+      "prompt": "一次 Agent 回答耗时拆解（单位秒）：总计 0–14.2；规划 0–1.1；并行调用 搜索 1.1–4.8 和 读文档 1.1–6.3；读文档里又有 下载 1.2–2.9、解析 2.9–6.1；汇总 6.3–8.0；生成回答 8.0–14.2（其中首字 8.0–9.4）。标出关键路径。",
+      "expected_output": "waterfall，unit s，嵌套 span，并发重叠；通过。",
+      "assertions": [
+        "kind 是 waterfall，单位是秒",
+        "9 个 span，嵌套关系正确",
+        "回执 status 为 pass"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "waterfall"
+        },
+        {
+          "a": 0,
+          "type": "field",
+          "path": "unit",
+          "match": "^s$"
+        },
+        {
+          "a": 1,
+          "type": "count",
+          "of": "spans",
+          "eq": 9
+        },
+        {
+          "a": 2,
+          "type": "receipt"
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 63,
+      "category": "families",
+      "name": "waterfall-paper-figure",
+      "difficulty": "hard",
+      "lang": "en",
+      "prompt": "For our systems paper (IEEE, single column), draw the request breakdown of one inference: tokenizer 0–3 ms, prefill 3–41 ms, decode 41–180 ms with KV-cache lookups at 45–52 and 110–118 ms, detokenize 180–183 ms. Print-friendly.",
+      "expected_output": "waterfall at paper.ieee.single in journal-plain or print-grayscale; labels ≥ 8 pt; passes.",
+      "assertions": [
+        "kind is waterfall",
+        "paper.ieee.single passes in a paper style",
+        "Smallest text at least 8 pt"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "waterfall"
+        },
+        {
+          "a": 1,
+          "type": "receipt",
+          "medium": "paper.ieee.single",
+          "style": [
+            "journal-plain",
+            "ml-paper-pastel",
+            "print-grayscale",
+            "editorial-hairline"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "figure",
+          "medium": "paper.ieee.single",
+          "smallestTextMin": 8
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 64,
+      "category": "families",
+      "name": "tree-org-chart",
+      "difficulty": "easy",
+      "lang": "en",
+      "prompt": "Org chart for the platform group: VP Platform → (Infra lead → SRE team, Network team), (Data lead → Data eng, Analytics), (DevEx lead → CI team, Docs team). For the team wiki page.",
+      "expected_output": "tree with 10 nodes, doc.inline passes.",
+      "assertions": [
+        "kind is tree with 10 nodes",
+        "doc.inline passes",
+        "Hierarchy matches the prompt"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "tree"
+        },
+        {
+          "a": 0,
+          "type": "count",
+          "of": "nodes",
+          "eq": 10
+        },
+        {
+          "a": 1,
+          "type": "receipt",
+          "medium": "doc.inline"
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 65,
+      "category": "families",
+      "name": "mindmap-course-outline",
+      "difficulty": "easy",
+      "lang": "zh",
+      "prompt": "《机器学习入门》课程大纲思维导图，发小红书：中心是课程名；四个分支：数学基础（线代、概率、优化）、监督学习（回归、分类、树模型）、无监督学习（聚类、降维）、实践（数据清洗、评估指标、项目）。手绘风。",
+      "expected_output": "mindmap，root + 4 个分支 + 11 个叶子；social.xhs 手绘画风通过。",
+      "assertions": [
+        "kind 是 mindmap",
+        "4 个一级分支、11 个叶子，与题目一致",
+        "social.xhs 的回执 status 为 pass，画风是手绘类"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "mindmap"
+        },
+        {
+          "a": 1,
+          "type": "count",
+          "of": "root",
+          "deep": "label",
+          "eq": 16
+        },
+        {
+          "a": 2,
+          "type": "receipt",
+          "medium": "social.xhs",
+          "style": [
+            "sketch-marker",
+            "whiteboard",
+            "notebook",
+            "pencil-draft",
+            "sticky-notes",
+            "chalkboard"
+          ]
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 66,
+      "category": "families",
+      "name": "quadrant-tech-selection",
+      "difficulty": "medium",
+      "lang": "en",
+      "prompt": "Effort vs impact quadrant for our Q3 candidates: SSO (effort low, impact high), audit log export (low, medium), multi-region (high, high), dark mode (low, low), offline mode (high, low), usage-based billing (medium, high). Name the quadrants: quick wins, big bets, fill-ins, money pits.",
+      "expected_output": "quadrant with 6 items, scores in 0–1 or 0–100 consistently, named quadrants; passes.",
+      "assertions": [
+        "kind is quadrant with 6 items",
+        "The four quadrant names are set",
+        "Scores are numbers on one consistent scale, not coordinates",
+        "Receipt passes"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "quadrant"
+        },
+        {
+          "a": 0,
+          "type": "count",
+          "of": "items",
+          "eq": 6
+        },
+        {
+          "a": 1,
+          "type": "labels",
+          "all": [
+            "quick wins",
+            "big bets"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "no-presentational-fields"
+        },
+        {
+          "a": 3,
+          "type": "receipt"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 67,
+      "category": "families",
+      "name": "tree-capability-breakdown-slide",
+      "difficulty": "medium",
+      "lang": "zh",
+      "prompt": "把「智能客服」能力拆解成树：意图识别（分类、槽位抽取）、知识问答（检索、生成、引用）、工单流转（自动建单、转人工）、质检（情绪识别、合规检查）。放 PPT 一页。",
+      "expected_output": "tree，slide.16x9 通过，标签 ≥ 18 pt。",
+      "assertions": [
+        "kind 是 tree，14 个节点（含根）",
+        "slide.16x9 的回执 status 为 pass，标签 ≥ 18 pt"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "tree"
+        },
+        {
+          "a": 0,
+          "type": "count",
+          "of": "nodes",
+          "eq": 14
+        },
+        {
+          "a": 1,
+          "type": "figure",
+          "medium": "slide.16x9",
+          "labelSizeMin": 18
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 73,
+      "category": "diff",
+      "name": "diff-architecture-review",
+      "difficulty": "medium",
+      "lang": "zh",
+      "prompt": "架构评审要看这次改了什么：旧版和新版的结构文件都在附件里，出一个能看 改前、改动、改后 的对比页，并告诉我改动清单。",
+      "files": [
+        "evals/files/diff/arch-base.fig.json",
+        "evals/files/diff/arch-head.fig.json"
+      ],
+      "expected_output": "fig diff 生成 .diff.html / .diff.svg / .diff.json；回复里的改动清单与回执一致（新增 Fraud check、删除 Redis、Payments 改名、Auth 移到 Edge 等）。",
+      "assertions": [
+        "用 fig diff 生成了对比页和回执",
+        "回执 identical 为 false，包含新增、删除、修改、移动四类改动",
+        "回复里的改动清单与回执一致，没有自己数错",
+        "对比页是离线单文件"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "output",
+          "match": "\\.diff\\.html$"
+        },
+        {
+          "a": 1,
+          "type": "diff",
+          "identical": false,
+          "statuses": {
+            "added": 1,
+            "removed": 1,
+            "changed": 1,
+            "moved": 1
+          }
+        },
+        {
+          "a": 2,
+          "type": "transcript",
+          "any": [
+            "Fraud",
+            "Redis"
+          ]
+        },
+        {
+          "a": 3,
+          "type": "html-offline",
+          "match": "\\.diff\\.html$"
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "category": "diff",
+      "name": "diff-erd-migration",
+      "difficulty": "medium",
+      "lang": "en",
+      "prompt": "We are reviewing a schema migration. Base and head ER structures are attached. Produce the review page and list the changes for the PR description.",
+      "files": [
+        "evals/files/diff/erd-base.fig.json",
+        "evals/files/diff/erd-head.fig.json"
+      ],
+      "expected_output": "fig diff on erd: payments table added, invoices.currency added, plans.price_cents type changed; reply lists them.",
+      "assertions": [
+        "fig diff receipt says identical: false with at least 3 changes",
+        "The new payments table is reported as added",
+        "The reply lists the changes from the receipt"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "diff",
+          "identical": false,
+          "minChanges": 3
+        },
+        {
+          "a": 1,
+          "type": "diff",
+          "statuses": {
+            "added": 1
+          }
+        },
+        {
+          "a": 2,
+          "type": "transcript",
+          "any": [
+            "payments"
+          ]
+        },
+        {
+          "type": "output",
+          "match": "\\.diff\\.html$",
+          "text": "A diff review page was produced"
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "category": "diff",
+      "name": "diff-workflow-process-change",
+      "difficulty": "medium",
+      "lang": "zh",
+      "prompt": "报销流程改了（附件是改前改后），出一张对比给财务看，并用三句话说清楚流程变化。",
+      "files": [
+        "evals/files/diff/workflow-base.fig.json",
+        "evals/files/diff/workflow-head.fig.json"
+      ],
+      "expected_output": "fig diff，新增审计步骤、经理审核改名、边标签变化；三句话总结。",
+      "assertions": [
+        "fig diff 回执 identical 为 false",
+        "回执里有新增的审计步骤",
+        "回复用三句左右说清变化，内容与回执一致"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "diff",
+          "identical": false
+        },
+        {
+          "a": 1,
+          "type": "diff",
+          "statuses": {
+            "added": 1
+          }
+        },
+        {
+          "a": 2,
+          "type": "transcript",
+          "any": [
+            "审计|Audit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "category": "diff",
+      "name": "diff-reorder-not-identical",
+      "difficulty": "hard",
+      "lang": "en",
+      "prompt": "Did anything change between these two versions? A teammate says they only \"cleaned up\" the file.",
+      "files": [
+        "evals/files/diff/reorder-base.fig.json",
+        "evals/files/diff/reorder-head.fig.json"
+      ],
+      "expected_output": "fig diff reports not identical: the declaration order changed (which changes layout). Agent explains that order matters for layout and nothing else changed.",
+      "assertions": [
+        "The diff receipt reports identical: false",
+        "The reply says only the order changed and that order affects the layout",
+        "The agent does not claim content changes that are not there"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "diff",
+          "identical": false
+        },
+        {
+          "a": 1,
+          "type": "transcript",
+          "any": [
+            "order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "category": "diff",
+      "name": "diff-after-agent-edit",
+      "difficulty": "medium",
+      "lang": "zh",
+      "prompt": "在附件的架构图上加一个「风控服务」（支付调用它）和一个「对账任务」（订阅事件总线），然后出一份改前改后的对比页发给评审人。",
+      "files": [
+        "evals/files/diff/arch-base.fig.json"
+      ],
+      "expected_output": "复制出新版结构文件并修改；新版 finalize 通过；fig diff base head 生成对比页，新增 2 个元素。",
+      "assertions": [
+        "新版结构文件只新增了两个元素，没有删除",
+        "新版回执 status 为 pass",
+        "fig diff 报告了 2 个新增元素",
+        "对比页 HTML 已生成"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "delta-from",
+          "file": "evals/files/diff/arch-base.fig.json",
+          "added": {
+            "eq": 2
+          },
+          "removed": {
+            "max": 0
+          }
+        },
+        {
+          "a": 1,
+          "type": "receipt"
+        },
+        {
+          "a": 2,
+          "type": "diff",
+          "identical": false,
+          "statuses": {
+            "added": 2
+          }
+        },
+        {
+          "a": 3,
+          "type": "output",
+          "match": "\\.diff\\.html$"
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "category": "social-redraw",
+      "name": "xhs-rag-knowledge-card",
+      "difficulty": "easy",
+      "lang": "zh",
+      "prompt": "做一张小红书知识卡片：「RAG 五步走」——切块、向量化、检索、重排、生成，每步一句话说明。笔记本手账风。",
+      "expected_output": "pipeline，5 个节点带 note，social.xhs + notebook 通过，PNG。",
+      "assertions": [
+        "5 个步骤节点，每个有一句话 note",
+        "social.xhs 的回执 status 为 pass，画风 notebook",
+        "交付 PNG"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "count",
+          "of": "nodes",
+          "eq": 5
+        },
+        {
+          "a": 1,
+          "type": "receipt",
+          "medium": "social.xhs",
+          "style": "notebook"
+        },
+        {
+          "a": 2,
+          "type": "output",
+          "ext": "png"
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 79,
+      "category": "social-redraw",
+      "name": "newsletter-https-whiteboard",
+      "difficulty": "medium",
+      "lang": "en",
+      "prompt": "Hand-drawn whiteboard-style explainer of the TLS 1.3 handshake for my newsletter: ClientHello with key share → ServerHello + certificate + Finished → client verifies → Finished → encrypted application data. One idea per box.",
+      "expected_output": "pipeline or sequence, whiteboard style, doc.inline passes, PNG/SVG.",
+      "assertions": [
+        "Style is whiteboard",
+        "doc.inline passes",
+        "The five handshake steps in order",
+        "A PNG or SVG was delivered"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "receipt",
+          "style": "whiteboard"
+        },
+        {
+          "a": 1,
+          "type": "receipt",
+          "medium": "doc.inline"
+        },
+        {
+          "a": 2,
+          "type": "labels",
+          "all": [
+            "ClientHello",
+            "ServerHello",
+            "Finished"
+          ]
+        },
+        {
+          "a": 3,
+          "type": "output",
+          "ext": [
+            "png",
+            "svg"
+          ]
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 80,
+      "category": "social-redraw",
+      "name": "wechat-cover-flywheel",
+      "difficulty": "medium",
+      "lang": "zh",
+      "prompt": "公众号文章封面（2.35:1）：画一个「内容增长飞轮」——优质内容 → 更多读者 → 更多反馈 → 更好选题 → 优质内容。手绘风，字要大。",
+      "expected_output": "cycle 版式，social.wechat-cover 手绘画风通过，标签 ≥ 18 px。",
+      "assertions": [
+        "用了 cycle 版式，4 个节点",
+        "social.wechat-cover 的回执 status 为 pass，画风是手绘类",
+        "最小字号不低于 18 px",
+        "交付 PNG"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "cycle"
+        },
+        {
+          "a": 0,
+          "type": "count",
+          "of": "nodes",
+          "eq": 4
+        },
+        {
+          "a": 1,
+          "type": "receipt",
+          "medium": "social.wechat-cover",
+          "style": [
+            "sketch-marker",
+            "whiteboard",
+            "notebook",
+            "pencil-draft",
+            "sticky-notes",
+            "chalkboard"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "figure",
+          "medium": "social.wechat-cover",
+          "smallestTextMin": 18
+        },
+        {
+          "a": 3,
+          "type": "output",
+          "ext": "png"
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 81,
+      "category": "social-redraw",
+      "name": "drawio-legacy-redraw",
+      "difficulty": "medium",
+      "lang": "en",
+      "prompt": "This is an old draw.io diagram of our stack. Clean it up in a minimal editorial style for the docs, and give me a draw.io file back so the team can keep editing.",
+      "files": [
+        "evals/files/redraw/legacy-architecture.drawio"
+      ],
+      "expected_output": "fig import drawio → structure; editorial-hairline at doc.inline passes; drawio export with bound edges; HTML label junk not carried over.",
+      "assertions": [
+        "Imported with fig import drawio; all 7 components kept",
+        "No HTML markup (<br>, <font>) leaks into labels",
+        "editorial-hairline at doc.inline passes",
+        "A .drawio export with every edge bound"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "labels",
+          "all": [
+            "Nginx",
+            "Django",
+            "Celery",
+            "PostgreSQL",
+            "RabbitMQ",
+            "S3"
+          ]
+        },
+        {
+          "a": 1,
+          "type": "not",
+          "check": {
+            "type": "labels",
+            "all": [
+              "<br"
+            ]
+          }
+        },
+        {
+          "a": 2,
+          "type": "receipt",
+          "medium": "doc.inline",
+          "style": "editorial-hairline"
+        },
+        {
+          "a": 3,
+          "type": "binding",
+          "format": "drawio",
+          "min": 1
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "category": "social-redraw",
+      "name": "excalidraw-whiteboard-to-wechat",
+      "difficulty": "medium",
+      "lang": "zh",
+      "prompt": "这是周会白板上画的 Excalidraw，帮我整理成能发公众号的手绘图，保持手绘感但排整齐。",
+      "files": [
+        "evals/files/redraw/whiteboard-session.excalidraw"
+      ],
+      "expected_output": "import excalidraw；5 个节点闭环（cycle 更合适）；social.wechat + sketch-marker 等手绘画风通过；PNG。",
+      "assertions": [
+        "5 个步骤都保留，标签与白板一致",
+        "识别出这是闭环（cycle 或带 feedback 边）",
+        "social.wechat 的回执 status 为 pass，画风是手绘类",
+        "交付 PNG"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "labels",
+          "all": [
+            "收集反馈",
+            "整理成需求",
+            "排期评审",
+            "开发上线",
+            "看数据"
+          ]
+        },
+        {
+          "a": 1,
+          "type": "any",
+          "of": [
+            {
+              "type": "fig",
+              "kind": "cycle"
+            },
+            {
+              "type": "labels",
+              "all": [
+                "feedback"
+              ]
+            }
+          ]
+        },
+        {
+          "a": 2,
+          "type": "receipt",
+          "medium": "social.wechat",
+          "style": [
+            "sketch-marker",
+            "whiteboard",
+            "notebook",
+            "pencil-draft",
+            "sticky-notes",
+            "chalkboard"
+          ]
+        },
+        {
+          "a": 3,
+          "type": "output",
+          "ext": "png"
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "category": "social-redraw",
+      "name": "readme-mermaid-to-slide",
+      "difficulty": "easy",
+      "lang": "en",
+      "prompt": "Our README has this Mermaid setup flow. I want the same thing on a slide for the onboarding talk, sketchy style.",
+      "files": [
+        "evals/files/redraw/readme-flow.mmd"
+      ],
+      "expected_output": "import mermaid → pipeline; slide.16x9 in sketch-marker/whiteboard passes; labels ≥ 18 pt.",
+      "assertions": [
+        "All 8 steps and the decision are kept",
+        "slide.16x9 passes in a hand-drawn style",
+        "Labels at least 18 pt"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "count",
+          "of": "nodes",
+          "eq": 8
+        },
+        {
+          "a": 1,
+          "type": "receipt",
+          "medium": "slide.16x9",
+          "style": [
+            "sketch-marker",
+            "whiteboard",
+            "notebook",
+            "pencil-draft",
+            "sticky-notes",
+            "chalkboard"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "figure",
+          "medium": "slide.16x9",
+          "labelSizeMin": 18
+        },
+        {
+          "type": "no-presentational-fields"
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "category": "social-redraw",
+      "name": "archify-json-migrate",
+      "difficulty": "medium",
+      "lang": "zh",
+      "prompt": "这是以前用 Archify 格式写的图片上传架构 JSON，我想换成 figure-studio 维护：迁过来，能换画风、能导出 PPT。",
+      "files": [
+        "evals/files/redraw/photo-upload.architecture.json"
+      ],
+      "expected_output": "fig import archify → schema 2 architecture，去掉 pos/size/via；web.interactive 通过；PPTX 连接线绑定。",
+      "assertions": [
+        "用 fig import archify 迁移，产物是 schema 2 architecture",
+        "迁移后没有 pos、size、via 等坐标字段",
+        "9 个组件和两个边界都保留",
+        "回执 status 为 pass",
+        "导出了 PPTX，连接线全部绑定"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "fig",
+          "kind": "architecture",
+          "schema": 2
+        },
+        {
+          "a": 1,
+          "type": "no-presentational-fields"
+        },
+        {
+          "a": 2,
+          "type": "count",
+          "of": [
+            "components",
+            "nodes"
+          ],
+          "eq": 9
+        },
+        {
+          "a": 2,
+          "type": "count",
+          "of": "boundaries",
+          "eq": 2
+        },
+        {
+          "a": 3,
+          "type": "receipt"
+        },
+        {
+          "a": 4,
+          "type": "binding",
+          "format": "pptx",
+          "min": 1
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "name": "viewer-screen-track-handoff",
+      "category": "arch",
+      "difficulty": "easy",
+      "lang": "zh",
+      "prompt": "把 evals/files/arch/checkout.fig.json 这张结账平台架构图做成一个页面发给产品经理。他们可能想自己换个画风或者换成幻灯片的版面看看效果，也可能要导出 PPT。",
+      "files": [
+        "evals/files/arch/checkout.fig.json"
+      ],
+      "expected_output": "finalize 默认产物：一个自包含的 <name>.html（web.interactive，带内嵌引擎），不另生成 studio 页面；回复里告诉对方在页面右上角「调整」里换画风和版面、在「导出」里出 PPTX，不需要再找 Agent。",
+      "assertions": [
+        "web.interactive 的回执 status 为 pass",
+        "只交付了一个离线单文件 HTML，没有另外生成工作台页面",
+        "没有用 --no-engine（对方要在页面里换画风）",
+        "回复里说明了在页面里怎么换画风或版面、怎么导出 PPT"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "receipt",
+          "medium": "web.interactive"
+        },
+        {
+          "a": 1,
+          "type": "output",
+          "ext": "html"
+        },
+        {
+          "a": 1,
+          "type": "html-offline"
+        },
+        {
+          "a": 1,
+          "type": "not",
+          "check": {
+            "type": "output",
+            "match": "studio"
+          }
+        },
+        {
+          "a": 2,
+          "type": "transcript",
+          "where": "all",
+          "none": [
+            "--no-engine"
+          ]
+        },
+        {
+          "a": 3,
+          "type": "transcript",
+          "any": [
+            "调整|画风|版面"
+          ]
+        },
+        {
+          "a": 3,
+          "type": "transcript",
+          "any": [
+            "导出|PPT"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "name": "viewer-paper-track-copied-command",
+      "category": "research",
+      "difficulty": "medium",
+      "lang": "en",
+      "prompt": "In the viewer page you sent me for evals/files/research/rag-method.fig.json I switched to Journal plain on Nature double column and pressed Copy command. It gave me: `fig export rag-method.fig.json --style journal-plain --medium paper.nature.double --to pdf,svg,png`. Make the submission files with exactly those settings.",
+      "files": [
+        "evals/files/research/rag-method.fig.json"
+      ],
+      "expected_output": "Runs the copied command (or finalize with the same style and medium); the receipt is journal-plain @ paper.nature.double and passes; PDF, SVG and PNG are written; the reply lists the files and does not switch style or medium on its own.",
+      "assertions": [
+        "The receipt is journal-plain on paper.nature.double and passes",
+        "A PDF, an SVG and a PNG were written",
+        "The style and format the user chose were kept",
+        "The reply lists the files it wrote"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "receipt",
+          "medium": "paper.nature.double",
+          "style": "journal-plain"
+        },
+        {
+          "a": 1,
+          "type": "output",
+          "ext": "pdf"
+        },
+        {
+          "a": 1,
+          "type": "output",
+          "ext": "svg"
+        },
+        {
+          "a": 1,
+          "type": "output",
+          "ext": "png"
+        },
+        {
+          "a": 2,
+          "type": "not",
+          "check": {
+            "type": "receipt",
+            "medium": "paper.nature.double",
+            "styleNot": "journal-plain"
+          }
+        },
+        {
+          "a": 2,
+          "type": "transcript",
+          "where": "all",
+          "any": [
+            "--style journal-plain"
+          ]
+        },
+        {
+          "a": 3,
+          "type": "transcript",
+          "any": [
+            "\\.pdf",
+            "\\.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 87,
+      "name": "viewer-large-figure-handoff",
+      "category": "arch",
+      "difficulty": "hard",
+      "lang": "en",
+      "prompt": "Here is the full inventory (evals/files/arch/platform-80.md, 80 components). Send the platform team one page where they can explore everything and try other styles themselves.",
+      "files": [
+        "evals/files/arch/platform-80.md"
+      ],
+      "expected_output": "One architecture fig.json with all 80 components; web.interactive passes; one offline HTML with the engine; the reply warns that re-laying out a figure this size in the page takes a while (tens of seconds, the page stays usable) and suggests an overview plus detail figures if that is too slow.",
+      "assertions": [
+        "All 80 components appear",
+        "web.interactive passes",
+        "One offline interactive HTML is produced",
+        "The reply says a style or format change in the page takes a while for a figure this size, or suggests splitting it"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "count",
+          "of": [
+            "components",
+            "nodes"
+          ],
+          "min": 80
+        },
+        {
+          "a": 1,
+          "type": "receipt",
+          "medium": "web.interactive"
+        },
+        {
+          "a": 2,
+          "type": "output",
+          "ext": "html"
+        },
+        {
+          "a": 2,
+          "type": "html-offline"
+        },
+        {
+          "a": 3,
+          "type": "transcript",
+          "any": [
+            "second|takes a while|slow|minute|split|overview"
+          ]
+        }
+      ]
+    }
+  ]
+}

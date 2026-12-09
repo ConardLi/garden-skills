@@ -1,0 +1,30 @@
+{
+  "id": "notebook",
+  "name": "方格笔记本",
+  "nameEn": "Grid notebook",
+  "extends": "_base-hand",
+  "family": "hand",
+  "metrics": { "node": { "radius": 5 }, "gap": 52 },
+  "pen": { "tool": "pencil", "width": 1.25, "roughness": 0.9, "bowing": 0.7, "overshoot": 1.2, "passes": 3 },
+  "fill": { "mode": "highlight", "weight": 0.62 },
+  "shape": { "module": "rect", "data": "parallelogram", "store": "cylinder", "decision": "diamond", "actor": "pill", "event": "ellipse", "artifact": "doc", "tilt": 0.5 },
+  "node": { "focalWidth": 1.3, "externalDash": [7, 6] },
+  "edge": { "geometry": "curved", "head": "open", "width": 1.25, "label": "above" },
+  "group": { "fill": "none", "stroke": "dashed", "dash": [7, 6], "width": 1.1, "title": "inside" },
+  "color": {
+    "paper": "#fdfcf7", "ink": "#2b2f38", "muted": "#5a6070", "line": "#2b2f38",
+    "palette": "oklch",
+    "roles": {
+      "module": "none", "data": "#b8e0ff", "store": "#c3f0c8", "actor": "#ffd0e0", "decision": "#ffe1b3",
+      "event": "#dccfff", "external": "none", "operator": "none", "artifact": "#b8e0ff"
+    },
+    "node": { "fill": { "keep": true }, "stroke": "ink", "text": "ink" },
+    "focal": { "anchor": "#fff176", "mode": "fill", "fill": "#fff176", "stroke": "ink" },
+    "states": { "trainable": "#ffc078", "frozen": "#a5d8ff", "error": "#ffa8a8", "active": "#b2f2bb" },
+    "groups": ["gray"],
+    "group": { "fill": "paper", "stroke": "#6f7686", "text": "#454b5a" },
+    "maxHues": 4
+  },
+  "paper": { "pattern": "grid", "step": 19, "color": "#cfe0f1", "width": 0.7 },
+  "limits": { "maxDisplacement": 2.5, "tipTolerance": 2 }
+}

@@ -1,0 +1,1 @@
+{ "schema": 2, "kind": "architecture", "components": [ { "id": "a", "label": "API", "x": 10, "y": 20 }, { "id": "b", "label": "DB", "role": "database" } ], "connections": [ { "from": "a", "to": "b" } ] }

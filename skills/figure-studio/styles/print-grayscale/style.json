@@ -1,0 +1,146 @@
+{
+  "id": "print-grayscale",
+  "name": "黑白印刷",
+  "nameEn": "Print grayscale",
+  "extends": "_base",
+  "family": "science",
+  "metrics": {
+    "node": {
+      "padX": 12,
+      "padY": 8,
+      "minW": 58,
+      "minH": 32,
+      "maxTextW": 124,
+      "radius": 0
+    },
+    "gap": 36,
+    "rowGap": 26,
+    "group": {
+      "pad": 12,
+      "titleGap": 6,
+      "radius": 0
+    },
+    "arrow": {
+      "len": 7,
+      "w": 5.6
+    }
+  },
+  "type": {
+    "label": {
+      "font": "serif",
+      "size": 13
+    },
+    "note": {
+      "font": "serif"
+    },
+    "edge": {
+      "font": "serif"
+    },
+    "group": {
+      "font": "serif",
+      "weight": 700
+    },
+    "title": {
+      "font": "serif"
+    },
+    "callout": {
+      "font": "serif"
+    }
+  },
+  "shape": {
+    "data": "parallelogram",
+    "actor": "pill",
+    "event": "pill",
+    "artifact": "document"
+  },
+  "pen": {
+    "tool": "clean",
+    "width": 1,
+    "cap": "butt"
+  },
+  "fill": {
+    "mode": "pattern",
+    "gap": 4.2,
+    "weight": 0.5
+  },
+  "node": {
+    "focalWidth": 2.4,
+    "externalDash": [
+      4,
+      2.6
+    ],
+    "plate": true
+  },
+  "edge": {
+    "geometry": "orthogonal",
+    "radius": 0,
+    "head": "triangle",
+    "width": 1,
+    "label": "on"
+  },
+  "group": {
+    "fill": "none",
+    "stroke": "dashed",
+    "dash": [
+      5,
+      3
+    ],
+    "width": 0.8,
+    "title": "inside"
+  },
+  "color": {
+    "paper": "#ffffff",
+    "ink": "#000000",
+    "muted": "#333333",
+    "line": "#000000",
+    "palette": "gray",
+    "roles": {
+      "module": "gray",
+      "data": "gray",
+      "store": "gray",
+      "actor": "gray",
+      "decision": "gray",
+      "event": "gray",
+      "external": "gray",
+      "operator": "gray",
+      "artifact": "gray"
+    },
+    "patterns": {
+      "module": "none",
+      "data": "tone-1",
+      "store": "diag",
+      "actor": "dots",
+      "decision": "none",
+      "event": "tone-2",
+      "external": "none",
+      "operator": "none",
+      "artifact": "anti"
+    },
+    "node": {
+      "fill": "paper",
+      "stroke": "ink",
+      "text": "ink"
+    },
+    "focal": {
+      "anchor": "gray",
+      "mode": "stroke",
+      "fill": "#e2e2e2",
+      "stroke": "#000000"
+    },
+    "states": {
+      "trainable": "gray",
+      "frozen": "gray",
+      "error": "gray",
+      "active": "gray"
+    },
+    "groups": [
+      "gray"
+    ],
+    "group": {
+      "fill": "paper",
+      "stroke": "#000000",
+      "text": "ink"
+    },
+    "callout": "ink"
+  }
+}

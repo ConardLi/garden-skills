@@ -1,0 +1,58 @@
+{
+  "schema": 2,
+  "kind": "mindmap",
+  "title": "System design interview",
+  "root": {
+    "label": "System design",
+    "children": [
+      {
+        "label": "Requirements",
+        "children": [
+          "Functional",
+          "Scale",
+          "SLOs"
+        ]
+      },
+      {
+        "label": "Data",
+        "children": [
+          "SQL or NoSQL",
+          "Sharding",
+          "Replication"
+        ]
+      },
+      {
+        "label": "Interfaces",
+        "children": [
+          "REST",
+          "gRPC",
+          "WebSockets"
+        ]
+      },
+      {
+        "label": "Scaling",
+        "children": [
+          "Load balancing",
+          "Caching",
+          "Queues"
+        ]
+      },
+      {
+        "label": "Reliability",
+        "children": [
+          "Retries",
+          "Idempotency",
+          "Rate limits"
+        ]
+      },
+      {
+        "label": "Trade-offs",
+        "children": [
+          "Consistency",
+          "Cost",
+          "Latency"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "sketch-marker",
+  "name": "马克笔手绘",
+  "nameEn": "Marker sketch",
+  "extends": "_base-hand",
+  "family": "hand",
+  "pen": { "tool": "marker", "width": 1.8, "roughness": 1.1, "bowing": 1, "overshoot": 2.5, "passes": 2 },
+  "fill": { "mode": "hachure", "gap": 5.5, "angle": -41, "weight": 1.1 },
+  "shape": { "module": "rect", "data": "parallelogram", "store": "cylinder", "decision": "diamond", "actor": "pill", "event": "ellipse", "artifact": "doc", "tilt": 0.6 },
+  "node": { "focalWidth": 1.5, "externalDash": [9, 7] },
+  "edge": { "geometry": "curved", "head": "open", "width": 1.8, "label": "above" },
+  "group": { "fill": "none", "stroke": "dashed", "dash": [9, 7], "width": 1.4, "title": "inside" },
+  "color": {
+    "paper": "#ffffff", "ink": "#1e1e1e", "muted": "#4f4f4f", "line": "#1e1e1e",
+    "palette": "oklch",
+    "roles": {
+      "module": "#a5d8ff", "data": "#ffec99", "store": "#b2f2bb", "actor": "#fcc2d7", "decision": "#ffd8a8",
+      "event": "#d0bfff", "external": "gray", "operator": "gray", "artifact": "#99e9f2"
+    },
+    "node": { "fill": { "keep": true }, "stroke": "ink", "text": "ink" },
+    "focal": { "anchor": "#ff8787", "mode": "fill", "fill": { "keep": true }, "stroke": "#c92a2a" },
+    "states": { "trainable": "#ffa94d", "frozen": "#74c0fc", "error": "#ff8787", "active": "#8ce99a" },
+    "groups": ["gray"],
+    "group": { "fill": "paper", "stroke": "#6b6b6b", "text": "#3d3d3d" },
+    "maxHues": 4
+  },
+  "limits": { "maxDisplacement": 3, "tipTolerance": 2.2 }
+}

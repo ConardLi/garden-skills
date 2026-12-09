@@ -1,0 +1,85 @@
+{
+  "id": "product-dark",
+  "name": "产品深色",
+  "nameEn": "Product dark",
+  "extends": "product-light",
+  "family": "engineering",
+  "pair": "product-light",
+  "color": {
+    "paper": "#0f172a",
+    "ink": "#e2e8f0",
+    "muted": "#9fb0c4",
+    "line": "#8b9bb0",
+    "labelBorder": "#334155",
+    "node": {
+      "fill": {
+        "l": 0.29,
+        "cMax": 0.05
+      },
+      "stroke": {
+        "l": 0.74,
+        "cMax": 0.13
+      },
+      "text": "ink"
+    },
+    "accentStep": {
+      "l": 0.64,
+      "c": 0.19
+    },
+    "focal": {
+      "anchor": "h:272",
+      "mode": "halo",
+      "fill": {
+        "l": 0.33,
+        "c": 0.07
+      },
+      "stroke": {
+        "l": 0.64,
+        "c": 0.19
+      },
+      "text": {
+        "l": 0.82,
+        "c": 0.12
+      }
+    },
+    "edgeStep": {
+      "l": 0.72,
+      "c": 0.13
+    },
+    "group": {
+      "fill": {
+        "l": 0.235,
+        "cMax": 0.012
+      },
+      "stroke": {
+        "l": 0.53,
+        "cMax": 0.03
+      },
+      "text": {
+        "l": 0.8,
+        "cMax": 0.03
+      }
+    },
+    "boundary": {
+      "fill": {
+        "l": 0.245,
+        "cMax": 0.03
+      },
+      "stroke": {
+        "l": 0.56,
+        "cMax": 0.09
+      },
+      "text": {
+        "l": 0.82,
+        "cMax": 0.1
+      }
+    },
+    "edges": {
+      "async": "h:300",
+      "security": "h:15",
+      "feedback": "#8b9bb0",
+      "return": "#8b9bb0",
+      "emphasis": "h:272"
+    }
+  }
+}

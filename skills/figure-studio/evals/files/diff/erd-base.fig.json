@@ -1,0 +1,95 @@
+{
+  "schema": 2,
+  "kind": "erd",
+  "title": "Subscription billing",
+  "tables": [
+    {
+      "id": "customers",
+      "domain": "Accounts",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "pk": true
+        },
+        {
+          "name": "email",
+          "type": "varchar(255)",
+          "unique": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        }
+      ]
+    },
+    {
+      "id": "plans",
+      "domain": "Billing",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "pk": true
+        },
+        {
+          "name": "name",
+          "type": "varchar(64)"
+        },
+        {
+          "name": "price_cents",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "id": "subscriptions",
+      "domain": "Billing",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "pk": true
+        },
+        {
+          "name": "customer_id",
+          "type": "uuid",
+          "ref": "customers.id"
+        },
+        {
+          "name": "plan_id",
+          "type": "uuid",
+          "ref": "plans.id"
+        },
+        {
+          "name": "status",
+          "type": "varchar(32)"
+        }
+      ]
+    },
+    {
+      "id": "invoices",
+      "domain": "Billing",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "pk": true
+        },
+        {
+          "name": "subscription_id",
+          "type": "uuid",
+          "ref": "subscriptions.id"
+        },
+        {
+          "name": "amount_cents",
+          "type": "integer"
+        },
+        {
+          "name": "paid_at",
+          "type": "timestamptz"
+        }
+      ]
+    }
+  ]
+}

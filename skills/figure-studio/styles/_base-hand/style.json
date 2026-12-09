@@ -1,0 +1,41 @@
+{
+  "id": "_base-hand",
+  "abstract": true,
+  "extends": "_base",
+  "family": "hand",
+  "metrics": {
+    "node": { "padX": 18, "padY": 11, "minW": 84, "minH": 46, "maxTextW": 176, "radius": 9, "noteGap": 1 },
+    "gap": 54,
+    "rowGap": 40,
+    "group": { "pad": 18, "titleGap": 8, "radius": 14 },
+    "margin": 16,
+    "grid": 1,
+    "lineGap": 13,
+    "clearance": 12,
+    "arrow": { "len": 11, "w": 9 },
+    "icon": 48,
+    "badge": 17,
+    "labelPad": 4
+  },
+  "type": {
+    "label": { "font": "hand", "size": 17, "weight": 400, "lineHeight": 1.2 },
+    "note": { "font": "hand", "size": 13.5, "weight": 400, "lineHeight": 1.18 },
+    "edge": { "font": "hand", "size": 13.5, "weight": 400, "lineHeight": 1.15 },
+    "group": { "font": "hand", "size": 15, "weight": 400, "lineHeight": 1.2 },
+    "title": { "font": "hand", "size": 24, "weight": 400, "lineHeight": 1.2 },
+    "callout": { "font": "hand", "size": 14, "weight": 400, "lineHeight": 1.18 }
+  },
+  "fonts": {
+    "hand": {
+      "class": "hand", "metrics": "hand", "mode": "outline", "generic": "cursive",
+      "file": "PatrickHand-Regular.ttf", "cjkFont": "xiaolai", "cjkMetrics": "xiaolai",
+      "stack": ["Patrick Hand", "Excalifont", "Comic Sans MS"],
+      "cjk": ["Xiaolai SC", "LXGW WenKai", "Hannotate SC", "HanziPen SC", "Kaiti SC", "KaiTi", "STKaiti"]
+    }
+  },
+  "pen": { "tool": "marker", "width": 1.8, "roughness": 1.1, "bowing": 1, "overshoot": 2.5, "passes": 2, "cap": "round" },
+  "edge": { "geometry": "curved", "radius": 0, "head": "open", "width": 1.8, "label": "above" },
+  "group": { "fill": "none", "stroke": "dashed", "dash": [9, 7], "width": 1.5, "title": "inside" },
+  "color": { "paper": "#ffffff", "ink": "#1e1e1e", "muted": "#555555", "line": "#1e1e1e" },
+  "limits": { "maxDisplacement": 3, "tipTolerance": 2.2 }
+}

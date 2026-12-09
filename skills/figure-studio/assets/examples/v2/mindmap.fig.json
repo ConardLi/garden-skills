@@ -1,0 +1,35 @@
+{
+ "schema": 2,
+ "kind": "mindmap",
+ "title": "Launch plan",
+ "root": {
+  "id": "launch",
+  "label": "Launch",
+  "children": [
+   {
+    "id": "product",
+    "label": "Product",
+    "children": [
+     "Pricing",
+     "Docs"
+    ]
+   },
+   {
+    "id": "eng",
+    "label": "Engineering",
+    "children": [
+     "Load test",
+     "Runbook"
+    ]
+   },
+   {
+    "id": "gtm",
+    "label": "Go to market",
+    "children": [
+     "Blog post",
+     "Webinar"
+    ]
+   }
+  ]
+ }
+}

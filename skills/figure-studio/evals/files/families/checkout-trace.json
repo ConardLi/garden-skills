@@ -1,0 +1,175 @@
+{
+  "resourceSpans": [
+    {
+      "scopeSpans": [
+        {
+          "spans": [
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "a1",
+              "name": "GET /checkout",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "web-bff"
+                  }
+                }
+              ],
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000000412000000"
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "a2",
+              "parentSpanId": "a1",
+              "name": "auth.verify",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "auth-service"
+                  }
+                }
+              ],
+              "startTimeUnixNano": "1700000000004000000",
+              "endTimeUnixNano": "1700000000026000000"
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "a3",
+              "parentSpanId": "a1",
+              "name": "cart.load",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "cart-service"
+                  }
+                }
+              ],
+              "startTimeUnixNano": "1700000000028000000",
+              "endTimeUnixNano": "1700000000089000000"
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "a4",
+              "parentSpanId": "a3",
+              "name": "redis GET cart:*",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "redis"
+                  }
+                }
+              ],
+              "startTimeUnixNano": "1700000000031000000",
+              "endTimeUnixNano": "1700000000034000000"
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "a5",
+              "parentSpanId": "a3",
+              "name": "pricing.quote",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "pricing-service"
+                  }
+                }
+              ],
+              "startTimeUnixNano": "1700000000036000000",
+              "endTimeUnixNano": "1700000000084000000"
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "a6",
+              "parentSpanId": "a1",
+              "name": "inventory.reserve",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "inventory-service"
+                  }
+                }
+              ],
+              "startTimeUnixNano": "1700000000092000000",
+              "endTimeUnixNano": "1700000000232000000"
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "a7",
+              "parentSpanId": "a6",
+              "name": "SELECT … FOR UPDATE",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "postgres"
+                  }
+                }
+              ],
+              "startTimeUnixNano": "1700000000098000000",
+              "endTimeUnixNano": "1700000000219000000",
+              "status": {
+                "code": "STATUS_CODE_ERROR",
+                "message": "lock wait 118ms"
+              }
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "a8",
+              "parentSpanId": "a1",
+              "name": "payment.authorize",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "payment-service"
+                  }
+                }
+              ],
+              "startTimeUnixNano": "1700000000236000000",
+              "endTimeUnixNano": "1700000000404000000"
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "a9",
+              "parentSpanId": "a8",
+              "name": "POST /v1/payment_intents",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "card-network"
+                  }
+                }
+              ],
+              "startTimeUnixNano": "1700000000241000000",
+              "endTimeUnixNano": "1700000000391000000"
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "a10",
+              "parentSpanId": "a1",
+              "name": "events.publish",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "event-bus"
+                  }
+                }
+              ],
+              "startTimeUnixNano": "1700000000405000000",
+              "endTimeUnixNano": "1700000000410000000"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

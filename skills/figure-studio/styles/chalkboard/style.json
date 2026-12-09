@@ -1,0 +1,109 @@
+{
+  "id": "chalkboard",
+  "name": "黑板粉笔",
+  "nameEn": "Chalkboard",
+  "extends": "_base-hand",
+  "family": "hand",
+  "metrics": {
+    "node": {
+      "radius": 8
+    },
+    "gap": 56
+  },
+  "pen": {
+    "tool": "chalk",
+    "width": 2,
+    "roughness": 1,
+    "bowing": 0.9,
+    "overshoot": 2,
+    "passes": 2
+  },
+  "fill": {
+    "mode": "none"
+  },
+  "shape": {
+    "module": "rect",
+    "data": "parallelogram",
+    "store": "cylinder",
+    "decision": "diamond",
+    "actor": "pill",
+    "event": "ellipse",
+    "artifact": "doc"
+  },
+  "node": {
+    "focalWidth": 1.6,
+    "externalDash": [
+      9,
+      7
+    ]
+  },
+  "edge": {
+    "geometry": "curved",
+    "head": "open",
+    "width": 2,
+    "label": "above"
+  },
+  "group": {
+    "fill": "none",
+    "stroke": "dashed",
+    "dash": [
+      10,
+      8
+    ],
+    "width": 1.5,
+    "title": "inside"
+  },
+  "color": {
+    "paper": "#26392f",
+    "ink": "#f3f0e6",
+    "muted": "#cdcabe",
+    "line": "#ece8dc",
+    "palette": "oklch",
+    "roles": {
+      "module": "#8fc3e6",
+      "data": "#f29e9e",
+      "store": "#9fd396",
+      "actor": "#e9a6d9",
+      "decision": "#f1b27c",
+      "event": "#bea9ec",
+      "external": "#cfd6d0",
+      "operator": "#cfd6d0",
+      "artifact": "#8fd6d6"
+    },
+    "node": {
+      "fill": "none",
+      "stroke": {
+        "keep": true
+      },
+      "text": "ink"
+    },
+    "focal": {
+      "anchor": "#ffe066",
+      "mode": "stroke",
+      "fill": "none",
+      "stroke": "#ffe066",
+      "text": "#fff3b0"
+    },
+    "states": {
+      "trainable": "#f1a36b",
+      "frozen": "#8fc3e6",
+      "error": "#f08a8a",
+      "active": "#9fd396"
+    },
+    "groups": [
+      "gray"
+    ],
+    "group": {
+      "fill": "paper",
+      "stroke": "#a9b8ae",
+      "text": "#dcd9ce"
+    },
+    "maxHues": 4,
+    "stateRecolor": true,
+    "stateTarget": "stroke"
+  },
+  "limits": {
+    "maxDisplacement": 3,
+    "tipTolerance": 2.4
+  }
+}

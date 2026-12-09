@@ -1,0 +1,11 @@
+{
+ "editorial-hairline@doc.inline": {
+  "flow": "down"
+ },
+ "editorial-hairline@slide.16x9": {
+  "flow": "down"
+ },
+ "editorial-hairline@paper.nature.double": {
+  "flow": "down"
+ }
+}

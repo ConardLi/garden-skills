@@ -1,0 +1,52 @@
+{
+ "schema": 2,
+ "kind": "timeline",
+ "title": "Payment incident",
+ "lanes": [
+  {
+   "id": "sys",
+   "label": "Systems"
+  },
+  {
+   "id": "team",
+   "label": "Team"
+  }
+ ],
+ "events": [
+  {
+   "id": "deploy",
+   "at": "2024-03-04T09:00:00Z",
+   "title": "Deploy v42",
+   "lane": "sys",
+   "kind": "deploy"
+  },
+  {
+   "id": "alert",
+   "at": "2024-03-04T09:12:00Z",
+   "title": "Error rate alert",
+   "lane": "sys",
+   "kind": "alert"
+  },
+  {
+   "id": "page",
+   "at": "2024-03-04T09:15:00Z",
+   "title": "On-call paged",
+   "lane": "team",
+   "kind": "action"
+  },
+  {
+   "id": "rollback",
+   "at": "2024-03-04T09:31:00Z",
+   "title": "Roll back",
+   "lane": "team",
+   "kind": "mitigation"
+  },
+  {
+   "id": "ok",
+   "at": "2024-03-04T09:40:00Z",
+   "title": "Recovered",
+   "lane": "sys",
+   "kind": "recovery"
+  }
+ ]
+}

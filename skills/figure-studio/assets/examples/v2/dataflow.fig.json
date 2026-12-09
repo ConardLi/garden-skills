@@ -1,0 +1,81 @@
+{
+ "schema": 2,
+ "kind": "dataflow",
+ "title": "Product analytics",
+ "stages": [
+  {
+   "id": "collect",
+   "label": "Collect"
+  },
+  {
+   "id": "process",
+   "label": "Process"
+  },
+  {
+   "id": "serve",
+   "label": "Serve"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "sdk",
+   "stage": "collect",
+   "label": "Client SDK",
+   "role": "frontend"
+  },
+  {
+   "id": "api",
+   "stage": "collect",
+   "label": "Ingest API"
+  },
+  {
+   "id": "kafka",
+   "stage": "process",
+   "label": "Kafka",
+   "role": "queue"
+  },
+  {
+   "id": "etl",
+   "stage": "process",
+   "label": "Stream ETL",
+   "pii": true
+  },
+  {
+   "id": "wh",
+   "stage": "serve",
+   "label": "Warehouse",
+   "role": "database"
+  },
+  {
+   "id": "dash",
+   "stage": "serve",
+   "label": "Dashboards",
+   "role": "frontend"
+  }
+ ],
+ "flows": [
+  {
+   "from": "sdk",
+   "to": "api",
+   "label": "events"
+  },
+  {
+   "from": "api",
+   "to": "kafka"
+  },
+  {
+   "from": "kafka",
+   "to": "etl"
+  },
+  {
+   "from": "etl",
+   "to": "wh",
+   "label": "facts"
+  },
+  {
+   "from": "wh",
+   "to": "dash",
+   "label": "SQL"
+  }
+ ]
+}

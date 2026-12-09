@@ -1,0 +1,159 @@
+{
+  "schema": 2,
+  "kind": "architecture",
+  "title": "Checkout platform",
+  "subtitle": "Production, single region",
+  "boundaries": [
+    {
+      "id": "prod",
+      "label": "Production",
+      "type": "region"
+    },
+    {
+      "id": "edge",
+      "label": "Edge",
+      "parent": "prod",
+      "members": [
+        "cdn",
+        "lb"
+      ]
+    },
+    {
+      "id": "svc",
+      "label": "Services",
+      "parent": "prod",
+      "members": [
+        "api",
+        "auth",
+        "cart",
+        "pay"
+      ]
+    },
+    {
+      "id": "data",
+      "label": "Data",
+      "parent": "prod",
+      "members": [
+        "pg",
+        "redis",
+        "bus"
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "user",
+      "label": "Shopper",
+      "role": "user"
+    },
+    {
+      "id": "cdn",
+      "label": "CDN",
+      "role": "gateway"
+    },
+    {
+      "id": "lb",
+      "label": "Load balancer",
+      "role": "gateway"
+    },
+    {
+      "id": "api",
+      "label": "API",
+      "note": "REST + GraphQL",
+      "role": "backend",
+      "focal": true
+    },
+    {
+      "id": "auth",
+      "label": "Auth",
+      "role": "security"
+    },
+    {
+      "id": "cart",
+      "label": "Cart",
+      "role": "backend"
+    },
+    {
+      "id": "pay",
+      "label": "Payments",
+      "role": "backend"
+    },
+    {
+      "id": "pg",
+      "label": "Postgres",
+      "role": "database"
+    },
+    {
+      "id": "redis",
+      "label": "Redis",
+      "role": "cache"
+    },
+    {
+      "id": "bus",
+      "label": "Event bus",
+      "role": "queue"
+    },
+    {
+      "id": "psp",
+      "label": "Card network",
+      "role": "external"
+    }
+  ],
+  "connections": [
+    {
+      "from": "user",
+      "to": "cdn",
+      "label": "HTTPS",
+      "variant": "emphasis"
+    },
+    {
+      "from": "cdn",
+      "to": "lb"
+    },
+    {
+      "from": "lb",
+      "to": "api"
+    },
+    {
+      "from": "api",
+      "to": "auth",
+      "label": "verify",
+      "variant": "security"
+    },
+    {
+      "from": "api",
+      "to": "cart"
+    },
+    {
+      "from": "api",
+      "to": "pay"
+    },
+    {
+      "from": "cart",
+      "to": "redis"
+    },
+    {
+      "from": "pay",
+      "to": "pg",
+      "label": "SQL"
+    },
+    {
+      "from": "pay",
+      "to": "psp",
+      "label": "charge"
+    },
+    {
+      "from": "pay",
+      "to": "bus",
+      "variant": "async"
+    }
+  ],
+  "mainPath": [
+    "user",
+    "cdn",
+    "lb",
+    "api",
+    "pay",
+    "psp"
+  ]
+}

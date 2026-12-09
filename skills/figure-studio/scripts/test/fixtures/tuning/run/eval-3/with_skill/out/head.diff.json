@@ -1,0 +1,1 @@
+{ "schema": 1, "tool": "figure-studio", "command": "diff", "identical": false, "changes": [ { "type": "element", "id": "cache", "status": "added", "text": "+ Cache" }, { "type": "element", "id": "api", "status": "changed", "text": "~ API" } ] }

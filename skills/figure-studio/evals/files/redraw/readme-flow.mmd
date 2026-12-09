@@ -1,0 +1,9 @@
+flowchart TD
+    A[Clone repo] --> B[Install deps]
+    B --> C{Has .env?}
+    C -- no --> D[Copy .env.example]
+    D --> E[Fill API keys]
+    C -- yes --> F[Run migrations]
+    E --> F
+    F --> G[Start dev server]
+    G --> H((Open localhost:3000))

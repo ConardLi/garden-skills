@@ -1,0 +1,241 @@
+{
+  "id": "product-light",
+  "name": "产品浅色",
+  "nameEn": "Product light",
+  "extends": "_base",
+  "family": "engineering",
+  "pair": "product-dark",
+  "metrics": {
+    "node": {
+      "padX": 14,
+      "padY": 10,
+      "minW": 78,
+      "minH": 40,
+      "maxTextW": 150,
+      "radius": 8
+    },
+    "gap": 46,
+    "rowGap": 32,
+    "group": {
+      "pad": 16,
+      "radius": 12,
+      "titleGap": 9
+    },
+    "labelPad": 4
+  },
+  "type": {
+    "label": {
+      "font": "sans",
+      "size": 13.5,
+      "weight": 600,
+      "lineHeight": 1.26
+    },
+    "note": {
+      "font": "sans",
+      "size": 11,
+      "lineHeight": 1.26
+    },
+    "edge": {
+      "font": "sans",
+      "size": 10.5,
+      "lineHeight": 1.2
+    },
+    "group": {
+      "font": "sans",
+      "size": 11,
+      "weight": 700,
+      "lineHeight": 1.2
+    },
+    "title": {
+      "font": "sans",
+      "size": 18,
+      "weight": 700,
+      "lineHeight": 1.25
+    },
+    "callout": {
+      "font": "sans",
+      "size": 11,
+      "lineHeight": 1.24
+    }
+  },
+  "shape": {
+    "module": "rect",
+    "data": "rect",
+    "store": "rect",
+    "actor": "rect",
+    "decision": "diamond",
+    "event": "rect",
+    "external": "rect",
+    "operator": "circle",
+    "artifact": "rect",
+    "control": "rect"
+  },
+  "pen": {
+    "tool": "clean",
+    "width": 1.3,
+    "cap": "round"
+  },
+  "node": {
+    "focalWidth": 1.6,
+    "externalDash": null,
+    "dataRadius": 8,
+    "roleIcon": true,
+    "halo": true
+  },
+  "edge": {
+    "geometry": "orthogonal",
+    "radius": 7,
+    "head": "triangle",
+    "width": 1.35,
+    "label": "on",
+    "labelStyle": "pill",
+    "mainEmphasis": true,
+    "numberMain": true,
+    "crowScale": 1.4
+  },
+  "group": {
+    "fill": "tint",
+    "stroke": "solid",
+    "width": 1.1,
+    "title": "inside",
+    "titleStyle": "chip"
+  },
+  "color": {
+    "paper": "#ffffff",
+    "ink": "#0f172a",
+    "muted": "#55657a",
+    "line": "#64748b",
+    "labelBorder": "#cbd5e1",
+    "palette": "oklch",
+    "roles": {
+      "module": "h:160",
+      "data": "h:240",
+      "store": "h:300",
+      "actor": "#64748b",
+      "decision": "h:85",
+      "event": "h:55",
+      "external": "gray",
+      "operator": "gray",
+      "artifact": "h:240",
+      "control": "h:15"
+    },
+    "classes": {
+      "client": "h:200",
+      "service": "h:160",
+      "storage": "h:300",
+      "messaging": "h:55",
+      "control": "h:15",
+      "infra": "h:85",
+      "ai": "h:340",
+      "ops": "h:125",
+      "actor": "#64748b",
+      "external": "gray",
+      "data": "h:240",
+      "decision": "h:85",
+      "change": "h:235",
+      "incident": "h:25",
+      "response": "h:190",
+      "recovery": "h:150",
+      "milestone": "h:85",
+      "st-terminal": "#64748b",
+      "st-active": "h:160",
+      "st-waiting": "h:240",
+      "st-failure": "h:25"
+    },
+    "node": {
+      "fill": {
+        "l": 0.968,
+        "cMax": 0.034
+      },
+      "stroke": {
+        "l": 0.6,
+        "cMax": 0.14
+      },
+      "text": "ink"
+    },
+    "accent": "h:272",
+    "accentStep": {
+      "l": 0.52,
+      "c": 0.21
+    },
+    "focal": {
+      "anchor": "h:272",
+      "mode": "halo",
+      "fill": {
+        "l": 0.955,
+        "c": 0.035
+      },
+      "stroke": {
+        "l": 0.52,
+        "c": 0.21
+      },
+      "text": {
+        "l": 0.42,
+        "c": 0.18
+      }
+    },
+    "edges": {
+      "async": "h:300",
+      "security": "h:15",
+      "feedback": "#64748b",
+      "return": "#64748b",
+      "emphasis": "h:272"
+    },
+    "edgeStep": {
+      "l": 0.55,
+      "c": 0.17
+    },
+    "states": {
+      "trainable": "h:42",
+      "frozen": "h:235",
+      "error": "h:25",
+      "active": "h:150"
+    },
+    "groups": [
+      "gray"
+    ],
+    "group": {
+      "fill": {
+        "l": 0.982,
+        "cMax": 0.006
+      },
+      "stroke": {
+        "l": 0.66,
+        "cMax": 0.025
+      },
+      "text": {
+        "l": 0.45,
+        "cMax": 0.03
+      }
+    },
+    "boundaries": {
+      "region": "h:55",
+      "account": "h:55",
+      "vpc": "h:70",
+      "cluster": "h:15",
+      "namespace": "h:15",
+      "subnet": "h:220",
+      "private-subnet": "h:220",
+      "public-subnet": "h:160",
+      "security-group": "h:15",
+      "trust-zone": "h:15",
+      "system": "h:220",
+      "fragment": "h:272"
+    },
+    "boundary": {
+      "fill": {
+        "l": 0.985,
+        "cMax": 0.016
+      },
+      "stroke": {
+        "l": 0.64,
+        "cMax": 0.1
+      },
+      "text": {
+        "l": 0.47,
+        "cMax": 0.12
+      }
+    },
+    "maxHues": 12
+  }
+}

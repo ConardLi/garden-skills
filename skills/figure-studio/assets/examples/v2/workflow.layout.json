@@ -1,0 +1,9 @@
+{
+ "editorial-hairline@doc.inline": {
+  "flow": "down",
+  "turned": true
+ },
+ "editorial-hairline@paper.nature.double": {
+  "flow": "right"
+ }
+}

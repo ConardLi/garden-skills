@@ -1,0 +1,32 @@
+{
+  "id": "whiteboard",
+  "name": "白板记号笔",
+  "nameEn": "Whiteboard marker",
+  "extends": "_base-hand",
+  "family": "hand",
+  "metrics": { "node": { "padX": 19, "padY": 12, "radius": 12 }, "gap": 58, "arrow": { "len": 13, "w": 10.5 } },
+  "pen": { "tool": "marker", "width": 2.6, "roughness": 0.75, "bowing": 0.8, "overshoot": 1.5, "passes": 1 },
+  "fill": { "mode": "none" },
+  "shape": { "module": "rect", "data": "pill", "store": "cylinder", "decision": "diamond", "actor": "pill", "event": "ellipse", "artifact": "doc", "tilt": 0.4 },
+  "node": { "focalWidth": 1.25, "externalDash": [11, 9] },
+  "edge": { "geometry": "straight", "head": "open", "width": 2.6, "label": "above" },
+  "group": { "fill": "none", "stroke": "dashed", "dash": [12, 10], "width": 1.9, "title": "inside" },
+  "color": {
+    "paper": "#fafaf5", "ink": "#26343a", "muted": "#51626a", "line": "#26343a",
+    "palette": "oklch",
+    "roles": {
+      "module": "gray", "data": "gray", "store": "gray", "actor": "gray", "decision": "gray",
+      "event": "gray", "external": "gray", "operator": "gray", "artifact": "gray"
+    },
+    "node": { "fill": "paper", "stroke": "ink", "text": "ink" },
+    "focal": { "anchor": "#d66b42", "mode": "stroke", "fill": "paper", "stroke": "#c8552b", "text": "#b9461f" },
+    "states": { "trainable": "#c8552b", "frozen": "#2c807e", "error": "#c8552b", "active": "#2c807e" },
+    "stateRecolor": true,
+    "stateTarget": "stroke",
+    "groups": ["gray"],
+    "group": { "fill": "paper", "stroke": "#7b8a91", "text": "#51626a" },
+    "accent2": "#2c807e",
+    "maxHues": 2
+  },
+  "limits": { "maxDisplacement": 3, "tipTolerance": 2.6 }
+}

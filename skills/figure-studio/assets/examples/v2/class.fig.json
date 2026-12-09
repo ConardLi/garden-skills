@@ -1,0 +1,103 @@
+{
+ "schema": 2,
+ "kind": "class",
+ "title": "Zoo model",
+ "types": [
+  {
+   "id": "Animal",
+   "stereotype": "abstract",
+   "attributes": [
+    {
+     "name": "name",
+     "type": "String",
+     "visibility": "+"
+    },
+    {
+     "name": "age",
+     "type": "int",
+     "visibility": "-"
+    }
+   ],
+   "methods": [
+    {
+     "name": "eat",
+     "params": "food",
+     "returns": "void",
+     "visibility": "+"
+    }
+   ]
+  },
+  {
+   "id": "Duck",
+   "methods": [
+    {
+     "name": "swim",
+     "params": "",
+     "visibility": "+"
+    }
+   ]
+  },
+  {
+   "id": "Fish",
+   "attributes": [
+    {
+     "name": "fins",
+     "type": "int",
+     "visibility": "-"
+    }
+   ]
+  },
+  {
+   "id": "Swimmer",
+   "stereotype": "interface",
+   "methods": [
+    {
+     "name": "swim",
+     "params": "",
+     "visibility": "+"
+    }
+   ]
+  },
+  {
+   "id": "Zoo"
+  },
+  {
+   "id": "Keeper"
+  }
+ ],
+ "relationships": [
+  {
+   "from": "Duck",
+   "to": "Animal",
+   "kind": "inheritance"
+  },
+  {
+   "from": "Fish",
+   "to": "Animal",
+   "kind": "inheritance"
+  },
+  {
+   "from": "Duck",
+   "to": "Swimmer",
+   "kind": "realization"
+  },
+  {
+   "from": "Zoo",
+   "to": "Animal",
+   "kind": "composition",
+   "label": "houses"
+  },
+  {
+   "from": "Zoo",
+   "to": "Keeper",
+   "kind": "association",
+   "label": "employs"
+  },
+  {
+   "from": "Keeper",
+   "to": "Animal",
+   "kind": "dependency",
+   "label": "feeds"
+  }
+ ]
+}

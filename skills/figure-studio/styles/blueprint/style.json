@@ -1,0 +1,36 @@
+{
+  "id": "blueprint",
+  "name": "工程蓝图",
+  "nameEn": "Blueprint",
+  "extends": "_base",
+  "family": "engineering",
+  "metrics": { "node": { "padX": 13, "padY": 9, "radius": 0, "maxTextW": 136 }, "gap": 40, "group": { "radius": 0 } },
+  "type": {
+    "label": { "font": "sans", "size": 12.5, "weight": 400 },
+    "note": { "font": "mono", "size": 10 },
+    "edge": { "font": "mono", "size": 10 },
+    "group": { "font": "mono", "size": 10.5, "weight": 700, "upper": true, "tracking": 0.08 },
+    "title": { "font": "sans", "size": 16, "weight": 700, "upper": true, "tracking": 0.04 },
+    "callout": { "font": "mono", "size": 10 }
+  },
+  "shape": { "data": "parallelogram", "actor": "pill", "event": "ellipse", "artifact": "document" },
+  "pen": { "tool": "clean", "width": 1.1, "cap": "butt" },
+  "fill": { "mode": "none" },
+  "node": { "focalWidth": 1.9, "externalDash": [6, 3], "dataRadius": 0 },
+  "edge": { "geometry": "orthogonal", "radius": 0, "head": "triangle", "width": 1, "label": "on" },
+  "group": { "fill": "none", "stroke": "dashed", "dash": [6, 3], "width": 0.9, "title": "inside" },
+  "color": {
+    "paper": "#123c6e", "ink": "#f2f7ff", "muted": "#bcd0ea", "line": "#dce9fa",
+    "palette": "oklch",
+    "roles": { "module": "gray", "data": "gray", "store": "gray", "actor": "gray", "decision": "gray", "event": "gray", "external": "gray", "operator": "gray", "artifact": "gray" },
+    "node": { "fill": "paper", "stroke": "#eef5ff", "text": "ink" },
+    "focal": { "anchor": "#ffd166", "mode": "stroke", "fill": "paper", "stroke": "#ffd166", "text": "#ffe6a6" },
+    "states": { "trainable": "#ffb36b", "frozen": "#8fd6ff", "error": "#ff9a9a", "active": "#9fe8a8" },
+    "stateRecolor": true,
+    "stateTarget": "stroke",
+    "groups": ["gray"],
+    "group": { "fill": "paper", "stroke": "#93b6de", "text": "#cfe0f5" },
+    "maxHues": 2
+  },
+  "paper": { "pattern": "grid", "step": 20, "color": "#1e4c82", "width": 0.6 }
+}

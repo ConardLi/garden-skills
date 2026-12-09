@@ -1,0 +1,147 @@
+{
+  "id": "swiss-grid",
+  "name": "瑞士网格",
+  "nameEn": "Swiss grid",
+  "extends": "_base",
+  "family": "engineering",
+  "metrics": {
+    "node": {
+      "padX": 13,
+      "padY": 9,
+      "radius": 0,
+      "maxTextW": 132
+    },
+    "gap": 40,
+    "rowGap": 30,
+    "group": {
+      "pad": 14,
+      "titleGap": 8,
+      "radius": 0
+    },
+    "arrow": {
+      "len": 8,
+      "w": 6.4
+    }
+  },
+  "type": {
+    "label": {
+      "font": "sans",
+      "size": 13,
+      "weight": 700
+    },
+    "note": {
+      "font": "sans",
+      "size": 10.5
+    },
+    "edge": {
+      "font": "sans",
+      "size": 10
+    },
+    "group": {
+      "font": "sans",
+      "size": 10,
+      "weight": 700,
+      "upper": true,
+      "tracking": 0.12
+    },
+    "title": {
+      "font": "sans",
+      "size": 20,
+      "weight": 700
+    },
+    "callout": {
+      "font": "sans",
+      "size": 10.5,
+      "weight": 700
+    }
+  },
+  "shape": {
+    "data": "rect",
+    "actor": "rect",
+    "event": "rect",
+    "artifact": "rect"
+  },
+  "pen": {
+    "tool": "clean",
+    "width": 1.5,
+    "cap": "butt"
+  },
+  "node": {
+    "focalWidth": 1.5,
+    "externalDash": [
+      5,
+      3
+    ],
+    "dataRadius": 0
+  },
+  "edge": {
+    "geometry": "orthogonal",
+    "radius": 0,
+    "head": "triangle",
+    "width": 1.4,
+    "label": "on"
+  },
+  "group": {
+    "fill": "none",
+    "stroke": "rule",
+    "width": 2.2,
+    "title": "inside"
+  },
+  "color": {
+    "paper": "#ffffff",
+    "ink": "#111111",
+    "muted": "#555555",
+    "line": "#111111",
+    "palette": "oklch",
+    "roles": {
+      "module": "gray",
+      "data": "gray",
+      "store": "gray",
+      "actor": "gray",
+      "decision": "gray",
+      "event": "gray",
+      "external": "gray",
+      "operator": "gray",
+      "artifact": "gray"
+    },
+    "node": {
+      "fill": "#ffffff",
+      "stroke": "ink",
+      "text": "ink"
+    },
+    "focal": {
+      "anchor": "#d0021b",
+      "mode": "both",
+      "fill": "#d0021b",
+      "stroke": "#d0021b",
+      "text": "#ffffff"
+    },
+    "states": {
+      "trainable": "#d0021b",
+      "frozen": "#111111",
+      "error": "#d0021b",
+      "active": "#111111"
+    },
+    "groups": [
+      "gray"
+    ],
+    "group": {
+      "fill": "paper",
+      "stroke": "#111111",
+      "text": "#111111"
+    },
+    "callout": "#d0021b",
+    "maxHues": 1,
+    "override": {
+      "data": {
+        "fill": "#ededed"
+      },
+      "store": {
+        "fill": "#dedede"
+      },
+      "external": {
+        "stroke": "#777777"
+      }
+    }
+  }
+}

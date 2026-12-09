@@ -1,0 +1,16 @@
+{
+ "skill_name": "figure-studio",
+ "evals": [
+  { "id": 1, "name": "good-run", "category": "research", "difficulty": "easy", "lang": "en", "prompt": "p", "expected_output": "e", "files": [],
+    "assertions": ["no coordinates", "six nodes", "rr is focal and trainable", "passes at paper.neurips", "pptx connectors bound", "reply names the svg"],
+    "checks": [ { "a": 0, "type": "no-presentational-fields" }, { "a": 1, "type": "count", "of": "nodes", "eq": 6 }, { "a": 2, "type": "node", "label": "Reranker", "props": { "focal": true, "state": "trainable" } },
+      { "a": 3, "type": "receipt", "medium": "paper.neurips" }, { "a": 4, "type": "binding", "format": "pptx", "min": 1 }, { "a": 5, "type": "transcript", "any": ["\\.svg"] },
+      { "type": "figure", "medium": "paper.neurips", "smallestTextMin": 6, "text": "smallest text at least 6 pt" } ] },
+  { "id": 2, "name": "bad-run", "category": "arch", "difficulty": "hard", "lang": "zh", "prompt": "p", "expected_output": "e", "files": [],
+    "assertions": ["no coordinates", "passes", "pptx bound", "a human judges the look"],
+    "checks": [ { "a": 0, "type": "no-presentational-fields" }, { "a": 1, "type": "receipt" }, { "a": 2, "type": "binding", "format": "pptx" }, { "type": "no-diagnostic", "code": "geom/overlap", "text": "no overlap errors" } ] },
+  { "id": 3, "name": "diff-run", "category": "diff", "difficulty": "medium", "lang": "en", "prompt": "p", "expected_output": "e", "files": [],
+    "assertions": ["diff found the change", "reply mentions cache"],
+    "checks": [ { "a": 0, "type": "diff", "identical": false, "statuses": { "added": 1 } }, { "a": 1, "type": "transcript", "any": ["cache"] } ] }
+ ]
+}

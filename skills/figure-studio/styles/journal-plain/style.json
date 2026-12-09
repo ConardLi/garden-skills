@@ -1,0 +1,121 @@
+{
+  "id": "journal-plain",
+  "name": "期刊·朴素线条",
+  "nameEn": "Journal plain",
+  "extends": "_base",
+  "family": "science",
+  "metrics": {
+    "node": {
+      "padX": 11,
+      "padY": 7.5,
+      "minW": 54,
+      "minH": 30,
+      "maxTextW": 118,
+      "radius": 2
+    },
+    "gap": 34,
+    "rowGap": 25,
+    "group": {
+      "pad": 11,
+      "titleGap": 6,
+      "radius": 0
+    },
+    "lineGap": 8,
+    "clearance": 8,
+    "arrow": {
+      "len": 6.6,
+      "w": 5.4
+    }
+  },
+  "type": {
+    "group": {
+      "weight": 700,
+      "size": 11.5
+    },
+    "title": {
+      "size": 14
+    }
+  },
+  "shape": {
+    "data": "parallelogram",
+    "actor": "pill",
+    "event": "ellipse"
+  },
+  "pen": {
+    "tool": "clean",
+    "width": 0.9,
+    "cap": "butt"
+  },
+  "node": {
+    "focalWidth": 2,
+    "externalDash": [
+      3,
+      2.4
+    ]
+  },
+  "edge": {
+    "geometry": "orthogonal",
+    "radius": 0,
+    "head": "triangle",
+    "width": 0.9,
+    "label": "on"
+  },
+  "group": {
+    "fill": "none",
+    "stroke": "solid",
+    "width": 0.6,
+    "title": "inside"
+  },
+  "color": {
+    "paper": "#ffffff",
+    "ink": "#000000",
+    "muted": "#4d4d4d",
+    "line": "#000000",
+    "palette": "okabe-ito",
+    "roles": {
+      "module": "sky",
+      "data": "orange",
+      "store": "green",
+      "actor": "purple",
+      "decision": "yellow",
+      "event": "blue",
+      "external": "gray",
+      "operator": "gray",
+      "artifact": "vermilion"
+    },
+    "node": {
+      "fill": {
+        "l": 0.945,
+        "cMax": 0.045
+      },
+      "stroke": "ink",
+      "text": "ink"
+    },
+    "focal": {
+      "anchor": "okabe-ito:vermilion",
+      "mode": "stroke",
+      "fill": {
+        "l": 0.93,
+        "cMax": 0.06
+      },
+      "stroke": {
+        "keep": true
+      }
+    },
+    "groups": [
+      "gray"
+    ],
+    "group": {
+      "fill": {
+        "l": 0.97,
+        "cMax": 0
+      },
+      "stroke": {
+        "l": 0.55,
+        "cMax": 0
+      },
+      "text": "ink"
+    },
+    "callout": "ink"
+  }
+}

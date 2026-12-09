@@ -1,0 +1,2 @@
+{ "schema": 1, "tool": "figure-studio", "status": "pass", "medium": "paper.neurips", "style": "journal-plain",
+  "figure": { "width": 390, "height": 120, "unit": "pt", "labelSize": 7, "smallestText": 6.2 }, "diagnostics": [ { "code": "color/cvd-collision", "severity": "warn" } ] }

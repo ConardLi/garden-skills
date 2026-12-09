@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "pattern": "pipeline",
+  "title": "Retrieval-augmented generation with a learned reranker",
+  "nodes": [
+    {
+      "id": "q",
+      "kind": "data",
+      "label": "Query $q$",
+      "glyph": "chat"
+    },
+    {
+      "id": "enc",
+      "kind": "module",
+      "label": "Query encoder",
+      "glyph": "encoder",
+      "state": "frozen"
+    },
+    {
+      "id": "ret",
+      "kind": "module",
+      "label": "Retriever",
+      "note": "$\\text{Top-}k,\\ k=100$"
+    },
+    {
+      "id": "corp",
+      "kind": "store",
+      "label": "Corpus $\\mathcal{D}$",
+      "glyph": "db"
+    },
+    {
+      "id": "rr",
+      "kind": "module",
+      "label": "Cross-encoder reranker",
+      "note": "$s(q,d)$",
+      "state": "trainable",
+      "focal": true
+    },
+    {
+      "id": "gen",
+      "kind": "module",
+      "label": "Generator",
+      "glyph": "stack",
+      "state": "frozen"
+    },
+    {
+      "id": "ans",
+      "kind": "artifact",
+      "label": "Answer $\\hat{y}$",
+      "glyph": "doc"
+    },
+    {
+      "id": "loss",
+      "kind": "operator",
+      "label": "$\\mathcal{L}$"
+    }
+  ],
+  "edges": [
+    [
+      "q",
+      "enc"
+    ],
+    [
+      "enc",
+      "ret",
+      "$\\mathbf{h}_q$"
+    ],
+    [
+      "corp",
+      "ret",
+      "index"
+    ],
+    [
+      "ret",
+      "rr",
+      "100 docs"
+    ],
+    [
+      "rr",
+      "gen",
+      "top 5"
+    ],
+    [
+      "gen",
+      "ans"
+    ],
+    [
+      "ans",
+      "loss"
+    ],
+    {
+      "from": "loss",
+      "to": "rr",
+      "kind": "feedback",
+      "label": "$\\nabla$"
+    }
+  ],
+  "mainPath": [
+    "q",
+    "enc",
+    "ret",
+    "rr",
+    "gen",
+    "ans"
+  ],
+  "break": "after:ret"
+}

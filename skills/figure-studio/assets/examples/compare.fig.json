@@ -1,0 +1,12 @@
+{
+  "schema": 1, "title": "位图方案与结构化方案", "pattern": "compare",
+  "rows": ["产物", "改动", "字号"],
+  "nodes": [
+    { "id": "a1", "kind": "data", "label": "位图" }, { "id": "a2", "label": "重新生成" }, { "id": "a3", "label": "不可控" },
+    { "id": "b1", "kind": "data", "label": "矢量 + 可编辑" }, { "id": "b2", "label": "改一行结构" }, { "id": "b3", "label": "按去处验收", "focal": true }
+  ],
+  "groups": [
+    { "id": "ga", "label": "图像模型", "members": ["a1", "a2", "a3"] },
+    { "id": "gb", "label": "Figure Studio", "members": ["b1", "b2", "b3"] }
+  ]
+}

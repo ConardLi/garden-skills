@@ -1,0 +1,15 @@
+{
+  "name": "figure-studio",
+  "version": "0.1.0",
+  "category": "Diagrams / Scientific Figures",
+  "description": "Diagrams as code, delivered three ways from one structure file: a single-file interactive HTML reader (zoom, search, upstream/downstream, route probe, verified source snippets), publication figures re-laid-out for journal columns, slides, README and social formats (SVG, PDF, PNG), and editable PPTX, draw.io and Excalidraw with bound connectors. Covers architecture, C4, swimlane workflows, sequence, dataflow, state machines, ER and UML class diagrams, trees, mind maps, incident timelines, trace waterfalls, quadrants, multi-panel paper figures, method figures and roadmaps. Seventeen styles (paper, hand-drawn, engineering), inline LaTeX, colour-blind and greyscale checks, and diffs that match elements by id.",
+  "homepage": "https://github.com/ConardLi/garden-skills/tree/main/skills/figure-studio",
+  "compat": [
+    "claude-code",
+    "claude-ai",
+    "cursor",
+    "codex-cli",
+    "gemini-cli",
+    "opencode"
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Photo upload service",
+    "output": "photo-upload.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "app",
+      "type": "external",
+      "label": "Mobile app",
+      "sublabel": "iOS / Android",
+      "pos": [
+        20,
+        180
+      ],
+      "size": [
+        120,
+        50
+      ]
+    },
+    {
+      "id": "edge",
+      "type": "gateway",
+      "label": "Upload gateway",
+      "sublabel": "signed URLs",
+      "pos": [
+        180,
+        180
+      ],
+      "size": [
+        120,
+        50
+      ]
+    },
+    {
+      "id": "auth",
+      "type": "security",
+      "label": "Token check",
+      "sublabel": "JWT",
+      "pos": [
+        180,
+        60
+      ],
+      "size": [
+        120,
+        50
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Upload API",
+      "sublabel": "Go",
+      "pos": [
+        340,
+        180
+      ],
+      "size": [
+        130,
+        54
+      ]
+    },
+    {
+      "id": "bucket",
+      "type": "database",
+      "label": "Object store",
+      "sublabel": "originals",
+      "pos": [
+        340,
+        320
+      ],
+      "size": [
+        120,
+        50
+      ]
+    },
+    {
+      "id": "queue",
+      "type": "queue",
+      "label": "Resize queue",
+      "sublabel": "SQS",
+      "pos": [
+        520,
+        180
+      ],
+      "size": [
+        120,
+        50
+      ]
+    },
+    {
+      "id": "worker",
+      "type": "backend",
+      "label": "Thumbnail worker",
+      "sublabel": "libvips",
+      "pos": [
+        680,
+        180
+      ],
+      "size": [
+        140,
+        54
+      ]
+    },
+    {
+      "id": "meta",
+      "type": "database",
+      "label": "Photo index",
+      "sublabel": "Postgres",
+      "pos": [
+        520,
+        320
+      ],
+      "size": [
+        120,
+        50
+      ]
+    },
+    {
+      "id": "push",
+      "type": "external",
+      "label": "Push service",
+      "sublabel": "APNs / FCM",
+      "pos": [
+        860,
+        180
+      ],
+      "size": [
+        120,
+        50
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "ingest",
+      "label": "Ingest",
+      "wraps": [
+        "edge",
+        "auth",
+        "api",
+        "bucket"
+      ],
+      "pos": [
+        160,
+        40
+      ],
+      "size": [
+        330,
+        350
+      ]
+    },
+    {
+      "id": "process",
+      "label": "Processing",
+      "wraps": [
+        "queue",
+        "worker",
+        "meta"
+      ],
+      "pos": [
+        500,
+        150
+      ],
+      "size": [
+        340,
+        240
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "app",
+      "to": "edge",
+      "label": "PUT photo"
+    },
+    {
+      "from": "edge",
+      "to": "auth",
+      "label": "verify",
+      "fromSide": "top"
+    },
+    {
+      "from": "edge",
+      "to": "api"
+    },
+    {
+      "from": "api",
+      "to": "bucket",
+      "label": "store original"
+    },
+    {
+      "from": "api",
+      "to": "queue",
+      "label": "resize job",
+      "style": "async"
+    },
+    {
+      "from": "queue",
+      "to": "worker"
+    },
+    {
+      "from": "worker",
+      "to": "meta",
+      "label": "save sizes"
+    },
+    {
+      "from": "worker",
+      "to": "push",
+      "label": "ready",
+      "via": [
+        [
+          760,
+          140
+        ],
+        [
+          900,
+          140
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "console-dark",
+  "name": "深色终端",
+  "nameEn": "Console dark",
+  "extends": "_base",
+  "family": "engineering",
+  "metrics": { "node": { "padX": 13, "padY": 9, "radius": 4, "maxTextW": 140 }, "group": { "radius": 6 }, "gap": 40 },
+  "type": {
+    "label": { "font": "mono", "size": 12.5, "weight": 400 }, "note": { "font": "mono", "size": 10.5 },
+    "edge": { "font": "mono", "size": 10.5 }, "group": { "font": "mono", "size": 10.5, "weight": 700, "upper": true, "tracking": 0.06 },
+    "title": { "font": "mono", "size": 15, "weight": 700 }, "callout": { "font": "mono", "size": 10.5 }
+  },
+  "shape": { "data": "rect", "actor": "pill", "event": "ellipse" },
+  "pen": { "tool": "clean", "width": 1, "cap": "round" },
+  "node": { "focalWidth": 1.6, "externalDash": [4, 3], "dataRadius": 0 },
+  "edge": { "geometry": "orthogonal", "radius": 4, "head": "triangle", "width": 1, "label": "on" },
+  "group": { "fill": "tint", "stroke": "dashed", "dash": [3, 3], "width": 0.8, "title": "inside" },
+  "color": {
+    "paper": "#0d1117", "ink": "#e6edf3", "muted": "#9aa5b1", "line": "#8b96a3",
+    "palette": "oklch",
+    "roles": {
+      "module": "sky", "data": "blue", "store": "green", "actor": "magenta", "decision": "vermilion",
+      "event": "purple", "external": "gray", "operator": "gray", "artifact": "teal"
+    },
+    "node": { "fill": { "l": 0.255, "cMax": 0.035 }, "stroke": { "l": 0.74, "cMax": 0.125 }, "text": "ink" },
+    "focal": { "anchor": "amber", "mode": "both", "fill": { "l": 0.33, "cMax": 0.07 }, "stroke": { "l": 0.84, "c": 0.15 } },
+    "states": { "trainable": "orange", "frozen": "sky", "error": "red", "active": "green" },
+    "groups": ["gray"],
+    "group": { "fill": { "l": 0.195, "cMax": 0.012 }, "stroke": { "l": 0.52, "cMax": 0.02 }, "text": { "l": 0.72, "cMax": 0.02 } }
+  }
+}

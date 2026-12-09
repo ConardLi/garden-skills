@@ -1,0 +1,65 @@
+{
+ "schema": 2,
+ "kind": "c4",
+ "title": "Internet banking",
+ "persons": [
+  {
+   "id": "customer",
+   "label": "Customer",
+   "description": "holds accounts"
+  }
+ ],
+ "systems": [
+  {
+   "id": "bank",
+   "label": "Banking system",
+   "containers": [
+    {
+     "id": "web",
+     "label": "Web app",
+     "technology": "React"
+    },
+    {
+     "id": "apisvc",
+     "label": "API",
+     "technology": "Go",
+     "components": [
+      {
+       "id": "accts",
+       "label": "Accounts",
+       "technology": "Go"
+      },
+      {
+       "id": "xfer",
+       "label": "Transfers",
+       "technology": "Go"
+      }
+     ]
+    },
+    {
+     "id": "db",
+     "label": "Database",
+     "technology": "Postgres",
+     "role": "database"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "customer",
+   "to": "web",
+   "label": "uses"
+  },
+  {
+   "from": "web",
+   "to": "apisvc",
+   "label": "JSON/HTTPS"
+  },
+  {
+   "from": "apisvc",
+   "to": "db",
+   "label": "SQL"
+  }
+ ]
+}

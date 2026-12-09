@@ -43,12 +43,20 @@
 <br/><sub>Local knowledge retrieval</sub>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<a href="#figure-studio"><img src="./dist/imgs/covers/figure-studio.webp" alt="Figure Studio Skill" width="100%"></a>
+<br/><a href="#figure-studio"><strong>figure-studio</strong></a>
+<br/><sub>Diagrams as code, three deliverables</sub>
+</td>
+<td width="50%" valign="top"></td>
+</tr>
 </table>
 
 [![License: MIT](https://img.shields.io/github/license/ConardLi/garden-skills?style=flat-square&color=blue)](./LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/ConardLi/garden-skills?style=flat-square)](https://github.com/ConardLi/garden-skills/stargazers)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](#contributing)
-[![Skills count](https://img.shields.io/badge/skills-6-orange?style=flat-square)](#skills-gallery)
+[![Skills count](https://img.shields.io/badge/skills-7-orange?style=flat-square)](#skills-gallery)
 [![Spec](https://img.shields.io/badge/spec-SKILL.md-black?style=flat-square)](https://agentskills.io)
 
 [English](./README.md) · [中文文档](./README.zh-CN.md) · [日本語](./README.ja-JP.md)
@@ -341,6 +349,62 @@ Links: [README](./skills/kb-retriever/README.md) · [SKILL.md](./skills/kb-retri
 
 ---
 
+### [`figure-studio`](./skills/figure-studio)
+
+![Figure Studio Skill](./dist/imgs/covers/figure-studio.webp)
+
+**Category:** Diagrams / Scientific Figures
+
+**Best for:** architecture and C4 diagrams drawn from a real code base, sequence diagrams, state machines, ER and class diagrams, incident timelines, trace waterfalls, paper method figures and roadmaps, and hand-drawn explainers.
+
+`figure-studio` treats diagrams as code. The agent writes one structure file with things, relations, groups and order, and no coordinates, colours or font sizes. The engine measures every label with the chosen style's own font widths, lays out, routes and checks the result against the destination, then delivers the same file three ways: an interactive HTML reader, a publication figure at its final size, and editable PPTX, draw.io or Excalidraw.
+
+Highlights:
+
+- **14 diagram kinds and 5 layout patterns**: architecture, C4, swimlane workflow, sequence, dataflow, state machine, ER, UML class, tree, mind map, timeline, trace waterfall, quadrant and multi-panel, plus `pipeline`, `layers`, `tree`, `cycle` and `compare` for method figures and roadmaps
+- **Interactive reader**: one self-contained HTML file with zoom and minimap, search, upstream and downstream tracing, route probing, C4 drill-down, style and dark-mode switching, and exports from the page
+- **Publication figures at final size**: 29 built-in mediums; gates check geometry, font size, contrast, colour-vision deficiency and greyscale, and fixed-size media re-solve the layout instead of shrinking it
+- **Exports stay editable**: native shapes with glued connectors in PPTX, `source` and `target` on draw.io edges, bound arrows in Excalidraw
+- **Verified source evidence**: `--repo-root` checks cited files and line ranges at the pinned commit; one failed check refuses the whole figure
+- **`fig diff` for changes**: elements are matched by `id`, never by position, and every added, removed, changed and moved element is listed
+- **17 styles and inline formulas**: science, hand-drawn and engineering families; `$...$` in any label is set as live SVG text
+
+Twelve examples, each in the style and size that suits it. Click one for its structure file.
+
+<table>
+<tr>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/ai-support.fig.json"><img src="./dist/imgs/figure-studio/gallery/ai-support.webp" alt="AI support platform" /></a><br /><sub><code>architecture</code> · product-light<br />AI support platform</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/rag-method.fig.json"><img src="./dist/imgs/figure-studio/gallery/rag-method.webp" alt="RAG method figure" /></a><br /><sub><code>pipeline</code> · ml-paper-pastel<br />RAG method figure</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/oauth-pkce.fig.json"><img src="./dist/imgs/figure-studio/gallery/oauth-pkce.webp" alt="OAuth with PKCE" /></a><br /><sub><code>sequence</code> · product-dark<br />OAuth with PKCE</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/order-lifecycle.fig.json"><img src="./dist/imgs/figure-studio/gallery/order-lifecycle.webp" alt="Order state machine" /></a><br /><sub><code>lifecycle</code> · swiss-grid<br />Order state machine</sub></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/commerce-erd.fig.json"><img src="./dist/imgs/figure-studio/gallery/commerce-erd.webp" alt="Commerce schema" /></a><br /><sub><code>erd</code> · blueprint<br />Commerce schema</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/release-workflow.fig.json"><img src="./dist/imgs/figure-studio/gallery/release-workflow.webp" alt="Release pipeline" /></a><br /><sub><code>workflow</code> · console-dark<br />Release pipeline</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/payment-incident.fig.json"><img src="./dist/imgs/figure-studio/gallery/payment-incident.webp" alt="Payment incident" /></a><br /><sub><code>timeline</code> · editorial-hairline<br />Payment incident</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/checkout-trace.fig.json"><img src="./dist/imgs/figure-studio/gallery/checkout-trace.webp" alt="Checkout trace" /></a><br /><sub><code>waterfall</code> · product-light<br />Checkout trace</sub></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/system-design.fig.json"><img src="./dist/imgs/figure-studio/gallery/system-design.webp" alt="System design map" /></a><br /><sub><code>mindmap</code> · sticky-notes<br />System design map</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/nsfc-roadmap.fig.json"><img src="./dist/imgs/figure-studio/gallery/nsfc-roadmap.webp" alt="Grant roadmap (Chinese)" /></a><br /><sub><code>layers</code> · cn-thesis<br />Grant roadmap (Chinese)</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/paper-panels.fig.json"><img src="./dist/imgs/figure-studio/gallery/paper-panels.webp" alt="Paper figure (a)(b)(c)" /></a><br /><sub><code>multipanel</code> · journal-plain<br />Paper figure (a)(b)(c)</sub></td>
+<td align="center" width="25%"><a href="./skills/figure-studio/assets/examples/showcase/data-flywheel.fig.json"><img src="./dist/imgs/figure-studio/gallery/data-flywheel.webp" alt="Data flywheel" /></a><br /><sub><code>cycle</code> · chalkboard<br />Data flywheel</sub></td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td align="center" width="33%"><a href="./skills/figure-studio/README.md#three-deliverables-one-source"><img src="./dist/imgs/figure-studio/reader.webp" alt="Interactive reader" /></a><br /><sub>Interactive reader</sub></td>
+<td align="center" width="33%"><a href="./skills/figure-studio/README.md#what-else-it-does"><img src="./dist/imgs/figure-studio/diff.webp" alt="Diff" /></a><br /><sub>Diff</sub></td>
+<td align="center" width="33%"><a href="./skills/figure-studio/README.md#seventeen-styles"><img src="./dist/imgs/figure-studio/styles.webp" alt="Styles" /></a><br /><sub>Styles</sub></td>
+</tr>
+</table>
+
+Links: [README](./skills/figure-studio/README.md) · [SKILL.md](./skills/figure-studio/SKILL.md) · <!-- DOWNLOAD:figure-studio:start -->_(no release yet — coming soon)_<!-- DOWNLOAD:figure-studio:end -->
+
+---
+
+
 ## Install
 
 There are five supported install paths. Pick the one that fits your stack:
@@ -416,6 +480,7 @@ more skills together:
 /plugin install image-generation-skills@garden-skills
 /plugin install motion-showreel-skills@garden-skills
 /plugin install beautiful-article-skills@garden-skills
+/plugin install figure-studio-skills@garden-skills
 ```
 
 Plugin packs are declared in [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json):
@@ -428,6 +493,7 @@ Plugin packs are declared in [`.claude-plugin/marketplace.json`](./.claude-plugi
 | `image-generation-skills` | `gpt-image-2` |
 | `motion-showreel-skills` | `motion-showreel` |
 | `beautiful-article-skills` | `beautiful-article` |
+| `figure-studio-skills` | `figure-studio` |
 
 ### Option C · Pinned `.zip` from Releases
 

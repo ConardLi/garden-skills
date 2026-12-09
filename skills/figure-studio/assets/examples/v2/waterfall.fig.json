@@ -1,0 +1,55 @@
+{
+ "schema": 2,
+ "kind": "waterfall",
+ "title": "GET /checkout",
+ "unit": "ms",
+ "spans": [
+  {
+   "id": "root",
+   "name": "GET /checkout",
+   "service": "gateway",
+   "start": 0,
+   "duration": 420
+  },
+  {
+   "id": "auth",
+   "name": "auth.verify",
+   "service": "auth",
+   "start": 5,
+   "duration": 40,
+   "parent": "root"
+  },
+  {
+   "id": "cart",
+   "name": "cart.load",
+   "service": "cart",
+   "start": 50,
+   "duration": 120,
+   "parent": "root"
+  },
+  {
+   "id": "db1",
+   "name": "SELECT cart",
+   "service": "postgres",
+   "start": 60,
+   "duration": 90,
+   "parent": "cart"
+  },
+  {
+   "id": "price",
+   "name": "pricing.quote",
+   "service": "pricing",
+   "start": 175,
+   "duration": 230,
+   "parent": "root"
+  },
+  {
+   "id": "tax",
+   "name": "tax.calc",
+   "service": "tax",
+   "start": 190,
+   "duration": 180,
+   "parent": "price"
+  }
+ ]
+}

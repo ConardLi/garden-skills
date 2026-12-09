@@ -1,0 +1,32 @@
+classDiagram
+    class PaymentProcessor {
+        <<interface>>
+        +authorize(amount) AuthResult
+        +capture(authId) CaptureResult
+        +refund(chargeId, amount) RefundResult
+    }
+    class StripeProcessor {
+        -apiKey: string
+        +authorize(amount) AuthResult
+        +capture(authId) CaptureResult
+        +refund(chargeId, amount) RefundResult
+    }
+    class AdyenProcessor {
+        -merchantAccount: string
+        +authorize(amount) AuthResult
+        +capture(authId) CaptureResult
+        +refund(chargeId, amount) RefundResult
+    }
+    class ProcessorRegistry {
+        -processors: Map
+        +forCurrency(code) PaymentProcessor
+    }
+    class RetryPolicy {
+        +maxAttempts: int
+        +backoff(attempt) Duration
+    }
+    PaymentProcessor <|.. StripeProcessor
+    PaymentProcessor <|.. AdyenProcessor
+    ProcessorRegistry o-- PaymentProcessor
+    StripeProcessor ..> RetryPolicy
+    AdyenProcessor ..> RetryPolicy

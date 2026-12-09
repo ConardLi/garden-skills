@@ -1,0 +1,2 @@
+{ "schema": 1, "tool": "figure-studio", "status": "fail", "medium": "web.interactive", "style": "console-dark", "figure": { "width": 400, "height": 200, "unit": "px", "labelSize": 13 },
+  "diagnostics": [ { "code": "struct/presentational-field", "severity": "error" }, { "code": "geom/overlap", "severity": "error" } ] }

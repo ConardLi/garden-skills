@@ -1,0 +1,267 @@
+{
+  "id": "_base",
+  "abstract": true,
+  "family": "engineering",
+  "metrics": {
+    "node": {
+      "padX": 13,
+      "padY": 8.5,
+      "minW": 60,
+      "minH": 32,
+      "maxTextW": 128,
+      "radius": 6,
+      "noteGap": 1.5
+    },
+    "gap": 38,
+    "rowGap": 28,
+    "group": {
+      "pad": 13,
+      "titleGap": 7,
+      "radius": 8
+    },
+    "margin": 10,
+    "grid": 0.5,
+    "lineGap": 9,
+    "clearance": 9,
+    "arrow": {
+      "len": 7.5,
+      "w": 6.4
+    },
+    "icon": 36,
+    "badge": 12.5,
+    "labelPad": 3.5
+  },
+  "type": {
+    "label": {
+      "font": "sans",
+      "size": 13,
+      "weight": 400,
+      "lineHeight": 1.26
+    },
+    "note": {
+      "font": "sans",
+      "size": 10.5,
+      "weight": 400,
+      "lineHeight": 1.24
+    },
+    "edge": {
+      "font": "sans",
+      "size": 10.5,
+      "weight": 400,
+      "lineHeight": 1.2
+    },
+    "group": {
+      "font": "sans",
+      "size": 11.5,
+      "weight": 700,
+      "lineHeight": 1.2
+    },
+    "title": {
+      "font": "sans",
+      "size": 16,
+      "weight": 700,
+      "lineHeight": 1.25
+    },
+    "callout": {
+      "font": "sans",
+      "size": 10.5,
+      "weight": 400,
+      "lineHeight": 1.24
+    }
+  },
+  "fonts": {
+    "sans": {
+      "class": "sans",
+      "metrics": "sans",
+      "mode": "live",
+      "generic": "sans-serif",
+      "stack": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans",
+        "Arimo"
+      ],
+      "cjk": [
+        "PingFang SC",
+        "Hiragino Sans GB",
+        "Microsoft YaHei",
+        "Noto Sans CJK SC",
+        "Source Han Sans SC",
+        "WenQuanYi Micro Hei"
+      ]
+    },
+    "serif": {
+      "class": "serif",
+      "metrics": "serif",
+      "mode": "live",
+      "generic": "serif",
+      "stack": [
+        "Times New Roman",
+        "Times",
+        "Liberation Serif",
+        "Tinos"
+      ],
+      "cjk": [
+        "Songti SC",
+        "SimSun",
+        "STSong",
+        "Noto Serif CJK SC",
+        "Source Han Serif SC"
+      ]
+    },
+    "mono": {
+      "class": "mono",
+      "metrics": "mono",
+      "mode": "live",
+      "generic": "monospace",
+      "stack": [
+        "Menlo",
+        "SF Mono",
+        "Consolas",
+        "DejaVu Sans Mono",
+        "Liberation Mono"
+      ],
+      "cjk": [
+        "PingFang SC",
+        "Microsoft YaHei",
+        "Noto Sans CJK SC"
+      ]
+    }
+  },
+  "pen": {
+    "tool": "clean",
+    "width": 1,
+    "cap": "round"
+  },
+  "fill": {
+    "mode": "solid"
+  },
+  "shape": {
+    "module": "rect",
+    "data": "rect",
+    "store": "cylinder",
+    "actor": "pill",
+    "decision": "diamond",
+    "event": "ellipse",
+    "external": "rect",
+    "operator": "circle",
+    "artifact": "doc",
+    "control": "rect"
+  },
+  "node": {
+    "focalWidth": 1.9,
+    "externalDash": [
+      4,
+      3
+    ],
+    "dataRadius": 1.5
+  },
+  "edge": {
+    "geometry": "orthogonal",
+    "radius": 5,
+    "head": "triangle",
+    "width": 1,
+    "label": "on",
+    "dash": {
+      "skip": [
+        5,
+        3.5
+      ],
+      "feedback": [
+        5,
+        3.5
+      ],
+      "async": [
+        1.6,
+        3.4
+      ],
+      "contains": [
+        1,
+        3
+      ]
+    }
+  },
+  "group": {
+    "fill": "tint",
+    "stroke": "dashed",
+    "dash": [
+      4,
+      3
+    ],
+    "width": 0.8,
+    "title": "inside"
+  },
+  "color": {
+    "paper": "#ffffff",
+    "ink": "#1f2933",
+    "muted": "#5c6773",
+    "line": "#46505b",
+    "palette": "tol-light",
+    "roles": {
+      "module": "blue",
+      "data": "yellow",
+      "store": "mint",
+      "actor": "pink",
+      "decision": "orange",
+      "event": "h:305",
+      "external": "gray",
+      "operator": "gray",
+      "artifact": "cyan"
+    },
+    "node": {
+      "fill": {
+        "l": 0.935,
+        "cMax": 0.05
+      },
+      "stroke": {
+        "l": 0.56,
+        "cMax": 0.12
+      },
+      "text": "ink"
+    },
+    "focal": {
+      "anchor": "okabe-ito:vermilion",
+      "mode": "stroke",
+      "fill": {
+        "l": 0.93,
+        "cMax": 0.06
+      },
+      "stroke": {
+        "l": 0.58,
+        "c": 0.17
+      }
+    },
+    "states": {
+      "trainable": "okabe-ito:vermilion",
+      "frozen": "okabe-ito:sky",
+      "error": "h:27",
+      "active": "okabe-ito:green"
+    },
+    "stateRecolor": false,
+    "groups": [
+      "gray"
+    ],
+    "group": {
+      "fill": {
+        "l": 0.972,
+        "cMax": 0.012
+      },
+      "stroke": {
+        "l": 0.62,
+        "cMax": 0.05
+      },
+      "text": {
+        "l": 0.42,
+        "cMax": 0.06
+      }
+    },
+    "maxHues": 4
+  },
+  "paper": {
+    "pattern": "none"
+  },
+  "limits": {
+    "maxDisplacement": 0,
+    "tipTolerance": 0.6
+  }
+}

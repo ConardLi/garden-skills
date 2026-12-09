@@ -1,0 +1,145 @@
+{
+  "id": "editorial-hairline",
+  "name": "编辑设计·细线",
+  "nameEn": "Editorial hairline",
+  "extends": "_base",
+  "family": "engineering",
+  "metrics": {
+    "node": {
+      "padX": 14,
+      "padY": 9.5,
+      "radius": 3,
+      "maxTextW": 132
+    },
+    "gap": 42,
+    "rowGap": 30,
+    "group": {
+      "pad": 14,
+      "radius": 0,
+      "titleGap": 8
+    }
+  },
+  "type": {
+    "label": {
+      "font": "sans",
+      "size": 13,
+      "weight": 400
+    },
+    "note": {
+      "font": "sans",
+      "size": 10.5
+    },
+    "edge": {
+      "font": "sans",
+      "size": 10
+    },
+    "group": {
+      "font": "sans",
+      "size": 9.5,
+      "weight": 700,
+      "upper": true,
+      "tracking": 0.09
+    },
+    "title": {
+      "font": "serif",
+      "size": 19,
+      "weight": 400
+    },
+    "callout": {
+      "font": "serif",
+      "size": 11.5,
+      "italic": true
+    }
+  },
+  "shape": {
+    "data": "rect",
+    "actor": "pill",
+    "event": "ellipse"
+  },
+  "pen": {
+    "tool": "clean",
+    "width": 0.8,
+    "cap": "butt"
+  },
+  "node": {
+    "focalWidth": 1.5,
+    "externalDash": [
+      3,
+      3
+    ],
+    "dataRadius": 0
+  },
+  "edge": {
+    "geometry": "orthogonal",
+    "radius": 6,
+    "head": "triangle",
+    "width": 0.8,
+    "label": "on"
+  },
+  "group": {
+    "fill": "none",
+    "stroke": "rule",
+    "width": 0.6,
+    "title": "inside"
+  },
+  "color": {
+    "paper": "#f7f5f0",
+    "ink": "#23252b",
+    "muted": "#6b6d73",
+    "line": "#55575e",
+    "palette": "oklch",
+    "roles": {
+      "module": "gray",
+      "data": "gray",
+      "store": "gray",
+      "actor": "gray",
+      "decision": "gray",
+      "event": "gray",
+      "external": "gray",
+      "operator": "gray",
+      "artifact": "gray"
+    },
+    "node": {
+      "fill": "#fffdf9",
+      "stroke": "#3a3c43",
+      "text": "ink"
+    },
+    "focal": {
+      "anchor": "#bf4520",
+      "mode": "both",
+      "fill": "#fbeee8",
+      "stroke": "#bf4520",
+      "text": "#8f2f12"
+    },
+    "states": {
+      "trainable": "#bf4520",
+      "frozen": "#3f6f8f",
+      "error": "#bf4520",
+      "active": "#3f7f5f"
+    },
+    "groups": [
+      "gray"
+    ],
+    "group": {
+      "fill": "paper",
+      "stroke": "#8f8c84",
+      "text": "#5d5f66"
+    },
+    "maxHues": 1,
+    "override": {
+      "data": {
+        "fill": "#efebe0"
+      },
+      "store": {
+        "fill": "#f4f1e8"
+      },
+      "external": {
+        "fill": "#f7f5f0",
+        "stroke": "#8b8d93"
+      },
+      "actor": {
+        "fill": "#f4f1e8"
+      }
+    }
+  }
+}
