@@ -281,7 +281,7 @@
 
 <sub>↑ 160+ 件の公開ケースライブラリから代表的な 12 件を抜粋 — <a href="./skills/gpt-image-2/README.md#case-gallery"><b>スキルギャラリーを開く</b></a>か、<a href="https://gpt-image2.mmh1.top/#/case">ライブサイト</a>で閲覧できます。</sub>
 
-リンク: [README](./skills/gpt-image-2/README.md) · [SKILL.md](./skills/gpt-image-2/SKILL.md) · [Website](./website/gpt-image2-website) · <!-- DOWNLOAD:gpt-image-2:start -->[Download v1.0.4 .zip](https://github.com/ConardLi/garden-skills/releases/download/gpt-image-2-v1.0.4/gpt-image-2-1.0.4.zip)<!-- DOWNLOAD:gpt-image-2:end -->
+リンク: [README](./skills/gpt-image-2/README.md) · [SKILL.md](./skills/gpt-image-2/SKILL.md) · [Website](./website/gpt-image2-website) · <!-- DOWNLOAD:gpt-image-2:start -->[Download v1.0.5 .zip](https://github.com/ConardLi/garden-skills/releases/download/gpt-image-2-v1.0.5/gpt-image-2-1.0.5.zip)<!-- DOWNLOAD:gpt-image-2:end -->
 
 ---
 
@@ -320,7 +320,7 @@
 </tr>
 </table>
 
-リンク: [README](./skills/beautiful-article/README.md) · [SKILL.md](./skills/beautiful-article/SKILL.md) · <!-- DOWNLOAD:beautiful-article:start -->[Download v0.1.0 .zip](https://github.com/ConardLi/garden-skills/releases/download/beautiful-article-v0.1.0/beautiful-article-0.1.0.zip)<!-- DOWNLOAD:beautiful-article:end -->
+リンク: [README](./skills/beautiful-article/README.md) · [SKILL.md](./skills/beautiful-article/SKILL.md) · <!-- DOWNLOAD:beautiful-article:start -->[Download v0.1.1 .zip](https://github.com/ConardLi/garden-skills/releases/download/beautiful-article-v0.1.1/beautiful-article-0.1.1.zip)<!-- DOWNLOAD:beautiful-article:end -->
 
 ---
 
@@ -341,7 +341,7 @@
 - 検索を最大 5 ラウンドに制限し、探索を制御された範囲に保つ
 - `grep`、`pdftotext`、`pdfplumber`、`pandas` のワークフローと、出典を意識した回答フォーマットを含む
 
-リンク: [README](./skills/kb-retriever/README.md) · [SKILL.md](./skills/kb-retriever/SKILL.md) · <!-- DOWNLOAD:kb-retriever:start -->[Download v1.0.1 .zip](https://github.com/ConardLi/garden-skills/releases/download/kb-retriever-v1.0.1/kb-retriever-1.0.1.zip)<!-- DOWNLOAD:kb-retriever:end -->
+リンク: [README](./skills/kb-retriever/README.md) · [SKILL.md](./skills/kb-retriever/SKILL.md) · <!-- DOWNLOAD:kb-retriever:start -->[Download v1.0.2 .zip](https://github.com/ConardLi/garden-skills/releases/download/kb-retriever-v1.0.2/kb-retriever-1.0.2.zip)<!-- DOWNLOAD:kb-retriever:end -->
 
 ---
 
@@ -396,7 +396,7 @@
 </tr>
 </table>
 
-リンク: [README](./skills/figure-studio/README.md) · [SKILL.md](./skills/figure-studio/SKILL.md) · <!-- DOWNLOAD:figure-studio:start -->_（まだリリースされていません）_<!-- DOWNLOAD:figure-studio:end -->
+リンク: [README](./skills/figure-studio/README.md) · [SKILL.md](./skills/figure-studio/SKILL.md) · <!-- DOWNLOAD:figure-studio:start -->[Download v0.1.0 .zip](https://github.com/ConardLi/garden-skills/releases/download/figure-studio-v0.1.0/figure-studio-0.1.0.zip)<!-- DOWNLOAD:figure-studio:end -->
 
 ---
 
