@@ -1,0 +1,15 @@
+{
+  "name": "floo-deploy",
+  "version": "1.0.0",
+  "category": "Development / Deployment",
+  "description": "Deploy and run production web apps on Floo through its remote MCP server: hosting, managed Postgres, auth, scheduled jobs, file storage, secrets, and logs, with deploy verification and production-change guardrails.",
+  "homepage": "https://github.com/ConardLi/garden-skills/tree/main/skills/floo-deploy",
+  "compat": [
+    "claude-code",
+    "claude-ai",
+    "cursor",
+    "codex-cli",
+    "gemini-cli",
+    "opencode"
+  ]
+}
