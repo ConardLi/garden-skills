@@ -1,0 +1,15 @@
+{
+  "name": "sound-studio",
+  "version": "0.1.0",
+  "category": "Audio / Sound Design",
+  "description": "Make, source, mix and deliver sound files, with every claim measured because the agent cannot listen. Synthesizes sound effects, UI and game sound packs, stingers, risers, impacts, ambience loops and short music cues offline from 29 built-in recipes and 12 built-in instruments, with optional Surge XT presets and SFZ sample libraries. Finds free clips on Pixabay, Freesound, Mixkit and Kenney with popularity signals, measures every download and keeps a licence ledger with ready-made credits. Mixes from a JSON description with ffmpeg (EQ, compression, sidechain ducking, automation, alignment, masking report) and masters to delivery presets for podcast, streaming, broadcast, audiobook, game and UI. Each deliverable is re-measured after encoding and ships with a receipt and a loudness-matched audition page. Three dependency tiers; the base tier needs only Python and ffmpeg, and no API key.",
+  "homepage": "https://github.com/ConardLi/garden-skills/tree/main/skills/sound-studio",
+  "compat": [
+    "claude-code",
+    "claude-ai",
+    "cursor",
+    "codex-cli",
+    "gemini-cli",
+    "opencode"
+  ]
+}

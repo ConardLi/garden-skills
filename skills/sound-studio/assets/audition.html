@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audition</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --card: #ffffff; --ink: #1c1b19; --muted: #6f6b63; --line: #e2dfd7;
+    --accent: #c2255c; --accent-ink: #ffffff; --ok: #2b8a3e; --warn: #b35c00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #171614; --card: #201f1c; --ink: #efede8; --muted: #a09b91; --line: #34322d;
+            --accent: #f06595; --accent-ink: #1c1b19; --ok: #69db7c; --warn: #ffa94d; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans", "Microsoft YaHei", sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 24px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .lede { color: var(--muted); margin: 0 0 20px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 16px; }
+  button { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line);
+           border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  button:hover { border-color: var(--muted); }
+  button:focus-visible, .item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .hint { color: var(--muted); font-size: 13px; margin-left: auto; }
+  .item { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+          margin: 0 0 10px; display: grid; grid-template-columns: 44px 1fr; gap: 4px 14px; align-items: center; }
+  .item.current { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .play { width: 44px; height: 44px; border-radius: 50%; padding: 0; font-size: 16px; grid-row: span 2; }
+  .item.current .play { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .name { font-weight: 600; overflow-wrap: anywhere; }
+  .name small { font-weight: 400; color: var(--muted); margin-left: 8px; }
+  .meta { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .note { grid-column: 2; font-size: 13px; }
+  .tone { grid-column: 2; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .track { grid-column: 1 / -1; height: 6px; background: var(--line); border-radius: 3px; margin-top: 8px; cursor: pointer; }
+  .fill { height: 100%; width: 0; background: var(--accent); border-radius: 3px; }
+  .picked { color: var(--ok); font-weight: 600; margin-left: 8px; }
+  footer { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  footer strong { color: var(--warn); font-weight: 600; }
+  kbd { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Audition</h1>
+  <p class="lede" id="lede"></p>
+  <div class="bar">
+    <button id="blind" aria-pressed="false"></button>
+    <button id="loop" aria-pressed="false"></button>
+    <button id="reveal" hidden></button>
+    <span class="hint" id="keys"></span>
+  </div>
+  <div id="list"></div>
+  <footer>
+    <p><strong id="nv-label"></strong> <span id="nv"></span></p>
+    <p id="tool"></p>
+  </footer>
+</main>
+<script>
+(function () {
+  "use strict";
+  var DATA = /*__DATA__*/null;
+  var demo = !DATA;
+  if (demo) { DATA = { title: "Audition", lang: "en", items: [], not_verified: "" }; }
+  var zh = String(DATA.lang || "").toLowerCase().indexOf("zh") === 0;
+  var T = zh ? {
+    matched: "已按响度对齐到同一水平（只衰减、不提升），切换时保持播放位置：听到的差别来自声音本身，而不是谁更响。",
+    plain: "原始电平，未做响度对齐。",
+    blind: "盲听", loop: "循环", reveal: "揭晓", keys: "数字键切换 · 空格 播放/暂停 · P 选定",
+    nv: "未经验证：", pick: "已选", play: "播放", pause: "暂停", tone: "音色差（对比第一项）", empty: "没有可试听的文件。",
+    item: "选项"
+  } : {
+    matched: "Matched to the same loudness (attenuation only, never boosted). Switching keeps the playback position, so what you hear is the sound, not which one is louder.",
+    plain: "Original levels, not loudness-matched.",
+    blind: "Blind", loop: "Loop", reveal: "Reveal", keys: "number keys switch · space play/pause · P pick",
+    nv: "Not verified:", pick: "picked", play: "Play", pause: "Pause", tone: "tone vs first", empty: "Nothing to audition.",
+    item: "Option"
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  document.documentElement.lang = zh ? "zh-CN" : "en";
+  document.title = DATA.title || "Audition";
+  $("title").textContent = DATA.title || "Audition";
+  $("lede").textContent = DATA.items.length ? (DATA.matched_on ? T.matched : T.plain) : T.empty;
+  $("blind").textContent = T.blind; $("loop").textContent = T.loop; $("reveal").textContent = T.reveal;
+  $("keys").textContent = T.keys; $("nv-label").textContent = T.nv; $("nv").textContent = DATA.not_verified || "";
+  $("tool").textContent = DATA.tool || "";
+
+  var items = DATA.items.map(function (it, i) { return { data: it, index: i, audio: null, el: null }; });
+  var order = items.slice();
+  var current = -1, blind = false, picked = -1, synced = !!DATA.matched_on;
+
+  function num(v, digits, unit) { return (v === null || v === undefined) ? null : Number(v).toFixed(digits) + unit; }
+  function meta(m) {
+    if (!m) { return ""; }
+    return [num(m.duration, 2, " s"), num(m.lufs, 1, " LUFS"), num(m.true_peak_db, 1, " dBTP"),
+            m.sample_rate ? m.sample_rate + " Hz" : null, m.channels ? m.channels + " ch" : null]
+      .filter(Boolean).join("  ·  ");
+  }
+  function make(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) { e.className = cls; }
+    if (text !== undefined && text !== null) { e.textContent = text; }
+    return e;
+  }
+
+  function render() {
+    var list = $("list");
+    list.textContent = "";
+    order.forEach(function (it, pos) {
+      var d = it.data;
+      var row = make("div", "item" + (pos === current ? " current" : ""));
+      var btn = make("button", "play", it.audio && !it.audio.paused ? "❚❚" : "▶");
+      btn.setAttribute("aria-label", (it.audio && !it.audio.paused ? T.pause : T.play) + " " + (pos + 1));
+      btn.addEventListener("click", function () { toggle(pos); });
+      row.appendChild(btn);
+      var name = make("div", "name", blind ? T.item + " " + (pos + 1) : d.label);
+      if (!blind && d.file && d.file !== d.label) { name.appendChild(make("small", null, d.file)); }
+      if (picked === it.index) { name.appendChild(make("span", "picked", "✓ " + T.pick)); }
+      row.appendChild(name);
+      var m = meta(d.measure);
+      if (!blind && d.match_gain_db) { m += "  ·  " + (d.match_gain_db > 0 ? "+" : "") + d.match_gain_db.toFixed(1) + " dB"; }
+      row.appendChild(make("div", "meta", blind ? num(d.measure && d.measure.duration, 2, " s") : m));
+      if (!blind && d.note) { row.appendChild(make("div", "note", d.note)); }
+      if (!blind && d.tone_vs_first) {
+        var parts = Object.keys(d.tone_vs_first).filter(function (k) { return Math.abs(d.tone_vs_first[k]) >= 1; })
+          .map(function (k) { return k + " " + (d.tone_vs_first[k] > 0 ? "+" : "") + d.tone_vs_first[k].toFixed(1) + " dB"; });
+        if (parts.length) { row.appendChild(make("div", "tone", T.tone + ": " + parts.join(", "))); }
+      }
+      var track = make("div", "track"), fill = make("div", "fill");
+      track.appendChild(fill);
+      track.addEventListener("click", function (ev) {
+        var a = ensure(it), r = track.getBoundingClientRect();
+        if (a.duration) { a.currentTime = (ev.clientX - r.left) / r.width * a.duration; }
+        if (pos !== current) { toggle(pos); }
+      });
+      row.appendChild(track);
+      it.el = row; it.fill = fill;
+      list.appendChild(row);
+    });
+    $("blind").setAttribute("aria-pressed", String(blind));
+    $("reveal").hidden = !blind;
+  }
+
+  function ensure(it) {
+    if (!it.audio) {
+      it.audio = new Audio(it.data.file);
+      it.audio.preload = "auto";
+      it.audio.loop = $("loop").getAttribute("aria-pressed") === "true";
+      it.audio.addEventListener("timeupdate", function () {
+        if (it.fill && it.audio.duration) { it.fill.style.width = (it.audio.currentTime / it.audio.duration * 100) + "%"; }
+      });
+      it.audio.addEventListener("ended", render);
+    }
+    return it.audio;
+  }
+
+  function toggle(pos) {
+    var next = order[pos];
+    if (!next) { return; }
+    var a = ensure(next);
+    if (pos === current) {
+      if (a.paused) { a.play(); } else { a.pause(); }
+    } else {
+      var prev = current >= 0 ? order[current] : null, at = 0;
+      if (prev && prev.audio) {
+        // same position in the other take: only meaningful when the takes are the same material
+        if (synced && !prev.audio.paused) { at = prev.audio.currentTime; }
+        prev.audio.pause();
+      }
+      current = pos;
+      try { a.currentTime = (a.duration && at < a.duration) ? at : 0; } catch (e) { /* not seekable yet */ }
+      a.play();
+    }
+    window.setTimeout(render, 0);
+  }
+
+  $("blind").addEventListener("click", function () {
+    blind = !blind;
+    var playing = current >= 0 ? order[current] : null;
+    if (playing && playing.audio) { playing.audio.pause(); }
+    current = -1;
+    order = items.slice();
+    if (blind) {
+      for (var i = order.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1)), t = order[i]; order[i] = order[j]; order[j] = t;
+      }
+    }
+    render();
+  });
+  $("reveal").addEventListener("click", function () { blind = false; order = items.slice(); current = -1; render(); });
+  $("loop").addEventListener("click", function () {
+    var on = this.getAttribute("aria-pressed") !== "true";
+    this.setAttribute("aria-pressed", String(on));
+    items.forEach(function (it) { if (it.audio) { it.audio.loop = on; } });
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.metaKey || ev.ctrlKey || ev.altKey) { return; }
+    if (ev.key >= "1" && ev.key <= "9") { toggle(Number(ev.key) - 1); ev.preventDefault(); }
+    else if (ev.key === " ") { if (current >= 0) { toggle(current); } else { toggle(0); } ev.preventDefault(); }
+    else if (ev.key === "p" || ev.key === "P") { if (current >= 0) { picked = order[current].index; render(); } }
+  });
+  render();
+}());
+</script>
+</body>
+</html>

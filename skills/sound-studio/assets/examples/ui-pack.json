@@ -1,0 +1,15 @@
+{
+  "title": "App UI sounds",
+  "preset": "ui",
+  "items": [
+    {"name": "tap", "recipe": "click", "about": "primary button"},
+    {"name": "tick", "recipe": "tick", "about": "slider and counter steps"},
+    {"name": "pop", "recipe": "pop", "about": "an element appears"},
+    {"name": "swipe", "recipe": "swipe", "about": "card slides away"},
+    {"name": "toggle_on", "recipe": "toggle", "params": {"on": true}, "about": "switch on"},
+    {"name": "toggle_off", "recipe": "toggle", "params": {"on": false}, "about": "switch off"},
+    {"name": "notify", "recipe": "notification", "params": {"kind": "soft"}, "about": "incoming message"},
+    {"name": "success", "recipe": "success", "about": "task completed"},
+    {"name": "error", "recipe": "error", "about": "action rejected"}
+  ]
+}

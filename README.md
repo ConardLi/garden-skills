@@ -49,14 +49,18 @@
 <br/><a href="#figure-studio"><strong>figure-studio</strong></a>
 <br/><sub>Diagrams as code, three deliverables</sub>
 </td>
-<td width="50%" valign="top"></td>
+<td width="50%" valign="top">
+<a href="#sound-studio"><img src="./dist/imgs/covers/sound-studio.webp" alt="Sound Studio Skill" width="100%"></a>
+<br/><a href="#sound-studio"><strong>sound-studio</strong></a>
+<br/><sub>Make, find, mix and deliver sound</sub>
+</td>
 </tr>
 </table>
 
 [![License: MIT](https://img.shields.io/github/license/ConardLi/garden-skills?style=flat-square&color=blue)](./LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/ConardLi/garden-skills?style=flat-square)](https://github.com/ConardLi/garden-skills/stargazers)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](#contributing)
-[![Skills count](https://img.shields.io/badge/skills-7-orange?style=flat-square)](#skills-gallery)
+[![Skills count](https://img.shields.io/badge/skills-8-orange?style=flat-square)](#skills-gallery)
 [![Spec](https://img.shields.io/badge/spec-SKILL.md-black?style=flat-square)](https://agentskills.io)
 
 [English](./README.md) · [中文文档](./README.zh-CN.md) · [日本語](./README.ja-JP.md)
@@ -404,6 +408,31 @@ Links: [README](./skills/figure-studio/README.md) · [SKILL.md](./skills/figure-
 
 ---
 
+### [`sound-studio`](./skills/sound-studio)
+
+![Sound Studio Skill](./dist/imgs/covers/sound-studio.webp)
+
+**Category:** Audio / Sound Design
+
+**Best for:** UI and notification sounds, game sound packs, whooshes, risers and impacts for transitions, intro stingers, seamless ambience loops and short music beds; finding free sound effects with a clear licence; mixing voice over music; bringing a file to a podcast, streaming, broadcast or audiobook spec and proving it.
+
+`sound-studio` covers the four jobs behind a sound file: make it, find it, mix it, deliver it. An agent cannot listen, so each step is replaced by evidence it can read: loudness over time, band levels, a spectrogram, the dip and lift around a hit, the pitches an instrument really plays, and the numbers listeners left on a clip. Every deliverable is measured again after encoding and ships with a receipt and an audition page, because meters prove a file meets a spec, not that it sounds good.
+
+Highlights:
+
+- **Offline synthesis**: 29 recipes and 12 built-in instruments for one-shots, packs, loops and short cues; Surge XT presets and SFZ sample libraries are optional and use the same commands
+- **A pack from one file**: `pack.json` lists the sounds; each is synthesized, mastered to one preset, verified and put on an audition page
+- **Four free sources, one licence ledger**: Pixabay, Freesound, Mixkit and Kenney; results carry downloads, ratings and likes; every download is measured and written to `licenses.json` and `CREDITS.md`
+- **Mixing as a JSON description**: gain, pan, EQ, compression, sidechain ducking and automation rendered by ffmpeg, with alignment of two recordings and a per-band masking report
+- **Eleven delivery presets**: podcast, streaming, EBU R 128, ATSC A/85, ACX audiobook, game, UI, loop and more; `verify` exits non-zero on a failing file
+- **Loudness-matched comparison**: `compare` levels the versions before anyone judges them and writes an offline A/B page with blind mode
+- **Three dependency tiers**: Python and ffmpeg for everything but synthesis, numpy for synthesis, plugins only if you want them; no API key
+
+Links: [README](./skills/sound-studio/README.md) · [SKILL.md](./skills/sound-studio/SKILL.md) · <!-- DOWNLOAD:sound-studio:start -->_(no release yet — coming soon)_<!-- DOWNLOAD:sound-studio:end -->
+
+---
+
+
 
 ## Install
 
@@ -481,6 +510,7 @@ more skills together:
 /plugin install motion-showreel-skills@garden-skills
 /plugin install beautiful-article-skills@garden-skills
 /plugin install figure-studio-skills@garden-skills
+/plugin install sound-studio-skills@garden-skills
 ```
 
 Plugin packs are declared in [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json):
@@ -494,6 +524,7 @@ Plugin packs are declared in [`.claude-plugin/marketplace.json`](./.claude-plugi
 | `motion-showreel-skills` | `motion-showreel` |
 | `beautiful-article-skills` | `beautiful-article` |
 | `figure-studio-skills` | `figure-studio` |
+| `sound-studio-skills` | `sound-studio` |
 
 ### Option C · Pinned `.zip` from Releases
 

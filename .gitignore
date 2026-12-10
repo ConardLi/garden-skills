@@ -24,6 +24,10 @@ dist/web/dist-ssr/
 # Release artifacts (built by scripts/release/pack-skill.mjs in CI)
 dist/release/
 
+# Python bytecode (never packed into a skill zip)
+__pycache__/
+*.pyc
+
 # Skill runtime artifacts
 garden-gpt-image-2/
 

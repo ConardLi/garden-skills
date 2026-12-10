@@ -1,0 +1,10 @@
+# sound-studio needs no Python packages for its base tier: inspect, align, mix, master, verify,
+# compare, search and get run on the Python 3.9+ standard library plus ffmpeg.
+#
+# Tier 1: synthesis (recipes, make, note, pack), the built-in SFZ sampler, check and probe.
+numpy>=1.22
+
+# Tier 2 (optional): Surge XT presets and the sfizz SFZ player. Needs Python 3.10 or newer and the
+# VST3 plugins themselves (see references/setup.md). Install it only when a task calls for it:
+#   python3 -m pip install "pedalboard==0.9.26"
+# The preset adapter is verified against pedalboard 0.9.26, Surge XT 1.3.4 and sfizz 1.2.3.

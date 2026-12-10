@@ -49,14 +49,18 @@
 <br/><a href="#figure-studio"><strong>figure-studio</strong></a>
 <br/><sub>図をコードで描き、三つの形で納品</sub>
 </td>
-<td width="50%" valign="top"></td>
+<td width="50%" valign="top">
+<a href="#sound-studio"><img src="./dist/imgs/covers/sound-studio.webp" alt="Sound Studio Skill" width="100%"></a>
+<br/><a href="#sound-studio"><strong>sound-studio</strong></a>
+<br/><sub>音を作る・探す・ミックス・納品、すべて計測つき</sub>
+</td>
 </tr>
 </table>
 
 [![License: MIT](https://img.shields.io/github/license/ConardLi/garden-skills?style=flat-square&color=blue)](./LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/ConardLi/garden-skills?style=flat-square)](https://github.com/ConardLi/garden-skills/stargazers)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](#コントリビュート)
-[![Skills count](https://img.shields.io/badge/skills-7-orange?style=flat-square)](#skills-gallery)
+[![Skills count](https://img.shields.io/badge/skills-8-orange?style=flat-square)](#skills-gallery)
 [![Spec](https://img.shields.io/badge/spec-SKILL.md-black?style=flat-square)](https://agentskills.io)
 
 [English](./README.md) · [中文文档](./README.zh-CN.md) · [日本語](./README.ja-JP.md)
@@ -400,6 +404,31 @@
 
 ---
 
+### [`sound-studio`](./skills/sound-studio)
+
+![Sound Studio Skill](./dist/imgs/covers/sound-studio.webp)
+
+**カテゴリ:** オーディオ / サウンドデザイン
+
+**適した用途:** UI の操作音と通知音、ゲームの効果音パック、トランジション用の whoosh・riser・impact、イントロのスティンガー、継ぎ目のない環境音ループと短い BGM。ライセンスが明確な無料効果音の検索、声と音楽のミックス、ポッドキャスト・配信・放送・オーディオブックの規格に合わせた仕上げと検収。
+
+`sound-studio` は音声ファイルにまつわる四つの仕事を扱います。作る、探す、ミックスする、納品する。Agent は音を聴けないので、各工程を読める証拠に置き換えます。時間ごとのラウドネス、帯域ごとのレベル、スペクトログラム、ヒット前後の落ち込みと持ち上がり、楽器が実際に鳴らす音高、そして聴いた人が残した数字です。成果物はエンコード後にもう一度計測し、レシートと試聴ページを添えます。計測が示せるのは規格を満たすことであり、良い音かどうかではないからです。
+
+ハイライト:
+
+- **オフライン合成**: 29 のレシピと 12 の内蔵楽器で、単発の効果音、パック、ループ、短い BGM を作成。Surge XT プリセットと SFZ サンプルライブラリは任意で、同じコマンドで使えます
+- **一つのファイルからパックを作る**: `pack.json` に音を並べると、それぞれを合成し、同じプリセットでマスタリングして検収し、試聴ページに載せます
+- **四つの無料ソースと一つのライセンス台帳**: Pixabay、Freesound、Mixkit、Kenney。検索結果にはダウンロード数、評価、いいねが付き、ダウンロードごとに計測して `licenses.json` と `CREDITS.md` に記録します
+- **JSON で書くミックス**: ゲイン、パン、EQ、コンプレッション、サイドチェインダッキング、オートメーションを ffmpeg でレンダリング。二つの録音の位置合わせと帯域別のマスキングレポート付き
+- **11 の納品プリセット**: ポッドキャスト、配信、EBU R 128、ATSC A/85、ACX オーディオブック、ゲーム、UI、ループなど。規格を外れたファイルでは `verify` が非ゼロで終了します
+- **ラウドネスを揃えてから比較**: `compare` が各バージョンを同じラウドネスに揃え、オフラインで開けるブラインド対応の A/B 試聴ページを書き出します
+- **三段階の依存**: 合成以外は Python と ffmpeg だけ、合成には numpy、プラグインは必要なときだけ。API キーは不要です
+
+リンク: [README](./skills/sound-studio/README.md) · [SKILL.md](./skills/sound-studio/SKILL.md) · <!-- DOWNLOAD:sound-studio:start -->_（まだリリースされていません）_<!-- DOWNLOAD:sound-studio:end -->
+
+---
+
+
 
 ## インストール
 
@@ -474,6 +503,7 @@ npx skills remove kb-retriever  # アンインストール
 /plugin install motion-showreel-skills@garden-skills
 /plugin install beautiful-article-skills@garden-skills
 /plugin install figure-studio-skills@garden-skills
+/plugin install sound-studio-skills@garden-skills
 ```
 
 プラグインパックは [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json) で宣言されています:
@@ -487,6 +517,7 @@ npx skills remove kb-retriever  # アンインストール
 | `motion-showreel-skills` | `motion-showreel` |
 | `beautiful-article-skills` | `beautiful-article` |
 | `figure-studio-skills` | `figure-studio` |
+| `sound-studio-skills` | `sound-studio` |
 
 ### 方法 C · Releases のバージョン固定 `.zip`
 
