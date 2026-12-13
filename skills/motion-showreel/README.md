@@ -149,6 +149,7 @@ You can also use: [Whiteboard Explainer](./references/styles/whiteboard-explaine
 |---|---|---|
 | 1 · built-in synth (default) | `score.mjs`, zero-dependency and fully deterministic. Drums and hand percussion, bass, pads, plucks, mallets (marimba / glockenspiel / kalimba / steel pan), organ, formant choir, FM bells, ambience beds (tape, vinyl, wind, rain), swing / step rhythms, sidechain, bitcrush and tape wow | Electronic, UI, retro, abstract, handmade, lo-fi |
 | 2 · Tone.js | `score.tone.js`, rendered offline in headless Chromium. Sampled instruments (Salamander grand piano, CC BY), convolution reverb, chorus / phaser / distortion | Cinematic, premium product, anything that needs a real instrument and space |
+| sound-studio (optional) | With `sound-studio` installed, it makes or finds the sound files for the `timeline.js` cues (real foley, CC0 sampled instruments, Surge XT presets, licensed clips), and `score.mjs` places them with `S.load()` | Tactile handmade and product films; strings, brass, woodwinds and other real instruments |
 | Your track | `audio.mjs beats` detects BPM, beats, downbeats and drops (librosa when available); SFX are layered on top | Existing music |
 
 The two tiers can be layered (Tone.js music underneath, synthesized SFX on top, mastered once). Every mix is mastered to −14 LUFS / −1 dBTP. The agent can't hear, so `audio.mjs check` reports loudness, band balance and silences, measures the "breath" before each declared drop, and draws a waveform and spectrum for the agent to look at.

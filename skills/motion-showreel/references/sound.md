@@ -6,7 +6,7 @@
 
 这份文件里的配方、曲线和词汇表是**起点和词汇，不是规定**。所选风格和对标优先，你也可以完全不用这里的写法。
 
-目录：1 选哪一档 · 2 先定声音方向 · 3 第 1 档：内置合成（session API） · 4 第 2 档：Tone.js · 5 结构与戏剧曲线 · 6 词汇：律动、和声、配器、空间 · 7 音效对照表 · 8 时间规则 · 9 混音 · 10 检查（你听不到） · 11 用户给的曲子 · 12 声音的默认味
+目录：1 选哪一档 · 2 先定声音方向 · 3 第 1 档：内置合成（session API） · 4 第 2 档：Tone.js · 5 结构与戏剧曲线 · 6 词汇：律动、和声、配器、空间 · 7 音效对照表 · 8 时间规则 · 9 混音 · 10 检查（你听不到） · 11 用户给的曲子 · 12 声音的默认味 · 13 借 sound-studio 做素材
 
 ---
 
@@ -16,6 +16,7 @@
 |---|---|---|---|---|
 | 第 1 档 · 内置合成（默认） | `score.mjs` | Node 里的合成器，零依赖、完全确定 | 电子鼓、手鼓、合成贝斯、铺底、拨弦、马林巴 / 钢片 / 卡林巴、风琴、人声铺底、FM 钟声、芯片音乐、环境底噪、lo-fi 处理、UI 音效、侧链 | 真实钢琴、弦乐、真鼓不像 |
 | 第 2 档 · Tone.js | `score.tone.js` | 在无头浏览器里用 Tone.js 离线渲染（OfflineAudioContext） | 采样乐器、卷积混响、合唱 / 相位 / 失真等效果、更丰富的合成器 | 需要先下载采样；噪声类音色每次渲染略有不同 |
+| 借 sound-studio（可选） | `audio/sfx/`、`audio/stems/` 里的文件 | `S.load()` | 真实拟音和材质声、CC0 采样乐器（弦乐、铜管、木管、竖琴、各地打击乐）、Surge XT 音色、带授权记录的现成音效 | 要另装 sound-studio；时间点要按 `timeline.js` 交代给它 |
 | 外部曲子 | 用户的音频文件 | `S.load()` | 真实制作的音乐（用户自己的、授权的、AI 音乐服务生成的） | 授权要用户负责；只能卡它的拍 |
 | 无声 | — | — | 循环动图、要放进别的片子里的素材 | — |
 
@@ -23,7 +24,7 @@
 
 `build.sh` 只构建 `AUDIO=` 指定的那份 score（synth / tone / layer / none），另一份文件存在时会提示它被忽略，不会悄悄换成别的配乐。新增 `AUDIO=file AUDIO_FILE=audio/final.wav` 使用独立轨混好的最终音频，不重复合成；文件时长必须与 `timeline.js` 匹配，冲突先确认，不能自动截断口播。
 
-**怎么选**：看所选风格文件里的「声音调色板」。电子、界面、复古、抽象、大多数手作和玩具风格用第 1 档就够了；需要真实钢琴、弦乐和大空间的电影感、高端产品，用第 2 档或两档叠用。
+**怎么选**：看所选风格文件里的「声音调色板」。电子、界面、复古、抽象、大多数手作和玩具风格用第 1 档就够了；需要真实钢琴、弦乐和大空间的电影感、高端产品，用第 2 档或两档叠用。需要真实材质声、或钢琴以外的真实乐器，而这台机器装了 sound-studio 时，借它做素材（第 13 节），也可以和第 1、2 档叠用。
 
 ## 2. 先定声音方向
 
@@ -304,3 +305,37 @@ node <skill>/scripts/audio.mjs check <slug>/audio/music.wav --out <slug>/qa/musi
 | 没有动机 | 听完记不住 | 一个 2–4 音的动机，贯穿全片变奏（换配器、换节奏、倒影） |
 
 **例外**：风格或对标本身就是这样（synthwave 就是四踩 + 门控军鼓 + 锯齿铺底，预告片就是 riser + braam），或者用户明确要求。这时它是风格的签名，不是默认味。
+
+## 13. 借 sound-studio 做素材
+
+第 1 档和 Tone.js 做不像的声音，可以借 `sound-studio` 来做。它是一个独立的 Skill，要另外安装，常见位置是 `<skill>/../sound-studio/`；用之前先跑 `python3 <sound-studio>/scripts/sound.py doctor`，看这台机器能用到哪一档。它只出声音文件，落点、口播避让、母带和出片仍在这里完成。
+
+| 需要 | 在 sound-studio 里 | 回到这里 |
+|---|---|---|
+| 真实拟音、材质声（翻纸、剪刀、木头、玻璃、键盘、倒水） | `search` 后 `get <slug>/audio/sfx/ <key> --prep`：下载、测量，写 `licenses.json` 和 `CREDITS.md` | 按 `CUES` 的时间点放 |
+| 真实乐器的配乐或铺底（弦乐、铜管、木管、竖琴、各地打击乐） | `libs fetch` 取 VSCO 2 CE 或 VCSL 的乐器（都是 CC0），按 `BPM`、`DUR` 和 `SHOTS` 用 `note` 或 `sound_kit` 编排，写到 `<slug>/audio/stems/` | 每条 stem 一条 bus，从 0 秒放 |
+| 更多合成音色 | Surge XT 预设（sound-studio 第 2 档依赖） | 同上 |
+| 一套统一的转场音（whoosh、riser、impact） | `make` 或 `pack`，长度按转场时长 | 按切点放 |
+
+```js
+// score.mjs：sound-studio 出的文件和合成的声音共用同一张时间表
+import { DUR, CUES } from './timeline.js';
+export { DUR };
+
+export default function score(S) {
+  S.bus('bed', { gain: 1 }).add(S.load('audio/stems/bed.wav'), 0);
+  const foley = S.bus('foley', { gain: 0.8, reverb: 0.1 });
+  const files = {};
+  for (const c of CUES) {
+    files[c.sfx] ??= S.load(`audio/sfx/${c.sfx}.wav`);
+    foley.add(files[c.sfx], c.t);
+  }
+}
+```
+
+- **时间以 `timeline.js` 为准。** 把 `DUR`、`BPM`、`CUES`、`DROPS` 告诉 sound-studio，让它按这些出文件；它不改项目里的 `timeline.js` 和 `score.mjs`。
+- **素材只控峰值，不做母带。** 让它用 `make` 默认的 −1 dBTP，`sound_kit` 渲染时不调 `master(lufs=…)`。成片响度由 `audio.mjs build` 统一处理，两边都做母带会压两次。
+- **可以和合成声音叠用。** 真实乐器的铺底加第 1 档的鼓和 UI 音效，或者合成配乐加真实拟音，都按上面的方式进不同的 bus。
+- **有口播时**仍用 `narration.mjs mix` 做避让；sound-studio 自己的 `mix` 不用于成片。
+- **授权跟着项目走。** `CREDITS.md` 里要求署名的写进交付说明或片尾；`licenses.json` 里标了不可商用的，商业片不用。
+- `S.load` 的路径相对于运行 build 时的当前目录，在项目目录里运行。换了素材照常跑 `audio.mjs check`。没装 sound-studio 就留在第 1、2 档，不要临时从网上找来源和授权不明的音效。

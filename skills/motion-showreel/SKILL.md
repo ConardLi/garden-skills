@@ -113,7 +113,7 @@ Reel Read:
   hook: [前 1 秒发生什么]
   signature: [记忆点：第几秒、什么手法]
   palette / type / motion / camera / texture: [按所选风格写出具体值]
-  sound: [无声 / 合成（声音对标、律动、和声、配器、曲线，见 sound.md 第 2 节）/ 用户曲子（BPM、drop）]
+  sound: [无声 / 合成（声音对标、律动、和声、配器、曲线，见 sound.md 第 2 节）/ 借 sound-studio 做素材（真实拟音、采样乐器；需另装）/ 用户曲子（BPM、drop）]
   audio-sources: [BGM 与音效各自为 AI / 用户 / 关闭]
   narration: [无 / 用户原稿 TTS / 用户录音；有口播时句段时间轴路径、人声优先]
   forbidden: [这支片子的禁止清单]
@@ -173,9 +173,11 @@ Reel Read:
 |---|---|---|
 | 第 1 档 · 内置合成 | `score.mjs`，Node 里的合成器（鼓、手鼓、贝斯、铺底、拨弦、马林巴 / 钢片 / 卡林巴、风琴、人声铺底、FM、环境底噪、音效、侧链、混响、lo-fi 处理），零依赖 | 电子、UI、芯片音乐、氛围、lo-fi、手作与玩具、大多数动效片 |
 | 第 2 档 · Tone.js | `score.tone.js`，在无头浏览器里用 Tone.js 离线渲染：采样乐器（`audio.mjs samples salamander` 下载 CC BY 钢琴）、卷积混响、更丰富的合成器和效果 | 需要真实乐器、空间感、电影感的风格 |
+| 借 sound-studio（可选） | 另装的 `sound-studio` Skill 按 `timeline.js` 做或找声音文件，放进 `audio/`，再在 `score.mjs` 里用 `S.load()` 摆上时间线 | 真实材质声（纸、木头、玻璃、倒水）、钢琴以外的真实乐器（弦乐、铜管、木管、竖琴、各地打击乐）、带授权记录的现成音效 |
 | 外部曲子 | 用户提供的音乐（自己的、授权的、AI 音乐服务生成的） | 用户已有配乐 |
 
 - 构建：`audio.mjs build <slug>/score.mjs` 或 `score.tone.js`，都会输出 −14 LUFS 的 `audio/music.wav`。
+- 借 sound-studio：装了它、且 brief 确认用它时才用（常见位置 `<skill>/../sound-studio/`）。它只出素材文件和落点表，不做母带；摆放、口播避让、母带和 `audio.mjs check` 仍在这里。没装就用第 1、2 档。见 sound.md 第 13 节。
 - 用户曲子：无口播时先跑 `audio.mjs beats`（有 librosa 时自动使用）对齐 timeline，再在 score 里 `S.load()` 叠音效。有口播时只把音乐节拍作为参考，调整音乐和音效配合语音，不移动已确认的口播时间轴。
 - 无声：BGM、音效和口播均关闭时跳过；仅关闭 BGM 不代表整片无声。
 - 有口播：音乐减少主旋律、密集打击和大动态；音效只保留有信息作用的动作，避开关键词与句首。保留独立轨，通过 `narration.mjs mix` 做人声期间的避让、统一响度和峰值处理。用真实句段时间戳核对画面，听感仍需用户终审。
