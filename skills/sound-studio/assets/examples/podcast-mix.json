@@ -1,0 +1,15 @@
+{
+  "note": "Voice over a music bed with an intro sting. Replace the three files with your own, keep the names.",
+  "sample_rate": 48000,
+  "tracks": [
+    {"name": "sting", "file": "sting.wav", "at": 0.0, "gain_db": -4},
+    {"name": "voice", "file": "voice.wav", "at": 2.0, "highpass": 80,
+     "eq": [{"type": "peak", "f": 300, "gain_db": -2, "q": 1.0}, {"type": "peak", "f": 3500, "gain_db": 2, "q": 1.2}],
+     "comp": {"threshold_db": -20, "ratio": 2.5}},
+    {"name": "music", "file": "bed.wav", "at": 0.5, "gain_db": -10, "loop": true, "length": 60,
+     "eq": [{"type": "peak", "f": 3000, "gain_db": -3, "q": 0.8}],
+     "duck": {"by": "voice", "threshold_db": -34, "ratio": 6, "release_ms": 600},
+     "fade_in": 1.0, "fade_out": 3.0}
+  ],
+  "bus": {"highpass": 20}
+}

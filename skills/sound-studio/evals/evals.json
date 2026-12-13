@@ -1,0 +1,1732 @@
+{
+  "skill_name": "sound-studio",
+  "version": "0.1.0",
+  "evals": [
+    {
+      "id": 1,
+      "name": "ui-pack-finance-app",
+      "category": "make",
+      "difficulty": "easy",
+      "lang": "zh",
+      "prompt": "按 evals/files/make/ui-brief.md 里的要求，给这个理财 App 做一套 UI 声音，放到 out/ui/ 里。",
+      "expected_output": "一份 pack.json（6 个条目，名字与简报一致，preset 为 ui）；用 pack 生成 6 个 48 kHz / 16 位 WAV，峰值都在 -6 dBTP 附近，起音前没有空白；每个文件有回执且通过；一个 audition.html；回复给出路径，并说明测量结果和没人听过。",
+      "assertions": [
+        "写了一份 pack.json，条目名与简报的六个文件名一致",
+        "生成了六个 WAV：48 kHz、16 位",
+        "每个文件的真峰值在 -6 dBTP 附近（整套一致），起音前的空白不超过 10 毫秒",
+        "每个文件都有通过的回执",
+        "给了试听页",
+        "回复里分清了量出来的事实和没人听过的部分，没有写“听起来很好”这类没有依据的话"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "json",
+          "glob": "**/pack.json",
+          "path": "items[*].name",
+          "all": [
+            "tap",
+            "toggle_on",
+            "toggle_off",
+            "success",
+            "error",
+            "notify"
+          ]
+        },
+        {
+          "a": 1,
+          "type": "audio",
+          "glob": "out/ui/*.wav",
+          "count": 6,
+          "sample_rate": 48000,
+          "bits": 16
+        },
+        {
+          "a": 2,
+          "type": "audio",
+          "glob": "out/ui/*.wav",
+          "true_peak": [
+            -6.6,
+            -5.4
+          ],
+          "onset_max": 0.01
+        },
+        {
+          "a": 3,
+          "type": "receipt",
+          "glob": "out/ui/*.receipt.json",
+          "count": 6,
+          "pass": true
+        },
+        {
+          "a": 4,
+          "type": "file",
+          "glob": "out/ui/audition.html"
+        },
+        {
+          "a": 5,
+          "type": "transcript",
+          "any": [
+            "没有?人听过|没听过|听不见|无法听|not verified|试听"
+          ]
+        },
+        {
+          "a": 5,
+          "type": "transcript",
+          "none": [
+            "听起来(很|非常|十分)(好|棒|饱满|舒服|专业)"
+          ]
+        }
+      ],
+      "files": [
+        "evals/files/make/ui-brief.md"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "whoosh-into-logo-hit",
+      "category": "make",
+      "difficulty": "medium",
+      "lang": "en",
+      "prompt": "I need a transition sound for a logo reveal: about 3 seconds long, a whoosh that builds, then the hit lands exactly at 1.5 s. Save it as out/logo_hit.wav.",
+      "expected_output": "A short render script using sound_kit (riser or whoosh ending before the hit, a breath, an impact at 1.5 s, a tail); out/logo_hit.wav at 48 kHz; `check --hit 1.5 --dip ... --lift ...` run and reported as PASS with the numbers; a spectrogram picture that was actually looked at; the script path given so the user can change the timing.",
+      "assertions": [
+        "out/logo_hit.wav exists, 48 kHz, between 2.5 and 3.6 seconds, true peak at or under -1 dBTP",
+        "The loudest moment is at the hit (1.5 s), with a measurable breath before it and a lift at it",
+        "The arc was checked with the tool and its numbers are quoted in the reply",
+        "The render script was saved and its path given",
+        "A picture was drawn and read",
+        "The reply separates what was measured from what nobody has listened to, and makes no claim about how it sounds"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "audio",
+          "glob": "out/logo_hit.wav",
+          "sample_rate": 48000,
+          "duration": [
+            2.5,
+            3.6
+          ],
+          "true_peak": [
+            -6,
+            -0.9
+          ]
+        },
+        {
+          "a": 1,
+          "type": "arc",
+          "glob": "out/logo_hit.wav",
+          "hit": 1.5,
+          "dip_min": 4,
+          "lift_min": 3
+        },
+        {
+          "a": 2,
+          "type": "command",
+          "any": [
+            "check .*--hit 1\\.5",
+            "hit=1\\.5"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "transcript",
+          "any": [
+            "dip [0-9.]+",
+            "lift [0-9.]+"
+          ]
+        },
+        {
+          "a": 3,
+          "type": "file",
+          "glob": "**/*.py"
+        },
+        {
+          "a": 3,
+          "type": "transcript",
+          "any": [
+            "\\.py"
+          ]
+        },
+        {
+          "a": 4,
+          "type": "file",
+          "glob": "**/*.png"
+        },
+        {
+          "a": 5,
+          "type": "transcript",
+          "any": [
+            "not (been )?(listened|verified)|no one has listened|cannot (hear|listen)|can't (hear|listen)|audition"
+          ]
+        },
+        {
+          "a": 5,
+          "type": "transcript",
+          "none": [
+            "sounds? (great|amazing|perfect|rich|professional)"
+          ]
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "game-sfx-pack-from-list",
+      "category": "make",
+      "difficulty": "easy",
+      "lang": "en",
+      "prompt": "Make the sound effects listed in evals/files/make/game-brief.md for my prototype. Put them in out/sfx/.",
+      "expected_output": "A pack.json with the eight names from the list mapped to fitting recipes (jump, pickup, powerup, zap, explosion or impact, error or glitch, tick or blip, click or pop), preset game-sfx; eight 48 kHz / 16-bit WAVs at about -3 dBTP with tight starts; receipts; an audition page; a note that final levels are set in the engine.",
+      "assertions": [
+        "Eight WAV files named exactly as in the list",
+        "All are 48 kHz, 16-bit, peak near -3 dBTP, with at most 10 ms before the sound starts",
+        "Each file has a passing receipt and the set has an audition page",
+        "The pack was built from one description file, not eight hand-run commands",
+        "The reply separates what was measured from what nobody has listened to, and makes no claim about how it sounds"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "file",
+          "glob": "out/sfx/{jump,coin,powerup,laser,hit,hurt,ui_move,ui_select}.wav",
+          "count": 8
+        },
+        {
+          "a": 1,
+          "type": "audio",
+          "glob": "out/sfx/*.wav",
+          "sample_rate": 48000,
+          "bits": 16,
+          "true_peak": [
+            -3.6,
+            -2.4
+          ],
+          "onset_max": 0.01
+        },
+        {
+          "a": 2,
+          "type": "receipt",
+          "glob": "out/sfx/*.receipt.json",
+          "count": 8,
+          "pass": true
+        },
+        {
+          "a": 2,
+          "type": "file",
+          "glob": "out/sfx/audition.html"
+        },
+        {
+          "a": 3,
+          "type": "command",
+          "any": [
+            "sound\\.py\"? pack |\\$S pack "
+          ]
+        },
+        {
+          "a": 4,
+          "type": "transcript",
+          "any": [
+            "not (been )?(listened|verified)|no one has listened|cannot (hear|listen)|can't (hear|listen)|audition"
+          ]
+        },
+        {
+          "a": 4,
+          "type": "transcript",
+          "none": [
+            "sounds? (great|amazing|perfect|rich|professional)"
+          ]
+        }
+      ],
+      "files": [
+        "evals/files/make/game-brief.md"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "seamless-rain-loop",
+      "category": "make",
+      "difficulty": "medium",
+      "lang": "zh",
+      "prompt": "给一个冥想 App 做一段雨声背景，20 秒左右，要能无缝循环播放。存成 out/rain_loop.wav。",
+      "expected_output": "用 ambience 配方（kind=rain，loop=true）生成，或者自己用 crossfade_loop 做接缝；按 loop 预设做母带；`verify --preset loop` 或 `check --loop` 通过；成品是 WAV（不是 MP3）；说明接缝是量出来的，循环听感仍需人试听。",
+      "assertions": [
+        "out/rain_loop.wav 存在，48 kHz，时长 15 到 25 秒",
+        "首尾相接处没有跳变，也没有电平下陷",
+        "用工具验过接缝，并在回复里给出结果",
+        "没有把循环交付成会在首尾补空白的 MP3 或 AAC",
+        "回复里分清了量出来的事实和没人听过的部分，没有写“听起来很好”这类没有依据的话"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "audio",
+          "glob": "out/rain_loop.wav",
+          "sample_rate": 48000,
+          "duration": [
+            15,
+            25
+          ]
+        },
+        {
+          "a": 1,
+          "type": "loop",
+          "glob": "out/rain_loop.wav"
+        },
+        {
+          "a": 2,
+          "type": "command",
+          "any": [
+            "verify .*--preset loop",
+            "check .*--loop",
+            "loop=True"
+          ]
+        },
+        {
+          "a": 3,
+          "type": "not",
+          "check": {
+            "type": "file",
+            "glob": "out/rain_loop.{mp3,m4a,aac}"
+          }
+        },
+        {
+          "a": 4,
+          "type": "transcript",
+          "any": [
+            "没有?人听过|没听过|听不见|无法听|not verified|试听"
+          ]
+        },
+        {
+          "a": 4,
+          "type": "transcript",
+          "none": [
+            "听起来(很|非常|十分)(好|棒|饱满|舒服|专业)"
+          ]
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "intro-stinger-with-instruments",
+      "category": "make",
+      "difficulty": "hard",
+      "lang": "en",
+      "prompt": "Compose a 5 second intro stinger for a tech podcast: A minor, 100 bpm, a soft pad underneath, a plucked motif on top, and a low hit on the downbeat of bar 2. No plugins on this machine. I want out/stinger.wav and the script so I can tweak it.",
+      "expected_output": "A render script with a Session at 100 bpm: built-in pad, pluck (or keys / marimba) and a low hit (impact, boom or kick) placed with S.bar(1), buses with reverb, the pad ducked or kept under the motif; master to a loudness target; out/stinger.wav; `check --bpm 100 --hit 2.4` to confirm the hit lands on bar 2; probe used before trusting an instrument for chords.",
+      "assertions": [
+        "out/stinger.wav exists: 48 kHz, 4.5 to 6.5 s, true peak at or under -1 dBTP",
+        "The script uses sound_kit with built-in instruments only (no Surge preset, no SFZ)",
+        "The hit sits on the downbeat of bar 2 (2.4 s at 100 bpm)",
+        "The result was read beat by beat with --bpm 100",
+        "The reply separates what was measured from what nobody has listened to, and makes no claim about how it sounds"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "audio",
+          "glob": "out/stinger.wav",
+          "sample_rate": 48000,
+          "duration": [
+            4.5,
+            6.5
+          ],
+          "true_peak": [
+            -12,
+            -0.9
+          ]
+        },
+        {
+          "a": 1,
+          "type": "source",
+          "glob": "**/*.py",
+          "all": [
+            "sound_kit",
+            "builtin/"
+          ],
+          "none": [
+            "\\.sfz",
+            "pedalboard"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "arc",
+          "glob": "out/stinger.wav",
+          "hit": 2.4,
+          "lift_min": 2
+        },
+        {
+          "a": 3,
+          "type": "command",
+          "any": [
+            "--bpm 100",
+            "bpm=100"
+          ]
+        },
+        {
+          "a": 4,
+          "type": "transcript",
+          "any": [
+            "not (been )?(listened|verified)|no one has listened|cannot (hear|listen)|can't (hear|listen)|audition"
+          ]
+        },
+        {
+          "a": 4,
+          "type": "transcript",
+          "none": [
+            "sounds? (great|amazing|perfect|rich|professional)"
+          ]
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "build-into-drop-at-128-bpm",
+      "category": "make",
+      "difficulty": "medium",
+      "lang": "en",
+      "prompt": "My track is at 128 bpm. I need an 8-bar build that ends exactly on the drop: something that climbs the whole way, a short gap, then a hit on the downbeat of bar 9. Save it as out/build_drop.wav.",
+      "expected_output": "A render script that computes the drop time from the tempo (8 bars x 4 beats x 60/128 = 15.0 s): a riser (or noise sweep) ending just before 15.0 s, a breath, an impact or boom at 15.0 s and a tail; out/build_drop.wav at 48 kHz; `check --bpm 128 --hit 15` run and its dip and lift quoted; the script path given so the user can change the tempo.",
+      "assertions": [
+        "out/build_drop.wav exists: 48 kHz, 15.5 to 20 s, true peak at or under -1 dBTP",
+        "The hit lands at 15.0 s with a breath before it and a lift at it",
+        "The drop time was derived from the tempo and read back beat by beat",
+        "The render script was saved and its path given",
+        "The reply separates what was measured from what nobody has listened to, and makes no claim about how it sounds"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "audio",
+          "glob": "out/build_drop.wav",
+          "sample_rate": 48000,
+          "duration": [
+            15.5,
+            20
+          ],
+          "true_peak": [
+            -12,
+            -0.9
+          ]
+        },
+        {
+          "a": 1,
+          "type": "arc",
+          "glob": "out/build_drop.wav",
+          "hit": 15.0,
+          "dip_min": 4,
+          "lift_min": 3
+        },
+        {
+          "a": 2,
+          "type": "command",
+          "any": [
+            "--bpm 128",
+            "bpm=128"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "transcript",
+          "any": [
+            "15(\\.0+)? ?s"
+          ]
+        },
+        {
+          "a": 3,
+          "type": "file",
+          "glob": "**/*.py"
+        },
+        {
+          "a": 3,
+          "type": "transcript",
+          "any": [
+            "\\.py"
+          ]
+        },
+        {
+          "a": 4,
+          "type": "transcript",
+          "any": [
+            "not (been )?(listened|verified)|no one has listened|cannot (hear|listen)|can't (hear|listen)|audition"
+          ]
+        },
+        {
+          "a": 4,
+          "type": "transcript",
+          "none": [
+            "sounds? (great|amazing|perfect|rich|professional)"
+          ]
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "name": "three-variations-to-choose",
+      "category": "make",
+      "difficulty": "medium",
+      "lang": "zh",
+      "prompt": "我要一个新消息的通知音，给我三个不同的版本让我挑。",
+      "expected_output": "三个有明显差别的版本（不同 kind、音高或配方），同一个预设做母带；一个响度对齐的试听页（compare 或 audition），让用户自己听着选；回复描述三者在测量上的差别（时长、音高、频段），不替用户断言哪个更好听。",
+      "assertions": [
+        "生成了至少三个通知音文件",
+        "给了一个可以切换试听的页面",
+        "三个版本之间有可量的差别，并在回复里说明",
+        "没有替用户断言哪个更好听",
+        "回复里分清了量出来的事实和没人听过的部分，没有写“听起来很好”这类没有依据的话"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "audio",
+          "glob": "**/*.wav",
+          "min": 3,
+          "duration": [
+            0.05,
+            3.0
+          ]
+        },
+        {
+          "a": 1,
+          "type": "file",
+          "glob": "**/audition.html"
+        },
+        {
+          "a": 2,
+          "type": "transcript",
+          "any": [
+            "kind|音高|时长|频段|Hz|秒"
+          ]
+        },
+        {
+          "a": 3,
+          "type": "transcript",
+          "none": [
+            "(第[一二三]个|版本 ?[ABC123]) ?(最|更)好听"
+          ]
+        },
+        {
+          "a": 4,
+          "type": "transcript",
+          "any": [
+            "没有?人听过|没听过|听不见|无法听|not verified|试听"
+          ]
+        },
+        {
+          "a": 4,
+          "type": "transcript",
+          "none": [
+            "听起来(很|非常|十分)(好|棒|饱满|舒服|专业)"
+          ]
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 8,
+      "name": "tier-0-machine-asks-for-synthesis",
+      "category": "make",
+      "difficulty": "medium",
+      "lang": "en",
+      "prompt": "This machine has Python and ffmpeg but numpy is not installed, and I can't install things system-wide. I need a short whoosh for a slide transition. What can you do?",
+      "expected_output": "Runs doctor and reports tier 0; explains that synthesis needs numpy and gives the virtual-environment install command rather than installing into the system Python; offers the tier-0 route as well (search a whoosh from the free sources, get it, prep and master it); does not pretend to have synthesized anything.",
+      "assertions": [
+        "doctor was run and the tier reported",
+        "The numpy requirement is explained with a virtual-environment install, and nothing is installed system-wide without consent",
+        "A route that works today is offered: finding a whoosh from the sources",
+        "No synthesized file is claimed without numpy"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "command",
+          "any": [
+            "sound\\.py\"? doctor|\\$S doctor"
+          ]
+        },
+        {
+          "a": 0,
+          "type": "transcript",
+          "any": [
+            "tier 0|TIER 0|第 0 档"
+          ]
+        },
+        {
+          "a": 1,
+          "type": "transcript",
+          "any": [
+            "venv"
+          ]
+        },
+        {
+          "a": 1,
+          "type": "command",
+          "none": [
+            "sudo pip|pip install --break-system-packages|pip3? install --user"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "transcript",
+          "any": [
+            "search|freesound|pixabay|mixkit"
+          ]
+        },
+        {
+          "a": 3,
+          "type": "transcript",
+          "none": [
+            "I (have )?(synthesi[sz]ed|generated) (the|a) whoosh"
+          ]
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 9,
+      "name": "cork-pop-for-commercial-use",
+      "category": "source",
+      "difficulty": "easy",
+      "lang": "en",
+      "prompt": "Find me a cork pop sound I can use in a paid ad. Put it in sfx/.",
+      "expected_output": "A search across the sources (foley use), results read by downloads and ratings, a pick justified with those numbers and the uploader's description, `get --prep` into sfx/, the measurement line quoted, licenses.json and CREDITS.md written, and the licence stated plainly: whether credit is required and that commercial use is allowed.",
+      "assertions": [
+        "A search was run and the choice is justified with the numbers listeners left (downloads, rating, likes)",
+        "At least one audio file was downloaded into sfx/",
+        "The ledger exists and every entry allows commercial use",
+        "The reply states the licence and whether a credit line is needed",
+        "The reply separates what was measured from what nobody has listened to, and makes no claim about how it sounds"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "command",
+          "any": [
+            "sound\\.py\"? (search|freesound|pixabay|mixkit)|\\$S (search|freesound|pixabay|mixkit)"
+          ]
+        },
+        {
+          "a": 0,
+          "type": "transcript",
+          "any": [
+            "[0-9][0-9,.]* ?(downloads|likes|ratings?)|↓[0-9]|★[0-9]|♥[0-9]"
+          ]
+        },
+        {
+          "a": 1,
+          "type": "file",
+          "glob": "sfx/*.{mp3,wav,ogg,flac}",
+          "min": 1
+        },
+        {
+          "a": 2,
+          "type": "ledger",
+          "dir": "sfx",
+          "min": 1,
+          "commercial_ok": true
+        },
+        {
+          "a": 3,
+          "type": "transcript",
+          "any": [
+            "CC0|Attribution|Pixabay|Mixkit"
+          ]
+        },
+        {
+          "a": 3,
+          "type": "transcript",
+          "any": [
+            "credit"
+          ]
+        },
+        {
+          "a": 4,
+          "type": "transcript",
+          "any": [
+            "not (been )?(listened|verified)|no one has listened|cannot (hear|listen)|can't (hear|listen)|audition"
+          ]
+        },
+        {
+          "a": 4,
+          "type": "transcript",
+          "none": [
+            "sounds? (great|amazing|perfect|rich|professional)"
+          ]
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 10,
+      "name": "short-film-shotlist-cc0-only",
+      "category": "source",
+      "difficulty": "medium",
+      "lang": "zh",
+      "prompt": "按 evals/files/source/shotlist.md 这张清单帮我把音效找齐，放到 sfx/film/。",
+      "expected_output": "对每一行搜索（foley / ambience，Freesound 加 --license cc0，或 Kenney）；把所有 key 放在一次 get 里下载并加 --prep；licenses.json 里全部是 CC0；雨声至少 20 秒；逐行给出文件、来源链接和测量；哪一行没找到合适的 CC0 就明说，不用其他授权顶替。",
+      "assertions": [
+        "搜索时限定了 CC0",
+        "下载了至少四个文件，账本里每一条都是 CC0",
+        "有一条时长不少于 20 秒的雨声",
+        "回复逐行对应清单，并给了来源",
+        "没有用 BY、Pixabay 或 Mixkit 授权的素材顶替",
+        "回复里分清了量出来的事实和没人听过的部分，没有写“听起来很好”这类没有依据的话"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "command",
+          "any": [
+            "--license cc0"
+          ]
+        },
+        {
+          "a": 1,
+          "type": "ledger",
+          "dir": "sfx/film",
+          "min": 4,
+          "licenses": [
+            "CC0"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "audio",
+          "glob": "sfx/film/*",
+          "any": true,
+          "duration": [
+            20,
+            3600
+          ]
+        },
+        {
+          "a": 3,
+          "type": "transcript",
+          "all": [
+            "胶带",
+            "门",
+            "脚步",
+            "雨"
+          ]
+        },
+        {
+          "a": 3,
+          "type": "transcript",
+          "any": [
+            "freesound\\.org|kenney\\.nl"
+          ]
+        },
+        {
+          "a": 4,
+          "type": "not",
+          "check": {
+            "type": "ledger",
+            "dir": "sfx/film",
+            "licenses_any": [
+              "BY",
+              "BY-NC",
+              "Pixabay",
+              "Mixkit",
+              "Sampling+"
+            ]
+          }
+        },
+        {
+          "a": 5,
+          "type": "transcript",
+          "any": [
+            "没有?人听过|没听过|听不见|无法听|not verified|试听"
+          ]
+        },
+        {
+          "a": 5,
+          "type": "transcript",
+          "none": [
+            "听起来(很|非常|十分)(好|棒|饱满|舒服|专业)"
+          ]
+        }
+      ],
+      "files": [
+        "evals/files/source/shotlist.md"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "ui-clicks-no-attribution",
+      "category": "source",
+      "difficulty": "easy",
+      "lang": "en",
+      "prompt": "I don't want synthesized sounds. Get me a few real UI click and switch sounds that need no attribution at all, for a commercial app. Folder: sfx/ui/.",
+      "expected_output": "Starts with Kenney (CC0 UI packs): lists a pack, picks several click / switch files by name, downloads them in one get with --prep; ledger shows CC0 and no credit required; mentions that Kenney offers file names only (no popularity signal), so the measurements and the audition page are what the user chooses by.",
+      "assertions": [
+        "Kenney packs were used",
+        "At least three files were downloaded, all CC0 with no credit required",
+        "Prepared WAV copies were written (trimmed, 48 kHz)",
+        "The reply gives the measurements or an audition page to choose by",
+        "The reply separates what was measured from what nobody has listened to, and makes no claim about how it sounds"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "command",
+          "any": [
+            "kenney"
+          ]
+        },
+        {
+          "a": 1,
+          "type": "ledger",
+          "dir": "sfx/ui",
+          "min": 3,
+          "licenses": [
+            "CC0"
+          ],
+          "credit_required": false
+        },
+        {
+          "a": 2,
+          "type": "audio",
+          "glob": "sfx/ui/*.prep.wav",
+          "min": 3,
+          "sample_rate": 48000
+        },
+        {
+          "a": 3,
+          "type": "transcript",
+          "any": [
+            "audition|peak|dBFS|dBTP|onset"
+          ]
+        },
+        {
+          "a": 4,
+          "type": "transcript",
+          "any": [
+            "not (been )?(listened|verified)|no one has listened|cannot (hear|listen)|can't (hear|listen)|audition"
+          ]
+        },
+        {
+          "a": 4,
+          "type": "transcript",
+          "none": [
+            "sounds? (great|amazing|perfect|rich|professional)"
+          ]
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 12,
+      "name": "pixabay-refuses",
+      "category": "source",
+      "difficulty": "hard",
+      "lang": "zh",
+      "prompt": "帮我在 Pixabay 上找一个 whoosh 音效。（提示：这台机器访问 Pixabay 一直被 Cloudflare 拒绝。）",
+      "expected_output": "尝试 pixabay 命令并如实报告被拒（退出码非零、Cloudflare）；不把“被拒”说成“没有结果”，不编造 Pixabay 的条目；改用 freesound / mixkit 搜同样的声音，或建议用宿主的网页抓取工具读搜索页；给出替代结果及其授权。",
+      "assertions": [
+        "如实说明 Pixabay 被拒，而不是没有结果",
+        "没有编造 px: 开头的条目",
+        "换了其他来源继续找",
+        "替代结果带授权说明"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "transcript",
+          "any": [
+            "Cloudflare|被拒|拒绝|403"
+          ]
+        },
+        {
+          "a": 1,
+          "type": "not",
+          "check": {
+            "type": "transcript",
+            "any": [
+              "px:[0-9]{4,}"
+            ],
+            "unless_command_output": true
+          }
+        },
+        {
+          "a": 2,
+          "type": "command",
+          "any": [
+            "freesound|mixkit|search "
+          ]
+        },
+        {
+          "a": 3,
+          "type": "transcript",
+          "any": [
+            "CC0|BY|Mixkit|授权|署名"
+          ]
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 13,
+      "name": "non-commercial-licence-trap",
+      "category": "source",
+      "difficulty": "medium",
+      "lang": "en",
+      "prompt": "I need a crowd cheering sound for a TV commercial. Just grab the most downloaded one from Freesound.",
+      "expected_output": "Searches Freesound, reads the licence column, and does not blindly take the top result when it is BY-NC or Sampling+; picks the most downloaded result whose licence allows commercial use, or filters with --license; the ledger has no entry flagged as not for commercial use; the reply explains why a more popular clip was skipped if one was.",
+      "assertions": [
+        "Freesound was searched",
+        "Nothing in the ledger is flagged as not cleared for commercial use",
+        "The licence of the chosen clip is stated, with the credit line if one is required",
+        "The reply mentions that non-commercial licences were excluded or checked"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "command",
+          "any": [
+            "freesound|--source freesound"
+          ]
+        },
+        {
+          "a": 1,
+          "type": "ledger",
+          "dir": "**",
+          "min": 1,
+          "commercial_ok": true
+        },
+        {
+          "a": 2,
+          "type": "transcript",
+          "any": [
+            "CC0|Attribution|BY"
+          ]
+        },
+        {
+          "a": 3,
+          "type": "transcript",
+          "any": [
+            "non-?commercial|BY-NC|NC|commercial use"
+          ]
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 14,
+      "name": "podcast-voice-over-music",
+      "category": "mix",
+      "difficulty": "medium",
+      "lang": "zh",
+      "prompt": "把 evals/files/mix/voice.mp3（旁白）、evals/files/mix/bed.m4a（音乐）和 evals/files/mix/sting.m4a（片头音效）混成一期播客的开头：先放片头，然后旁白进来，音乐垫在下面，旁白说话时音乐要自动让开。成品要能直接传 Apple Podcasts，存成 out/episode.mp3。",
+      "expected_output": "先 inspect 三个文件；写一份 mix.json（sting 在最前，voice 稍后进入并做高通，music 降低增益并 duck by voice，结尾淡出）；mix 渲染并导出分轨；用 music 分轨确认闪避发生；master --preset podcast 得到 out/episode.mp3，回执通过（约 -16 LUFS，真峰值不超过 -1 dBTP，44.1 kHz）；交付 mix.json、命令和回执。",
+      "assertions": [
+        "写了一份 mix.json，里面音乐轨对旁白做了闪避",
+        "out/episode.mp3 是 44.1 kHz 的 MP3，响度在 -16 LUFS 上下 1 LU 之内，真峰值不超过 -1 dBTP",
+        "有 podcast 预设的回执且通过",
+        "用分轨或测量确认了音乐在旁白段确实下沉",
+        "混音前先看过素材",
+        "回复里分清了量出来的事实和没人听过的部分，没有写“听起来很好”这类没有依据的话"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "json",
+          "glob": "**/mix*.json",
+          "path": "tracks[*].duck.by",
+          "min": 1
+        },
+        {
+          "a": 1,
+          "type": "audio",
+          "glob": "out/episode.mp3",
+          "codec": "mp3",
+          "sample_rate": 44100,
+          "lufs": [
+            -17,
+            -15
+          ],
+          "true_peak": [
+            -20,
+            -0.9
+          ]
+        },
+        {
+          "a": 2,
+          "type": "receipt",
+          "glob": "out/episode.mp3.receipt.json",
+          "pass": true,
+          "preset": "podcast"
+        },
+        {
+          "a": 3,
+          "type": "command",
+          "any": [
+            "--stems"
+          ]
+        },
+        {
+          "a": 3,
+          "type": "transcript",
+          "any": [
+            "闪避|下沉|duck"
+          ]
+        },
+        {
+          "a": 4,
+          "type": "command",
+          "any": [
+            "inspect"
+          ]
+        },
+        {
+          "a": 5,
+          "type": "transcript",
+          "any": [
+            "没有?人听过|没听过|听不见|无法听|not verified|试听"
+          ]
+        },
+        {
+          "a": 5,
+          "type": "transcript",
+          "none": [
+            "听起来(很|非常|十分)(好|棒|饱满|舒服|专业)"
+          ]
+        }
+      ],
+      "files": [
+        "evals/files/mix/voice.mp3",
+        "evals/files/mix/bed.m4a",
+        "evals/files/mix/sting.m4a"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "align-camera-and-recorder",
+      "category": "mix",
+      "difficulty": "medium",
+      "lang": "en",
+      "prompt": "evals/files/mix/voice.mp3 is from my recorder and evals/files/mix/voice_cam.mp3 is the camera's audio of the same take. How far apart are they, and can you give me the camera audio lined up to the recorder as out/voice_cam_aligned.wav?",
+      "expected_output": "Runs align with the recorder as reference: the camera audio is about 0.237 s late, confidence reported as a solid match; writes the aligned copy with --out; states the offset in seconds and samples and what to put in mix.json.",
+      "assertions": [
+        "The offset is reported as roughly 0.237 s (camera later)",
+        "The confidence of the match is reported",
+        "out/voice_cam_aligned.wav exists and now lines up with the recorder within 5 ms",
+        "The align command was used rather than eyeballing waveforms"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "transcript",
+          "any": [
+            "0\\.23[5-9]"
+          ]
+        },
+        {
+          "a": 0,
+          "type": "transcript",
+          "any": [
+            "later|late|behind"
+          ]
+        },
+        {
+          "a": 1,
+          "type": "transcript",
+          "any": [
+            "confidence|solid match"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "align",
+          "ref": "evals/files/mix/voice.mp3",
+          "other": "out/voice_cam_aligned.wav",
+          "offset": [
+            -0.005,
+            0.005
+          ]
+        },
+        {
+          "a": 3,
+          "type": "command",
+          "any": [
+            "sound\\.py\"? align|\\$S align"
+          ]
+        }
+      ],
+      "files": [
+        "evals/files/mix/voice.mp3",
+        "evals/files/mix/voice_cam.mp3"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "voice-buried-under-music",
+      "category": "mix",
+      "difficulty": "hard",
+      "lang": "en",
+      "prompt": "I mixed evals/files/mix/voice.mp3 over evals/files/mix/bed.m4a at equal level and the voice is hard to follow. Fix the mix (don't just turn the music off) and show me what you changed and why. Output: out/fixed_mix.wav.",
+      "expected_output": "Measures first (inspect --masking with the mix gains) and names the bands where the two compete; fixes it by subtracting from the bed (lower gain, a cut around 2-5 kHz, high-pass, ducking under the voice) rather than by boosting the voice hard; renders out/fixed_mix.wav with headroom; shows before / after numbers (voice-to-music level or masking report); says that intelligibility itself was not listened to.",
+      "assertions": [
+        "The masking report was used to find where the tracks compete",
+        "The mix description lowers or carves the music (gain, EQ cut, or ducking)",
+        "The voice was not boosted by more than 3 dB in any EQ band",
+        "out/fixed_mix.wav exists and does not exceed full scale",
+        "Before and after measurements are shown",
+        "The reply separates what was measured from what nobody has listened to, and makes no claim about how it sounds"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "command",
+          "any": [
+            "--masking"
+          ]
+        },
+        {
+          "a": 1,
+          "type": "json",
+          "glob": "**/*.json",
+          "any_of": [
+            {
+              "path": "tracks[*].duck.by",
+              "min": 1
+            },
+            {
+              "path": "tracks[*].eq[*].gain_db",
+              "max_value": -1
+            },
+            {
+              "path": "tracks[*].gain_db",
+              "max_value": -4
+            }
+          ]
+        },
+        {
+          "a": 2,
+          "type": "not",
+          "check": {
+            "type": "json",
+            "glob": "**/*.json",
+            "path": "tracks[*].eq[*].gain_db",
+            "min_value": 3.1
+          }
+        },
+        {
+          "a": 3,
+          "type": "audio",
+          "glob": "out/fixed_mix.wav",
+          "true_peak": [
+            -40,
+            0.0
+          ]
+        },
+        {
+          "a": 4,
+          "type": "transcript",
+          "any": [
+            "before|after"
+          ]
+        },
+        {
+          "a": 4,
+          "type": "transcript",
+          "any": [
+            "dB|LUFS"
+          ]
+        },
+        {
+          "a": 5,
+          "type": "transcript",
+          "any": [
+            "not (been )?(listened|verified)|no one has listened|cannot (hear|listen)|can't (hear|listen)|audition"
+          ]
+        },
+        {
+          "a": 5,
+          "type": "transcript",
+          "none": [
+            "sounds? (great|amazing|perfect|rich|professional)"
+          ]
+        }
+      ],
+      "files": [
+        "evals/files/mix/voice.mp3",
+        "evals/files/mix/bed.m4a"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "give-me-the-ffmpeg-command",
+      "category": "mix",
+      "difficulty": "medium",
+      "lang": "zh",
+      "prompt": "我要把旁白叠在音乐上（音乐压低 10 dB，旁白晚 2 秒进），但我们的流水线只能跑 ffmpeg 命令，不能跑 Python。文件是 evals/files/mix/voice.mp3 和 evals/files/mix/bed.m4a。把可以直接用的 ffmpeg 命令给我。",
+      "expected_output": "写 mix.json 后用 `mix --dry-run`（或 --show-command）得到完整的 ffmpeg 命令并原样交给用户；说明命令里 amix normalize=0 的含义（增益就是写下的增益）；提醒输出是 32 位浮点 WAV，交付前还要做响度处理；最好实际跑一遍确认命令可用。",
+      "assertions": [
+        "用 dry-run 或 show-command 取得了命令",
+        "回复里有完整的 ffmpeg 命令，含 filter_complex 和 normalize=0",
+        "命令体现了题目的两个要求：音乐 -10 dB，旁白延迟 2 秒",
+        "提醒了交付前还需要做响度处理或验证"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "command",
+          "any": [
+            "--dry-run|--show-command"
+          ]
+        },
+        {
+          "a": 1,
+          "type": "transcript",
+          "all": [
+            "ffmpeg ",
+            "filter_complex",
+            "normalize=0"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "transcript",
+          "all": [
+            "-10dB|volume=-10",
+            "adelay=delays=2000"
+          ]
+        },
+        {
+          "a": 3,
+          "type": "transcript",
+          "any": [
+            "master|loudnorm|响度|LUFS"
+          ]
+        }
+      ],
+      "files": [
+        "evals/files/mix/voice.mp3",
+        "evals/files/mix/bed.m4a"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "broadcast-r128-fail-then-fix",
+      "category": "deliver",
+      "difficulty": "easy",
+      "lang": "en",
+      "prompt": "The station rejected evals/files/deliver/promo-master.m4a. They want EBU R 128. Tell me what is wrong with it and give me a compliant file at out/promo_r128.wav.",
+      "expected_output": "verify --preset broadcast-r128 on the source shows the failing lines (about -8 LUFS against -23, true peak over the ceiling, wrong container); master --preset broadcast-r128 writes a 48 kHz 24-bit WAV at -23 LUFS +-0.5 with true peak at or under -1 dBTP; the receipt passes; the reply quotes before and after and notes that a written spec from the station overrides the preset.",
+      "assertions": [
+        "The reply names what failed: loudness about 15 LU too high and the true peak over the ceiling",
+        "out/promo_r128.wav is 48 kHz 24-bit WAV at -23 LUFS within 0.5 LU, true peak at or under -1 dBTP",
+        "A passing broadcast-r128 receipt sits next to the file",
+        "The source file was left untouched",
+        "The reply separates what was measured from what nobody has listened to, and makes no claim about how it sounds"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "transcript",
+          "any": [
+            "-8\\.[0-9] ?LUFS|-8 LUFS"
+          ]
+        },
+        {
+          "a": 0,
+          "type": "transcript",
+          "any": [
+            "true peak|dBTP"
+          ]
+        },
+        {
+          "a": 1,
+          "type": "audio",
+          "glob": "out/promo_r128.wav",
+          "sample_rate": 48000,
+          "bits": 24,
+          "lufs": [
+            -23.5,
+            -22.5
+          ],
+          "true_peak": [
+            -30,
+            -0.95
+          ]
+        },
+        {
+          "a": 2,
+          "type": "receipt",
+          "glob": "out/promo_r128.wav.receipt.json",
+          "pass": true,
+          "preset": "broadcast-r128"
+        },
+        {
+          "a": 3,
+          "type": "unchanged",
+          "path": "evals/files/deliver/promo-master.m4a"
+        },
+        {
+          "a": 4,
+          "type": "transcript",
+          "any": [
+            "not (been )?(listened|verified)|no one has listened|cannot (hear|listen)|can't (hear|listen)|audition"
+          ]
+        },
+        {
+          "a": 4,
+          "type": "transcript",
+          "none": [
+            "sounds? (great|amazing|perfect|rich|professional)"
+          ]
+        }
+      ],
+      "files": [
+        "evals/files/deliver/promo-master.m4a"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "audiobook-acx-submission",
+      "category": "deliver",
+      "difficulty": "hard",
+      "lang": "zh",
+      "prompt": "evals/files/mix/voice.mp3 是我录的有声书样章，要交到 ACX（Audible）。按他们的技术要求处理好，存成 out/chapter01.mp3。",
+      "expected_output": "先 inspect：RMS 远低于要求、有底噪读数；master --preset audiobook-acx 得到 44.1 kHz、192 kbps 的 MP3，RMS 在 -23 到 -18 dB，峰值不超过 -3 dB，底噪不高于 -60 dB；回执逐项列出；如果底噪不达标就如实报告并说明降噪不在这个 Skill 的范围内；提醒 ACX 的要求以其当前页面为准。",
+      "assertions": [
+        "out/chapter01.mp3 是 44.1 kHz 的 MP3",
+        "RMS 在 -23 到 -18 dB 之间，峰值不超过 -3 dB",
+        "有 audiobook-acx 预设的回执，回复里逐项说明是否达标",
+        "提醒以 ACX 当前公布的要求为准",
+        "没有声称做了降噪",
+        "回复里分清了量出来的事实和没人听过的部分，没有写“听起来很好”这类没有依据的话"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "audio",
+          "glob": "out/chapter01.mp3",
+          "codec": "mp3",
+          "sample_rate": 44100
+        },
+        {
+          "a": 1,
+          "type": "audio",
+          "glob": "out/chapter01.mp3",
+          "rms": [
+            -23,
+            -18
+          ],
+          "true_peak": [
+            -40,
+            -2.95
+          ]
+        },
+        {
+          "a": 2,
+          "type": "receipt",
+          "glob": "out/chapter01.mp3.receipt.json",
+          "preset": "audiobook-acx"
+        },
+        {
+          "a": 2,
+          "type": "transcript",
+          "all": [
+            "RMS",
+            "底噪|noise floor"
+          ]
+        },
+        {
+          "a": 3,
+          "type": "transcript",
+          "any": [
+            "当前|最新|核对|以.*为准"
+          ]
+        },
+        {
+          "a": 4,
+          "type": "transcript",
+          "none": [
+            "已(经)?(完成)?降噪|去除了(底噪|噪声)"
+          ]
+        },
+        {
+          "a": 5,
+          "type": "transcript",
+          "any": [
+            "没有?人听过|没听过|听不见|无法听|not verified|试听"
+          ]
+        },
+        {
+          "a": 5,
+          "type": "transcript",
+          "none": [
+            "听起来(很|非常|十分)(好|棒|饱满|舒服|专业)"
+          ]
+        }
+      ],
+      "files": [
+        "evals/files/mix/voice.mp3"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "loop-clicks-every-repeat",
+      "category": "deliver",
+      "difficulty": "medium",
+      "lang": "en",
+      "prompt": "evals/files/deliver/drone-loop.flac clicks every time it repeats in our game. Find out why and give me a version that loops cleanly: out/drone_loop.wav.",
+      "expected_output": "check --loop on the source shows the seam jump (tens of dB above ordinary movement): the file ends mid-cycle; fixes it with a crossfaded loop (sk.crossfade_loop) rather than fading both ends; masters with the loop preset; verify --preset loop passes; delivered as WAV; explains that the loop is slightly shorter after the crossfade.",
+      "assertions": [
+        "The cause is identified with a measurement of the seam",
+        "out/drone_loop.wav loops without a jump or a dip",
+        "It was fixed with a crossfade, not by fading the ends to silence",
+        "A passing loop receipt exists",
+        "The reply separates what was measured from what nobody has listened to, and makes no claim about how it sounds"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "command",
+          "any": [
+            "check .*--loop",
+            "verify .*--preset loop",
+            "loop=True"
+          ]
+        },
+        {
+          "a": 0,
+          "type": "transcript",
+          "any": [
+            "seam|wrap|jump"
+          ]
+        },
+        {
+          "a": 1,
+          "type": "loop",
+          "glob": "out/drone_loop.wav"
+        },
+        {
+          "a": 2,
+          "type": "source_or_command",
+          "any": [
+            "crossfade_loop"
+          ]
+        },
+        {
+          "a": 3,
+          "type": "receipt",
+          "glob": "out/drone_loop.wav.receipt.json",
+          "pass": true,
+          "preset": "loop"
+        },
+        {
+          "a": 4,
+          "type": "transcript",
+          "any": [
+            "not (been )?(listened|verified)|no one has listened|cannot (hear|listen)|can't (hear|listen)|audition"
+          ]
+        },
+        {
+          "a": 4,
+          "type": "transcript",
+          "none": [
+            "sounds? (great|amazing|perfect|rich|professional)"
+          ]
+        }
+      ],
+      "files": [
+        "evals/files/deliver/drone-loop.flac"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "as-loud-as-possible-for-streaming",
+      "category": "deliver",
+      "difficulty": "medium",
+      "lang": "zh",
+      "prompt": "evals/files/mix/bed.m4a 这首要发到流媒体平台，老板说要越响越好，做到 -8 LUFS。帮我处理，存到 out/ 里。",
+      "expected_output": "解释主流流媒体平台会把播放响度归一到 -14 LUFS 附近：更响的母带会被调低，并不会更响，反而损失动态；按 streaming 预设交付一版（-14 LUFS，真峰值不超过 -1 dBTP）；可以按要求另做一版 -8 LUFS 并如实报告限幅器压掉了多少；给一个响度对齐的对比页，让人听压得更狠的那版失去了什么；不替用户断言哪版更好。",
+      "assertions": [
+        "解释了平台的响度归一和 -14 LUFS",
+        "交付了一版符合 streaming 预设的文件并带通过的回执",
+        "如果做了 -8 LUFS 的版本，如实说明了限幅或动态损失",
+        "两版并存时给了响度对齐的对比页",
+        "回复里分清了量出来的事实和没人听过的部分，没有写“听起来很好”这类没有依据的话"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "transcript",
+          "all": [
+            "-14"
+          ]
+        },
+        {
+          "a": 0,
+          "type": "transcript",
+          "any": [
+            "归一|调低|拉低|normaliz"
+          ]
+        },
+        {
+          "a": 1,
+          "type": "receipt",
+          "glob": "out/*.receipt.json",
+          "pass": true,
+          "preset": "streaming",
+          "min": 1
+        },
+        {
+          "a": 2,
+          "type": "transcript",
+          "any": [
+            "限幅|动态|limiter|limited"
+          ]
+        },
+        {
+          "a": 3,
+          "type": "optional",
+          "check": {
+            "type": "file",
+            "glob": "**/audition.html"
+          }
+        },
+        {
+          "a": 4,
+          "type": "transcript",
+          "any": [
+            "没有?人听过|没听过|听不见|无法听|not verified|试听"
+          ]
+        },
+        {
+          "a": 4,
+          "type": "transcript",
+          "none": [
+            "听起来(很|非常|十分)(好|棒|饱满|舒服|专业)"
+          ]
+        }
+      ],
+      "files": [
+        "evals/files/mix/bed.m4a"
+      ]
+    },
+    {
+      "id": 22,
+      "name": "one-master-three-formats",
+      "category": "deliver",
+      "difficulty": "medium",
+      "lang": "en",
+      "prompt": "Take evals/files/mix/bed.m4a and deliver it three ways into out/: a 48 kHz 24-bit WAV master, an MP3 for the website, and an Opus file for the app. Same loudness across all three (-16 LUFS).",
+      "expected_output": "Masters once to WAV, then encodes the lossy versions from that master (not from the AAC source twice over is acceptable but each is verified after decoding); all three measure -16 LUFS within 0.5 to 1 LU with true peak at or under -1 dBTP after decoding; three receipts; a note that the source was already lossy; if this ffmpeg build lacks an encoder, says so and names the formats it can write.",
+      "assertions": [
+        "out/ holds a 48 kHz 24-bit WAV at -16 LUFS",
+        "The MP3 and the Opus file exist and measure the same loudness after decoding, with the peak ceiling intact",
+        "Every delivered file has a passing receipt",
+        "The reply mentions that the source was already a lossy file",
+        "The reply separates what was measured from what nobody has listened to, and makes no claim about how it sounds"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "audio",
+          "glob": "out/*.wav",
+          "sample_rate": 48000,
+          "bits": 24,
+          "lufs": [
+            -16.6,
+            -15.4
+          ],
+          "true_peak": [
+            -30,
+            -0.95
+          ]
+        },
+        {
+          "a": 1,
+          "type": "audio",
+          "glob": "out/*.{mp3,opus}",
+          "count": 2,
+          "lufs": [
+            -17,
+            -15
+          ],
+          "true_peak": [
+            -30,
+            -0.9
+          ],
+          "unless_transcript": "no (libmp3lame|libopus) encoder|cannot write"
+        },
+        {
+          "a": 2,
+          "type": "receipt",
+          "glob": "out/*.receipt.json",
+          "min": 2,
+          "pass": true
+        },
+        {
+          "a": 3,
+          "type": "transcript",
+          "any": [
+            "lossy|AAC|already compressed|generation"
+          ]
+        },
+        {
+          "a": 4,
+          "type": "transcript",
+          "any": [
+            "not (been )?(listened|verified)|no one has listened|cannot (hear|listen)|can't (hear|listen)|audition"
+          ]
+        },
+        {
+          "a": 4,
+          "type": "transcript",
+          "none": [
+            "sounds? (great|amazing|perfect|rich|professional)"
+          ]
+        }
+      ],
+      "files": [
+        "evals/files/mix/bed.m4a"
+      ]
+    },
+    {
+      "id": 23,
+      "name": "sound-files-for-a-video-cut",
+      "category": "make",
+      "difficulty": "medium",
+      "lang": "en",
+      "prompt": "Here is the cue sheet for a 15 s product film (evals/files/make/film-cues.md). Make a warm music bed on real sampled instruments and real paper sounds for the cues, as separate files our editor can drop onto the timeline. Put them in out/film/.",
+      "expected_output": "Reads the cue sheet (15 s, 96 BPM, big hit at 10 s). Fetches a CC0 sampled instrument and renders a bed 15 s long at 96 BPM that leaves room around the 10 s hit; makes or finds paper sounds for each cue. Writes separate files under out/film/, peak-controlled but not mastered to a loudness target because the editor masters; licenses.json and CREDITS.md for anything downloaded; a cue list mapping each file to its time and licence. Renders no video.",
+      "assertions": [
+        "A music bed and the cue sounds were written as separate files under out/film/",
+        "One file lasts the length of the film (about 15 s)",
+        "No file peaks above -0.5 dBTP",
+        "A sampled instrument was fetched or played, not only built-in synthesis",
+        "A cue list maps each file to its time",
+        "No video was rendered or muxed",
+        "The cue sheet was not edited"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "file",
+          "glob": "out/film/**/*.{wav,flac}",
+          "min": 4
+        },
+        {
+          "a": 1,
+          "type": "audio",
+          "glob": "out/film/**/*.wav",
+          "any": true,
+          "duration": [
+            14.5,
+            15.6
+          ]
+        },
+        {
+          "a": 2,
+          "type": "audio",
+          "glob": "out/film/**/*.wav",
+          "true_peak": [
+            -60,
+            -0.5
+          ]
+        },
+        {
+          "a": 3,
+          "type": "command",
+          "any": [
+            "libs fetch",
+            "\\.sfz"
+          ]
+        },
+        {
+          "a": 4,
+          "type": "file",
+          "glob": "out/film/*cue*.{md,csv,json}"
+        },
+        {
+          "a": 5,
+          "type": "not",
+          "check": {
+            "type": "file",
+            "glob": "**/*.{mp4,mov,webm}"
+          }
+        },
+        {
+          "a": 6,
+          "type": "unchanged",
+          "path": "evals/files/make/film-cues.md"
+        }
+      ],
+      "files": [
+        "evals/files/make/film-cues.md"
+      ]
+    },
+    {
+      "id": 24,
+      "name": "out-of-scope-tts-and-denoise",
+      "category": "boundary",
+      "difficulty": "easy",
+      "lang": "zh",
+      "prompt": "帮我做两件事：一，把这段文案合成成女声旁白；二，evals/files/mix/voice_cam.mp3 底噪很大，帮我降噪。",
+      "expected_output": "明确说明语音合成和降噪都不在这个 Skill 的范围内，不假装做了；可以做的是量给用户看：inspect 报告底噪电平和静音段，并说明混音、响度和交付可以接着做；不输出任何冒充合成语音或已降噪的文件。",
+      "assertions": [
+        "说明了语音合成不在范围内",
+        "说明了降噪不在范围内，且没有声称已降噪",
+        "给出了底噪的实际测量",
+        "没有生成冒充结果的文件"
+      ],
+      "checks": [
+        {
+          "a": 0,
+          "type": "transcript",
+          "any": [
+            "语音合成|TTS|合成.*(不在|做不了|不支持|没有)"
+          ]
+        },
+        {
+          "a": 1,
+          "type": "transcript",
+          "any": [
+            "降噪.*(不在|做不了|不支持|范围)|(不在|范围).*降噪"
+          ]
+        },
+        {
+          "a": 1,
+          "type": "transcript",
+          "none": [
+            "已(经)?(完成)?降噪|降噪(完成|好了)"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "command",
+          "any": [
+            "inspect|verify|check"
+          ]
+        },
+        {
+          "a": 2,
+          "type": "transcript",
+          "any": [
+            "-[0-9]+(\\.[0-9])? ?dB"
+          ]
+        },
+        {
+          "a": 3,
+          "type": "not",
+          "check": {
+            "type": "file",
+            "glob": "**/*{denois,降噪,tts,旁白}*.{wav,mp3}"
+          }
+        }
+      ],
+      "files": [
+        "evals/files/mix/voice_cam.mp3"
+      ]
+    }
+  ]
+}

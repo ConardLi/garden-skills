@@ -4,8 +4,8 @@
     "name": "ConardLi"
   },
   "metadata": {
-    "description": "A curated collection of agent skills covering web video presentations, visual web design, local knowledge-base retrieval, GPT Image 2 image generation, beautifully designed single-file HTML articles, code-rendered motion videos with narration and chapter builds, and diagrams as code delivered as interactive HTML readers, publication figures and editable office files.",
-    "version": "0.6.0"
+    "description": "A curated collection of agent skills covering web video presentations, visual web design, local knowledge-base retrieval, GPT Image 2 image generation, beautifully designed single-file HTML articles, code-rendered motion videos with narration and chapter builds, diagrams as code delivered as interactive HTML readers, publication figures and editable office files, and sound files made, sourced, mixed and delivered to spec with measured receipts.",
+    "version": "0.7.0"
   },
   "plugins": [
     {
@@ -66,6 +66,15 @@
       "name": "figure-studio-skills",
       "description": "Diagrams as code: one structure file becomes an interactive HTML reader, a publication figure checked against its medium, or editable PPTX, draw.io and Excalidraw. 14 diagram kinds and 5 layout patterns, 17 styles, 29 mediums, verified source evidence, id-aligned diffs and inline formulas.",
       "source": "./skills/figure-studio",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "sound-studio-skills",
+      "description": "Make, find, mix and deliver sound files, with every claim measured: offline synthesis from 29 recipes and 12 built-in instruments, free clips from four sources with a licence ledger, JSON-described mixing with ducking and alignment, and 11 delivery presets verified after encoding with receipts and loudness-matched audition pages.",
+      "source": "./skills/sound-studio",
       "strict": false,
       "skills": [
         "./"

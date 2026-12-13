@@ -49,14 +49,18 @@
 <br/><a href="#figure-studio"><strong>figure-studio</strong></a>
 <br/><sub>用代码画图，一份结构三种交付</sub>
 </td>
-<td width="50%" valign="top"></td>
+<td width="50%" valign="top">
+<a href="#sound-studio"><img src="./dist/imgs/covers/sound-studio.webp" alt="Sound Studio Skill" width="100%"></a>
+<br/><a href="#sound-studio"><strong>sound-studio</strong></a>
+<br/><sub>造声、找声、混音、交付，全程有测量</sub>
+</td>
 </tr>
 </table>
 
 [![License: MIT](https://img.shields.io/github/license/ConardLi/garden-skills?style=flat-square&color=blue)](./LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/ConardLi/garden-skills?style=flat-square)](https://github.com/ConardLi/garden-skills/stargazers)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](#贡献)
-[![Skills count](https://img.shields.io/badge/skills-7-orange?style=flat-square)](#skills-gallery)
+[![Skills count](https://img.shields.io/badge/skills-8-orange?style=flat-square)](#skills-gallery)
 [![Spec](https://img.shields.io/badge/spec-SKILL.md-black?style=flat-square)](https://agentskills.io)
 
 [English](./README.md) · [中文文档](./README.zh-CN.md) · [日本語](./README.ja-JP.md)
@@ -405,6 +409,31 @@
 
 ---
 
+### [`sound-studio`](./skills/sound-studio)
+
+![Sound Studio Skill](./dist/imgs/covers/sound-studio.webp)
+
+**类别：** 音频 / 声音设计
+
+**适合：** UI 提示音和通知音、游戏音效包、转场用的 whoosh、riser 和 impact、片头音、能无缝循环的环境声和短配乐；找授权清楚的免费音效；人声和音乐混音；把文件做到播客、流媒体、广播或有声书的规格，并拿出验收结果。
+
+`sound-studio` 覆盖一个声音文件背后的四件事：造声、找声、混音、交付。Agent 听不见，所以每一步都换成它能读的证据：响度随时间的变化、各频段电平、频谱图、命中点前后的下沉和抬升、乐器实际发出的音高，以及别人听过后留下的数字。每个成品在编码之后重新测量，附一份回执和一个试听页，因为测量只能证明文件符合规格，不能证明它好听。
+
+亮点：
+
+- **离线合成**：29 个配方、12 件内置乐器，做单次音效、音效包、循环和短配乐；Surge XT 预设和 SFZ 采样库是可选的，用同一套命令
+- **一份文件出一包声音**：`pack.json` 列出要做的声音，逐个合成、按同一个预设做母带、验收，并放进试听页
+- **四个免费来源，一本授权账**：Pixabay、Freesound、Mixkit、Kenney；搜索结果带下载量、评分和点赞；每次下载都会测量，并记入 `licenses.json` 和 `CREDITS.md`
+- **用 JSON 描述混音**：增益、声像、均衡、压缩、侧链闪避和音量自动化，由 ffmpeg 渲染；附带两段录音的对齐和分频段的遮蔽报告
+- **11 个交付预设**：播客、流媒体、EBU R 128、ATSC A/85、ACX 有声书、游戏、UI、循环等；文件不达标时 `verify` 以非零退出码结束
+- **响度对齐后再比较**：`compare` 先把几个版本拉到同一响度，再生成可离线打开、支持盲听的 A/B 试听页
+- **三档依赖**：合成以外的功能只要 Python 和 ffmpeg，合成加 numpy，插件按需安装；不需要任何 API key
+
+链接：[README](./skills/sound-studio/README.zh-CN.md) · [SKILL.md](./skills/sound-studio/SKILL.md) · <!-- DOWNLOAD:sound-studio:start -->_（暂未发布）_<!-- DOWNLOAD:sound-studio:end -->
+
+---
+
+
 
 ## 安装
 
@@ -480,6 +509,7 @@ npx skills remove kb-retriever  # 卸载
 /plugin install motion-showreel-skills@garden-skills
 /plugin install beautiful-article-skills@garden-skills
 /plugin install figure-studio-skills@garden-skills
+/plugin install sound-studio-skills@garden-skills
 ```
 
 插件包定义在 [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json)：
@@ -493,6 +523,7 @@ npx skills remove kb-retriever  # 卸载
 | `motion-showreel-skills` | `motion-showreel` |
 | `beautiful-article-skills` | `beautiful-article` |
 | `figure-studio-skills` | `figure-studio` |
+| `sound-studio-skills` | `sound-studio` |
 
 ### 方式 C · Releases 钉版本 `.zip`
 

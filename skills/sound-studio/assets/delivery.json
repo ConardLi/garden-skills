@@ -1,0 +1,72 @@
+{
+  "_note": "Delivery targets for `sound.py master --preset` and `sound.py verify --preset`. A client's or platform's written spec always wins: pass --lufs / --true-peak / --sample-rate to override. 'kind' says how much weight a preset carries: 'standard' is a published specification, 'platform' is a platform's published recommendation (these change: confirm the current page), 'practice' is a common starting point, not a rule.",
+  "default": "program",
+  "presets": {
+    "program": {
+      "kind": "practice",
+      "about": "Full programme when no spec was given: a finished mix, a video soundtrack, a demo.",
+      "mode": "lufs", "lufs": -16, "tolerance": 0.5, "true_peak": -1.0,
+      "sample_rate": 48000, "bits": 24, "format": "wav"
+    },
+    "podcast": {
+      "kind": "platform",
+      "about": "Spoken word for podcast apps. Apple Podcasts recommends about -16 LUFS with peaks under -1 dBFS; a mono file at -19 LUFS plays at the same level.",
+      "mode": "lufs", "lufs": -16, "lufs_mono": -19, "tolerance": 1.0, "true_peak": -1.0,
+      "sample_rate": 44100, "format": "mp3", "bitrate": "128k"
+    },
+    "streaming": {
+      "kind": "platform",
+      "about": "Music for streaming services that normalise playback near -14 LUFS (Spotify, YouTube). Louder masters are turned down, not rejected.",
+      "mode": "lufs", "lufs": -14, "tolerance": 0.5, "true_peak": -1.0,
+      "sample_rate": 44100, "bits": 24, "format": "wav"
+    },
+    "social": {
+      "kind": "practice",
+      "about": "Audio for short social video, often heard on phone speakers: -14 LUFS so it holds up next to other clips.",
+      "mode": "lufs", "lufs": -14, "tolerance": 0.5, "true_peak": -1.0,
+      "sample_rate": 48000, "bits": 24, "format": "wav"
+    },
+    "broadcast-r128": {
+      "kind": "standard",
+      "about": "EBU R 128 (European broadcast): -23 LUFS, tolerance 0.5 LU, maximum true peak -1 dBTP.",
+      "mode": "lufs", "lufs": -23, "tolerance": 0.5, "true_peak": -1.0,
+      "sample_rate": 48000, "bits": 24, "format": "wav"
+    },
+    "broadcast-a85": {
+      "kind": "standard",
+      "about": "ATSC A/85 (US broadcast): -24 LKFS, tolerance 2 dB, true peak at most -2 dBTP.",
+      "mode": "lufs", "lufs": -24, "tolerance": 2.0, "true_peak": -2.0,
+      "sample_rate": 48000, "bits": 24, "format": "wav"
+    },
+    "audiobook-acx": {
+      "kind": "platform",
+      "about": "ACX / Audible audiobooks: RMS between -23 and -18 dB, peaks at most -3 dB, noise floor at most -60 dB, 44.1 kHz MP3 at 192 kbps or higher.",
+      "mode": "rms", "rms": -20, "rms_range": [-23, -18], "peak": -3.0, "noise_floor": -60,
+      "sample_rate": 44100, "format": "mp3", "bitrate": "192k"
+    },
+    "sfx": {
+      "kind": "practice",
+      "about": "One-shot effects and stingers. Short sounds are judged by peak and by context, not by LUFS: peak at -1 dBTP, level set later in the mix or the engine.",
+      "mode": "peak", "true_peak": -1.0,
+      "sample_rate": 48000, "bits": 24, "format": "wav", "max_onset": 0.02
+    },
+    "ui": {
+      "kind": "practice",
+      "about": "Interface sounds for apps and the web: peak at -6 dBFS so a whole set sits under speech and music, no leading silence so the sound lands with the tap.",
+      "mode": "peak", "true_peak": -6.0,
+      "sample_rate": 48000, "bits": 16, "format": "wav", "max_onset": 0.01
+    },
+    "game-sfx": {
+      "kind": "practice",
+      "about": "Effects for a game engine: 48 kHz 16-bit WAV, peak at -3 dBFS, tight start. Final level is set in the engine's mixer.",
+      "mode": "peak", "true_peak": -3.0,
+      "sample_rate": 48000, "bits": 16, "format": "wav", "max_onset": 0.01
+    },
+    "loop": {
+      "kind": "practice",
+      "about": "Seamless loops (ambience, music beds): peak at -3 dBFS and the end must run into the start without a click. Use WAV, FLAC or OGG: MP3 pads the ends and breaks the seam.",
+      "mode": "peak", "true_peak": -3.0,
+      "sample_rate": 48000, "bits": 24, "format": "wav", "loop": true
+    }
+  }
+}

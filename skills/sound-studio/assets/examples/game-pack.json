@@ -1,0 +1,16 @@
+{
+  "title": "Arcade game sounds",
+  "preset": "game-sfx",
+  "items": [
+    {"name": "jump", "recipe": "jump"},
+    {"name": "coin", "recipe": "pickup", "about": "item collected"},
+    {"name": "powerup", "recipe": "powerup"},
+    {"name": "laser", "recipe": "zap"},
+    {"name": "hit", "recipe": "thud", "about": "player lands or takes damage"},
+    {"name": "explosion", "recipe": "explosion"},
+    {"name": "level_up", "instrument": "builtin/glock",
+     "notes": [[72, 0.0, 0.2, 110], [76, 0.1, 0.2, 110], [79, 0.2, 0.2, 110], [84, 0.3, 0.6, 120]], "tail": 0.8},
+    {"name": "game_over", "instrument": "builtin/lead",
+     "notes": [[67, 0.0, 0.25, 100], [63, 0.28, 0.25, 100], [60, 0.56, 0.7, 100]], "tail": 0.5}
+  ]
+}
