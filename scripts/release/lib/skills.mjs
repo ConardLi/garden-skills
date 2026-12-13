@@ -134,10 +134,14 @@ export async function validateSkillStructure(skillDir, name) {
       const nameLine = /^name:\s*(\S+)\s*$/m.exec(m[1]);
       if (!nameLine) {
         errors.push(`${name}: SKILL.md frontmatter has no "name:" field`);
-      } else if (nameLine[1] !== name) {
-        errors.push(
-          `${name}: SKILL.md frontmatter name "${nameLine[1]}" does not match folder "${name}"`,
-        );
+      } else {
+        const quotedName = /^(["'])(.*)\1$/.exec(nameLine[1]);
+        const frontmatterName = quotedName ? quotedName[2] : nameLine[1];
+        if (frontmatterName !== name) {
+          errors.push(
+            `${name}: SKILL.md frontmatter name "${frontmatterName}" does not match folder "${name}"`,
+          );
+        }
       }
       const descriptionLine = /^description:\s*(.+?)\s*$/m.exec(m[1]);
       if (!descriptionLine) {

@@ -72,6 +72,15 @@ test('valid skills still succeed in both output modes', t => {
   assert.equal(JSON.parse(json.stdout)[0].ok, true);
 });
 
+test('YAML-quoted frontmatter names match their folder', t => {
+  const f = fixture(t);
+  f.skill();
+  writeFileSync(path.join(f.root, 'skills/example-skill/SKILL.md'), '---\nname: "example-skill"\ndescription: A fixture used to verify release validation.\n---\n');
+  const result = f.run('--json');
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+  assert.equal(JSON.parse(result.stdout)[0].ok, true);
+});
+
 test('hidden directories and ordinary files remain excluded', t => {
   const f = fixture(t);
   f.skill();
