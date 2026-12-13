@@ -112,7 +112,7 @@
 
 <sub>↑ 用这个 Skill 做的作品，各截 4 秒——<a href="./skills/motion-showreel/README.zh-CN.md#作品展示"><b>打开作品展示</b></a>，看全部作品（包括 Skill 自己的 80 秒宣传片）和风格画廊。</sub>
 
-链接：[README](./skills/motion-showreel/README.zh-CN.md) · [SKILL.md](./skills/motion-showreel/SKILL.md) · <!-- DOWNLOAD:motion-showreel:start -->[下载 v0.2.1 .zip](https://github.com/ConardLi/garden-skills/releases/download/motion-showreel-v0.2.1/motion-showreel-0.2.1.zip)<!-- DOWNLOAD:motion-showreel:end -->
+链接：[README](./skills/motion-showreel/README.zh-CN.md) · [SKILL.md](./skills/motion-showreel/SKILL.md) · <!-- DOWNLOAD:motion-showreel:start -->[下载 v0.2.2 .zip](https://github.com/ConardLi/garden-skills/releases/download/motion-showreel-v0.2.2/motion-showreel-0.2.2.zip)<!-- DOWNLOAD:motion-showreel:end -->
 
 ---
 
@@ -429,7 +429,7 @@
 - **响度对齐后再比较**：`compare` 先把几个版本拉到同一响度，再生成可离线打开、支持盲听的 A/B 试听页
 - **三档依赖**：合成以外的功能只要 Python 和 ffmpeg，合成加 numpy，插件按需安装；不需要任何 API key
 
-链接：[README](./skills/sound-studio/README.zh-CN.md) · [SKILL.md](./skills/sound-studio/SKILL.md) · <!-- DOWNLOAD:sound-studio:start -->_（暂未发布）_<!-- DOWNLOAD:sound-studio:end -->
+链接：[README](./skills/sound-studio/README.zh-CN.md) · [SKILL.md](./skills/sound-studio/SKILL.md) · <!-- DOWNLOAD:sound-studio:start -->[下载 v0.1.0 .zip](https://github.com/ConardLi/garden-skills/releases/download/sound-studio-v0.1.0/sound-studio-0.1.0.zip)<!-- DOWNLOAD:sound-studio:end -->
 
 ---
 

@@ -112,7 +112,7 @@ Highlights:
 
 <sub>↑ 4-second excerpts of pieces made with the skill. <a href="./skills/motion-showreel/README.md#showcase"><b>Open the showcase</b></a> for the full set, including the skill's own 80-second trailer and the style gallery.</sub>
 
-Links: [README](./skills/motion-showreel/README.md) · [SKILL.md](./skills/motion-showreel/SKILL.md) · <!-- DOWNLOAD:motion-showreel:start -->[Download v0.2.1 .zip](https://github.com/ConardLi/garden-skills/releases/download/motion-showreel-v0.2.1/motion-showreel-0.2.1.zip)<!-- DOWNLOAD:motion-showreel:end -->
+Links: [README](./skills/motion-showreel/README.md) · [SKILL.md](./skills/motion-showreel/SKILL.md) · <!-- DOWNLOAD:motion-showreel:start -->[Download v0.2.2 .zip](https://github.com/ConardLi/garden-skills/releases/download/motion-showreel-v0.2.2/motion-showreel-0.2.2.zip)<!-- DOWNLOAD:motion-showreel:end -->
 
 ---
 
@@ -428,7 +428,7 @@ Highlights:
 - **Loudness-matched comparison**: `compare` levels the versions before anyone judges them and writes an offline A/B page with blind mode
 - **Three dependency tiers**: Python and ffmpeg for everything but synthesis, numpy for synthesis, plugins only if you want them; no API key
 
-Links: [README](./skills/sound-studio/README.md) · [SKILL.md](./skills/sound-studio/SKILL.md) · <!-- DOWNLOAD:sound-studio:start -->_(no release yet — coming soon)_<!-- DOWNLOAD:sound-studio:end -->
+Links: [README](./skills/sound-studio/README.md) · [SKILL.md](./skills/sound-studio/SKILL.md) · <!-- DOWNLOAD:sound-studio:start -->[Download v0.1.0 .zip](https://github.com/ConardLi/garden-skills/releases/download/sound-studio-v0.1.0/sound-studio-0.1.0.zip)<!-- DOWNLOAD:sound-studio:end -->
 
 ---
 

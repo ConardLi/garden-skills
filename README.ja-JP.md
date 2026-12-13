@@ -108,7 +108,7 @@
 
 <sub>↑ このスキルで作った作品の 4 秒の抜粋。スキル自身の 80 秒トレーラーやスタイルギャラリーを含む全作品は <a href="./skills/motion-showreel/README.md#showcase"><b>ショーケース</b></a> で。</sub>
 
-リンク: [README](./skills/motion-showreel/README.md) · [SKILL.md](./skills/motion-showreel/SKILL.md) · <!-- DOWNLOAD:motion-showreel:start -->[Download v0.2.1 .zip](https://github.com/ConardLi/garden-skills/releases/download/motion-showreel-v0.2.1/motion-showreel-0.2.1.zip)<!-- DOWNLOAD:motion-showreel:end -->
+リンク: [README](./skills/motion-showreel/README.md) · [SKILL.md](./skills/motion-showreel/SKILL.md) · <!-- DOWNLOAD:motion-showreel:start -->[Download v0.2.2 .zip](https://github.com/ConardLi/garden-skills/releases/download/motion-showreel-v0.2.2/motion-showreel-0.2.2.zip)<!-- DOWNLOAD:motion-showreel:end -->
 
 ---
 
@@ -424,7 +424,7 @@
 - **ラウドネスを揃えてから比較**: `compare` が各バージョンを同じラウドネスに揃え、オフラインで開けるブラインド対応の A/B 試聴ページを書き出します
 - **三段階の依存**: 合成以外は Python と ffmpeg だけ、合成には numpy、プラグインは必要なときだけ。API キーは不要です
 
-リンク: [README](./skills/sound-studio/README.md) · [SKILL.md](./skills/sound-studio/SKILL.md) · <!-- DOWNLOAD:sound-studio:start -->_（まだリリースされていません）_<!-- DOWNLOAD:sound-studio:end -->
+リンク: [README](./skills/sound-studio/README.md) · [SKILL.md](./skills/sound-studio/SKILL.md) · <!-- DOWNLOAD:sound-studio:start -->[Download v0.1.0 .zip](https://github.com/ConardLi/garden-skills/releases/download/sound-studio-v0.1.0/sound-studio-0.1.0.zip)<!-- DOWNLOAD:sound-studio:end -->
 
 ---
 
