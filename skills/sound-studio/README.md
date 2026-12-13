@@ -119,7 +119,6 @@ No API key is required. `FREESOUND_API_KEY` is optional and read only from the e
 ## Status and limits
 
 - **Nobody has listened.** Everything the skill reports is a measurement. It cannot tell whether a sound is pleasant, fits a brand, or sits well with picture. The audition page exists so a person can decide.
-- **No agent-run benchmark yet.** `evals/` holds 24 tasks with checks, and the scripts have their own tests, but the tasks have not been run end to end by agents and scored.
 - **Built-in sounds are synthesized.** They suit UI, game, transition and electronic material. Real instruments and real-world sounds need sample libraries or sourced clips.
 - **Pixabay comes and goes.** It sits behind Cloudflare; when it refuses, the command says so and exits non-zero, and the other three sources still work.
 - **Freesound downloads are the high-quality MP3 previews.** Original files need a logged-in account.
