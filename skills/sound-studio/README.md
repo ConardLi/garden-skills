@@ -21,7 +21,9 @@ It covers four jobs that usually need three or four separate tools:
 
 An agent has no ears. The skill replaces listening with evidence it can read: loudness over time, band levels, a spectrogram, the arc around a hit, the pitches an instrument really plays. It is equally clear about what that evidence cannot show: meters prove a file meets a spec, not that it sounds good. So every delivery includes a page where a person can listen.
 
-Not for: sound that lives inside a video and follows its timeline (use `motion-showreel`), text to speech, generating full songs, noise removal or stem separation.
+It can also make the sound for a video: separate files and a cue sheet timed to the cut, ready to place in an editor or a video skill such as `motion-showreel`. It does not render video.
+
+Not for: text to speech, generating full songs, noise removal or stem separation.
 
 ---
 

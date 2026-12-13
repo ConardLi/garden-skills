@@ -1,6 +1,6 @@
 ---
 name: sound-studio
-description: 生成、查找、混音和交付音频文件：离线合成音效、UI 提示音、游戏音效包、转场 whoosh/riser/impact、片头 stinger、可无缝循环的环境声和短配乐；从 Pixabay、Freesound、Mixkit、Kenney 搜索免费音效，下载后测量并记录授权与署名；用一份 JSON 做人声与音乐的混音、闪避和对齐；按播客、流媒体、广播 R128、有声书 ACX、游戏、UI 等规格做响度母带，编码后重新测量并出验收回执。用户要做或找音效、提示音、音效包、环境声循环、短配乐，要混音、响度标准化或母带，或给出 wav、mp3、m4a、flac 文件要求检查、对比、按某个平台规格交付时使用；也响应 SFX、sound effect、UI sound、foley、ambience loop、ducking、LUFS、loudness、mastering、true peak。不用于视频时间线里的配音配乐（用 motion-showreel）、语音合成、整首歌曲生成和降噪。
+description: 生成、查找、混音和交付音频文件：离线合成音效、UI 提示音、游戏音效包、转场 whoosh/riser/impact、片头 stinger、可无缝循环的环境声和短配乐；从 Pixabay、Freesound、Mixkit、Kenney 搜索免费音效，下载后测量并记录授权与署名；用一份 JSON 做人声与音乐的混音、闪避和对齐；按播客、流媒体、广播 R128、有声书 ACX、游戏、UI 等规格做响度母带，编码后重新测量并出验收回执。用户要做或找音效、提示音、音效包、环境声循环、短配乐（包括给视频配的音效和配乐），要混音、响度标准化或母带，或给出 wav、mp3、m4a、flac 文件要求检查、对比、按某个平台规格交付时使用；也响应 SFX、sound effect、UI sound、foley、ambience loop、ducking、LUFS、loudness、mastering、true peak。不用于语音合成、整首歌曲生成和降噪。
 ---
 
 # Sound Studio
@@ -25,10 +25,10 @@ description: 生成、查找、混音和交付音频文件：离线合成音效�
 | 响度达标、转格式、交付前检查 | 交付：`master` 再 `verify` |
 | 两个版本哪个好 | `compare` 出响度对齐的试听页 |
 | 一个音频有什么问题 | `inspect`、`check` |
-| 视频里的旁白、配乐、音效，要跟画面时间线对齐 | ❌ 用 `motion-showreel`，它的声音跟着 `timeline.js` 走 |
+| 给一支视频配音效、配乐 | 做素材：按视频的时长、BPM 和画面时间点做或找声音文件，附一张落点表 |
 | 语音合成、AI 生成整首歌、降噪修复、人声分离 | ❌ 不做 |
 
-和 `motion-showreel` 的分工：声音最终住在视频里、时间点由画面决定的，归它；交付物本身是声音文件的，归这里。这里做好的音效可以交给它用。
+给视频做声音时，这里只出声音文件和落点表，不渲染、不合成视频；放上时间线、口播避让和出片在剪辑软件或视频工具里完成（比如 `motion-showreel`）。接手的工具会自己做母带时，素材只控峰值、不做响度母带，免得压两次。
 
 ---
 

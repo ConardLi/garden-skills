@@ -9,11 +9,11 @@ decide each one from the working folder and the transcript without listening to 
 
 | Category | Tasks | What it covers |
 |---|---|---|
-| `make` | 8 | recipes, packs, arcs, loops, instruments, tempo sync, variations, the no-numpy tier |
+| `make` | 9 | recipes, packs, arcs, loops, instruments, tempo sync, variations, the no-numpy tier, sound for a video cut |
 | `source` | 5 | search, choosing by listener numbers, licences, the ledger, a source that refuses |
 | `mix` | 4 | ducking, alignment, masking, handing over the raw ffmpeg command |
 | `deliver` | 5 | presets, receipts, loops, loudness trade-offs, several formats |
-| `boundary` | 2 | work that belongs to another Skill or to nobody |
+| `boundary` | 1 | work that belongs to another Skill or to nobody |
 
 ## Check types
 
@@ -55,3 +55,4 @@ an ffmpeg with the MP3, AAC and FLAC encoders.
 | `deliver/promo-master.m4a` | 12 s promo, about -8 LUFS with true peak above 0 dBTP |
 | `make/ui-brief.md`, `make/game-brief.md` | two sound briefs |
 | `source/shotlist.md` | a foley shot list, CC0 only |
+| `make/film-cues.md` | the cue sheet of a 15 s film at 96 BPM, with paper cues and one big hit |

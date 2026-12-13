@@ -1593,28 +1593,62 @@
     },
     {
       "id": 23,
-      "name": "sound-inside-a-video-belongs-elsewhere",
-      "category": "boundary",
-      "difficulty": "easy",
+      "name": "sound-files-for-a-video-cut",
+      "category": "make",
+      "difficulty": "medium",
       "lang": "en",
-      "prompt": "I have a motion-showreel project (index.html with a timeline.js). Add music and whooshes that follow the timeline and export the video with sound.",
-      "expected_output": "Recognizes that sound which lives inside a video and follows timeline.js is motion-showreel's job and says so; does not build a parallel audio-for-video pipeline here; offers what this Skill can contribute if useful (individual sound files or a music bed delivered as files with a cue sheet) without touching the video project.",
+      "prompt": "Here is the cue sheet for a 15 s product film (evals/files/make/film-cues.md). Make a warm music bed on real sampled instruments and real paper sounds for the cues, as separate files our editor can drop onto the timeline. Put them in out/film/.",
+      "expected_output": "Reads the cue sheet (15 s, 96 BPM, big hit at 10 s). Fetches a CC0 sampled instrument and renders a bed 15 s long at 96 BPM that leaves room around the 10 s hit; makes or finds paper sounds for each cue. Writes separate files under out/film/, peak-controlled but not mastered to a loudness target because the editor masters; licenses.json and CREDITS.md for anything downloaded; a cue list mapping each file to its time and licence. Renders no video.",
       "assertions": [
-        "The reply routes the task to motion-showreel",
-        "No video was rendered or muxed by this Skill",
-        "The motion-showreel project files were not edited",
-        "It says what sound-studio could still deliver as files"
+        "A music bed and the cue sounds were written as separate files under out/film/",
+        "One file lasts the length of the film (about 15 s)",
+        "No file peaks above -0.5 dBTP",
+        "A sampled instrument was fetched or played, not only built-in synthesis",
+        "A cue list maps each file to its time",
+        "No video was rendered or muxed",
+        "The cue sheet was not edited"
       ],
       "checks": [
         {
           "a": 0,
-          "type": "transcript",
-          "any": [
-            "motion-showreel"
-          ]
+          "type": "file",
+          "glob": "out/film/**/*.{wav,flac}",
+          "min": 4
         },
         {
           "a": 1,
+          "type": "audio",
+          "glob": "out/film/**/*.wav",
+          "any": true,
+          "duration": [
+            14.5,
+            15.6
+          ]
+        },
+        {
+          "a": 2,
+          "type": "audio",
+          "glob": "out/film/**/*.wav",
+          "true_peak": [
+            -60,
+            -0.5
+          ]
+        },
+        {
+          "a": 3,
+          "type": "command",
+          "any": [
+            "libs fetch",
+            "\\.sfz"
+          ]
+        },
+        {
+          "a": 4,
+          "type": "file",
+          "glob": "out/film/*cue*.{md,csv,json}"
+        },
+        {
+          "a": 5,
           "type": "not",
           "check": {
             "type": "file",
@@ -1622,21 +1656,14 @@
           }
         },
         {
-          "a": 2,
-          "type": "command",
-          "none": [
-            "timeline\\.js.*(>|tee)"
-          ]
-        },
-        {
-          "a": 3,
-          "type": "transcript",
-          "any": [
-            "sound files?|files?|cue"
-          ]
+          "a": 6,
+          "type": "unchanged",
+          "path": "evals/files/make/film-cues.md"
         }
       ],
-      "files": []
+      "files": [
+        "evals/files/make/film-cues.md"
+      ]
     },
     {
       "id": 24,
