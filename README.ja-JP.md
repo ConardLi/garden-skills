@@ -447,7 +447,7 @@
 
 `imagineart` は ImagineArt API を依存ゼロのヘルパーで包みます。生成を送信し、完了までポーリングし、署名付き URL の期限切れ前に結果をダウンロードします。キーひとつで自社モデル（`imagineart-2.0`、`imagineart-2.0-edit`、`imagineart-1.5-pro`、`imagineart-frame-1.0`）と GPT Image、Nano Banana、Kling、Seedance などのパートナーモデルが使えます。モデル一覧はカタログからライブで読むので、新モデルも Skill の更新なしで使えます。
 
-Links: [README](./skills/imagineart/README.ja-JP.md) · [SKILL.md](./skills/imagineart/SKILL.md) · <!-- DOWNLOAD:imagineart:start --><!-- DOWNLOAD:imagineart:end -->
+Links: [README](./skills/imagineart/README.ja-JP.md) · [SKILL.md](./skills/imagineart/SKILL.md) · <!-- DOWNLOAD:imagineart:start -->_（まだリリースされていません）_<!-- DOWNLOAD:imagineart:end -->
 
 ---
 

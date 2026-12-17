@@ -451,7 +451,7 @@ Links: [README](./skills/sound-studio/README.md) · [SKILL.md](./skills/sound-st
 
 `imagineart` wraps the ImagineArt API with a zero-dependency helper that submits a generation, polls until it finishes, and downloads the result before the signed URL expires. One key covers ImagineArt's own models (`imagineart-2.0`, `imagineart-2.0-edit`, `imagineart-1.5-pro`, `imagineart-frame-1.0`) plus partner models such as GPT Image, Nano Banana, Kling and Seedance. The model list is read live from the catalog, so new models show up without a skill update.
 
-Links: [README](./skills/imagineart/README.md) · [SKILL.md](./skills/imagineart/SKILL.md) · <!-- DOWNLOAD:imagineart:start --><!-- DOWNLOAD:imagineart:end -->
+Links: [README](./skills/imagineart/README.md) · [SKILL.md](./skills/imagineart/SKILL.md) · <!-- DOWNLOAD:imagineart:start -->_(no release yet — coming soon)_<!-- DOWNLOAD:imagineart:end -->
 
 ---
 

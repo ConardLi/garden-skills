@@ -452,7 +452,7 @@
 
 `imagineart` 用零依赖脚本封装 ImagineArt API：提交生成任务、轮询状态，并在签名链接过期前下载结果。一个 Key 覆盖 ImagineArt 自有模型（`imagineart-2.0`、`imagineart-2.0-edit`、`imagineart-1.5-pro`、`imagineart-frame-1.0`）以及 GPT Image、Nano Banana、Kling、Seedance 等合作模型。模型列表实时读取目录，新模型无需更新 Skill 即可使用。
 
-链接：[README](./skills/imagineart/README.zh-CN.md) · [SKILL.md](./skills/imagineart/SKILL.md) · <!-- DOWNLOAD:imagineart:start --><!-- DOWNLOAD:imagineart:end -->
+链接：[README](./skills/imagineart/README.zh-CN.md) · [SKILL.md](./skills/imagineart/SKILL.md) · <!-- DOWNLOAD:imagineart:start -->_（暂未发布）_<!-- DOWNLOAD:imagineart:end -->
 
 ---
 
