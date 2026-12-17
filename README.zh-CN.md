@@ -55,12 +55,20 @@
 <br/><sub>造声、找声、混音、交付，全程有测量</sub>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<a href="#imagineart"><img src="./dist/imgs/covers/imagineart.svg" alt="ImagineArt Skill" width="100%"></a>
+<br/><a href="#imagineart"><strong>imagineart</strong></a>
+<br/><sub>图像与头像视频生成</sub>
+</td>
+<td width="50%" valign="top"></td>
+</tr>
 </table>
 
 [![License: MIT](https://img.shields.io/github/license/ConardLi/garden-skills?style=flat-square&color=blue)](./LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/ConardLi/garden-skills?style=flat-square)](https://github.com/ConardLi/garden-skills/stargazers)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](#贡献)
-[![Skills count](https://img.shields.io/badge/skills-8-orange?style=flat-square)](#skills-gallery)
+[![Skills count](https://img.shields.io/badge/skills-9-orange?style=flat-square)](#skills-gallery)
 [![Spec](https://img.shields.io/badge/spec-SKILL.md-black?style=flat-square)](https://agentskills.io)
 
 [English](./README.md) · [中文文档](./README.zh-CN.md) · [日本語](./README.ja-JP.md)
@@ -435,6 +443,19 @@
 
 
 
+### [`imagineart`](./skills/imagineart)
+
+![ImagineArt Skill](./dist/imgs/covers/imagineart.svg)
+
+**类别：** 图像 / 视频生成
+**适合：** 用一个 API Key 生成和编辑图片、制作会说话的头像视频。
+
+`imagineart` 用零依赖脚本封装 ImagineArt API：提交生成任务、轮询状态，并在签名链接过期前下载结果。一个 Key 覆盖 ImagineArt 自有模型（`imagineart-2.0`、`imagineart-2.0-edit`、`imagineart-1.5-pro`、`imagineart-frame-1.0`）以及 GPT Image、Nano Banana、Kling、Seedance 等合作模型。模型列表实时读取目录，新模型无需更新 Skill 即可使用。
+
+链接：[README](./skills/imagineart/README.zh-CN.md) · [SKILL.md](./skills/imagineart/SKILL.md) · <!-- DOWNLOAD:imagineart:start --><!-- DOWNLOAD:imagineart:end -->
+
+---
+
 ## 安装
 
 总共支持 5 种安装方式，按你的工作流选一个即可：
@@ -510,6 +531,7 @@ npx skills remove kb-retriever  # 卸载
 /plugin install beautiful-article-skills@garden-skills
 /plugin install figure-studio-skills@garden-skills
 /plugin install sound-studio-skills@garden-skills
+/plugin install imagineart-skills@garden-skills
 ```
 
 插件包定义在 [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json)：
@@ -524,6 +546,7 @@ npx skills remove kb-retriever  # 卸载
 | `beautiful-article-skills` | `beautiful-article` |
 | `figure-studio-skills` | `figure-studio` |
 | `sound-studio-skills` | `sound-studio` |
+| `imagineart-skills` | `imagineart` |
 
 ### 方式 C · Releases 钉版本 `.zip`
 

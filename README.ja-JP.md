@@ -55,12 +55,20 @@
 <br/><sub>音を作る・探す・ミックス・納品、すべて計測つき</sub>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<a href="#imagineart"><img src="./dist/imgs/covers/imagineart.svg" alt="ImagineArt Skill" width="100%"></a>
+<br/><a href="#imagineart"><strong>imagineart</strong></a>
+<br/><sub>画像とアバター動画生成</sub>
+</td>
+<td width="50%" valign="top"></td>
+</tr>
 </table>
 
 [![License: MIT](https://img.shields.io/github/license/ConardLi/garden-skills?style=flat-square&color=blue)](./LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/ConardLi/garden-skills?style=flat-square)](https://github.com/ConardLi/garden-skills/stargazers)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](#コントリビュート)
-[![Skills count](https://img.shields.io/badge/skills-8-orange?style=flat-square)](#skills-gallery)
+[![Skills count](https://img.shields.io/badge/skills-9-orange?style=flat-square)](#skills-gallery)
 [![Spec](https://img.shields.io/badge/spec-SKILL.md-black?style=flat-square)](https://agentskills.io)
 
 [English](./README.md) · [中文文档](./README.zh-CN.md) · [日本語](./README.ja-JP.md)
@@ -430,6 +438,19 @@
 
 
 
+### [`imagineart`](./skills/imagineart)
+
+![ImagineArt Skill](./dist/imgs/covers/imagineart.svg)
+
+**カテゴリ：** 画像 / 動画生成
+**用途：** API キーひとつで画像の生成と編集、話すアバター動画の作成。
+
+`imagineart` は ImagineArt API を依存ゼロのヘルパーで包みます。生成を送信し、完了までポーリングし、署名付き URL の期限切れ前に結果をダウンロードします。キーひとつで自社モデル（`imagineart-2.0`、`imagineart-2.0-edit`、`imagineart-1.5-pro`、`imagineart-frame-1.0`）と GPT Image、Nano Banana、Kling、Seedance などのパートナーモデルが使えます。モデル一覧はカタログからライブで読むので、新モデルも Skill の更新なしで使えます。
+
+Links: [README](./skills/imagineart/README.ja-JP.md) · [SKILL.md](./skills/imagineart/SKILL.md) · <!-- DOWNLOAD:imagineart:start --><!-- DOWNLOAD:imagineart:end -->
+
+---
+
 ## インストール
 
 サポートされているインストール方法は 5 つあります。自分のスタックに合うものを選んでください:
@@ -504,6 +525,7 @@ npx skills remove kb-retriever  # アンインストール
 /plugin install beautiful-article-skills@garden-skills
 /plugin install figure-studio-skills@garden-skills
 /plugin install sound-studio-skills@garden-skills
+/plugin install imagineart-skills@garden-skills
 ```
 
 プラグインパックは [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json) で宣言されています:
@@ -518,6 +540,7 @@ npx skills remove kb-retriever  # アンインストール
 | `beautiful-article-skills` | `beautiful-article` |
 | `figure-studio-skills` | `figure-studio` |
 | `sound-studio-skills` | `sound-studio` |
+| `imagineart-skills` | `imagineart` |
 
 ### 方法 C · Releases のバージョン固定 `.zip`
 

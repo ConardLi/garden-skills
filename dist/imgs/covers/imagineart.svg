@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#14101f"/>
+  <circle cx="900" cy="180" r="220" fill="#6d4bd8" opacity="0.55"/>
+  <circle cx="1020" cy="430" r="160" fill="#e05a8a" opacity="0.45"/>
+  <text x="80" y="300" font-family="sans-serif" font-size="92" font-weight="700" fill="#ffffff">imagineart</text>
+  <text x="84" y="375" font-family="sans-serif" font-size="36" fill="#cfc8e8">Image and avatar video generation</text>
+  <text x="84" y="430" font-family="sans-serif" font-size="28" fill="#9d94c4">One API key, own and partner models</text>
+</svg>

@@ -55,12 +55,20 @@
 <br/><sub>Make, find, mix and deliver sound</sub>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<a href="#imagineart"><img src="./dist/imgs/covers/imagineart.svg" alt="ImagineArt Skill" width="100%"></a>
+<br/><a href="#imagineart"><strong>imagineart</strong></a>
+<br/><sub>Image and avatar video</sub>
+</td>
+<td width="50%" valign="top"></td>
+</tr>
 </table>
 
 [![License: MIT](https://img.shields.io/github/license/ConardLi/garden-skills?style=flat-square&color=blue)](./LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/ConardLi/garden-skills?style=flat-square)](https://github.com/ConardLi/garden-skills/stargazers)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](#contributing)
-[![Skills count](https://img.shields.io/badge/skills-8-orange?style=flat-square)](#skills-gallery)
+[![Skills count](https://img.shields.io/badge/skills-9-orange?style=flat-square)](#skills-gallery)
 [![Spec](https://img.shields.io/badge/spec-SKILL.md-black?style=flat-square)](https://agentskills.io)
 
 [English](./README.md) · [中文文档](./README.zh-CN.md) · [日本語](./README.ja-JP.md)
@@ -434,6 +442,19 @@ Links: [README](./skills/sound-studio/README.md) · [SKILL.md](./skills/sound-st
 
 
 
+### [`imagineart`](./skills/imagineart)
+
+![ImagineArt Skill](./dist/imgs/covers/imagineart.svg)
+
+**Category:** Image / Video Generation
+**Best for:** generating and editing images and making talking-avatar videos through one API key.
+
+`imagineart` wraps the ImagineArt API with a zero-dependency helper that submits a generation, polls until it finishes, and downloads the result before the signed URL expires. One key covers ImagineArt's own models (`imagineart-2.0`, `imagineart-2.0-edit`, `imagineart-1.5-pro`, `imagineart-frame-1.0`) plus partner models such as GPT Image, Nano Banana, Kling and Seedance. The model list is read live from the catalog, so new models show up without a skill update.
+
+Links: [README](./skills/imagineart/README.md) · [SKILL.md](./skills/imagineart/SKILL.md) · <!-- DOWNLOAD:imagineart:start --><!-- DOWNLOAD:imagineart:end -->
+
+---
+
 ## Install
 
 There are five supported install paths. Pick the one that fits your stack:
@@ -511,6 +532,7 @@ more skills together:
 /plugin install beautiful-article-skills@garden-skills
 /plugin install figure-studio-skills@garden-skills
 /plugin install sound-studio-skills@garden-skills
+/plugin install imagineart-skills@garden-skills
 ```
 
 Plugin packs are declared in [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json):
@@ -525,6 +547,7 @@ Plugin packs are declared in [`.claude-plugin/marketplace.json`](./.claude-plugi
 | `beautiful-article-skills` | `beautiful-article` |
 | `figure-studio-skills` | `figure-studio` |
 | `sound-studio-skills` | `sound-studio` |
+| `imagineart-skills` | `imagineart` |
 
 ### Option C · Pinned `.zip` from Releases
 

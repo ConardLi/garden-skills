@@ -4,8 +4,8 @@
     "name": "ConardLi"
   },
   "metadata": {
-    "description": "A curated collection of agent skills covering web video presentations, visual web design, local knowledge-base retrieval, GPT Image 2 image generation, beautifully designed single-file HTML articles, code-rendered motion videos with narration and chapter builds, diagrams as code delivered as interactive HTML readers, publication figures and editable office files, and sound files made, sourced, mixed and delivered to spec with measured receipts.",
-    "version": "0.7.0"
+    "description": "A curated collection of agent skills covering web video presentations, visual web design, local knowledge-base retrieval, GPT Image 2 image generation, beautifully designed single-file HTML articles, code-rendered motion videos with narration and chapter builds, diagrams as code delivered as interactive HTML readers, publication figures and editable office files, and sound files made, sourced, mixed and delivered to spec with measured receipts, and image, image-edit and talking-avatar generation through the ImagineArt API.",
+    "version": "0.8.0"
   },
   "plugins": [
     {
@@ -75,6 +75,15 @@
       "name": "sound-studio-skills",
       "description": "Make, find, mix and deliver sound files, with every claim measured: offline synthesis from 29 recipes and 12 built-in instruments, free clips from four sources with a licence ledger, JSON-described mixing with ducking and alignment, and 11 delivery presets verified after encoding with receipts and loudness-matched audition pages.",
       "source": "./skills/sound-studio",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "imagineart-skills",
+      "description": "Generate and edit images and make talking-avatar videos with the ImagineArt API, own and partner models on one key.",
+      "source": "./skills/imagineart",
       "strict": false,
       "skills": [
         "./"
