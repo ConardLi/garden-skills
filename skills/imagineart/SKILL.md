@@ -30,6 +30,9 @@ node scripts/imagineart.mjs image --prompt "a red panda in snow, photo" --aspect
 # Edit an existing image
 node scripts/imagineart.mjs image --prompt "make it sunset" --model imagineart-2.0-edit --image-url https://example.com/photo.jpg --out ./out
 
+# Upscale an image (scale 2, 4, 8 or 16; bigger scales cost more)
+node scripts/imagineart.mjs enhance --image-url https://example.com/photo.jpg --scale 4 --out ./out
+
 # Talking avatar: portrait image + audio file, both as public URLs
 node scripts/imagineart.mjs frame --image-url https://example.com/face.jpg --audio-url https://example.com/voice.mp3 --out ./out
 ```

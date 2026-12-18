@@ -4,7 +4,19 @@
 import { writeFile, mkdir } from "node:fs/promises";
 import { basename, join } from "node:path";
 
-const BASE = (process.env.IMAGINEART_BASE_URL || "https://api.imagine.art/v1").replace(/\/$/, "");
+// The key only ever goes to the real API host. A loopback override is
+// allowed so the tests can run against a local mock server.
+function resolveBase() {
+  const raw = (process.env.IMAGINEART_BASE_URL || "https://api.imagine.art/v1").replace(/\/+$/, "");
+  let url;
+  try { url = new URL(raw); } catch { throw new Error(`IMAGINEART_BASE_URL is not a URL: ${raw}`); }
+  const loopback = ["127.0.0.1", "localhost", "::1"].includes(url.hostname);
+  if (!((url.protocol === "https:" && url.hostname === "api.imagine.art") || loopback)) {
+    throw new Error("IMAGINEART_BASE_URL must be https://api.imagine.art/v1");
+  }
+  return raw;
+}
+const BASE = resolveBase();
 
 function parseArgs(argv) {
   const out = { _: [] };
@@ -34,7 +46,12 @@ async function api(path, { method = "GET", body, auth = true } = {}) {
   const text = await res.text();
   let data;
   try { data = JSON.parse(text); } catch { data = { raw: text }; }
-  if (!res.ok) throw new Error(`ImagineArt API ${res.status}: ${text.slice(0, 500)}`);
+  if (!res.ok) {
+    const err = new Error(`ImagineArt API ${res.status}: ${text.slice(0, 500)}`);
+    err.status = res.status;
+    err.retryAfter = Number(res.headers.get("retry-after"));
+    throw err;
+  }
   return data;
 }
 
@@ -49,14 +66,27 @@ function outputUrls(data) {
     else if (Array.isArray(v)) v.forEach(walk);
     else if (v && typeof v === "object") Object.values(v).forEach(walk);
   };
-  walk(data.outputs ?? data.output ?? data.result ?? data.data?.outputs ?? []);
+  // Completed generations carry signed URLs in data.images / data.videos.
+  const gen = data.data ?? data;
+  walk([gen.images, gen.videos, gen.outputs].filter(Boolean));
   return [...new Set(urls)];
 }
 
 async function poll(id, intervalMs = 3000, timeoutMs = 600000) {
   const start = Date.now();
   for (;;) {
-    const data = await api(`/generations/${id}/status`);
+    let data;
+    try {
+      data = await api(`/generations/${id}/status`);
+    } catch (err) {
+      // Wait out a rate limit instead of failing: resubmitting would
+      // charge for a second generation.
+      if (err.status !== 429) throw err;
+      const wait = Math.min(err.retryAfter > 0 ? err.retryAfter * 1000 : intervalMs, 60000);
+      if (Date.now() - start + wait > timeoutMs) throw new Error(`Timed out waiting for generation ${id}`);
+      await new Promise((r) => setTimeout(r, wait));
+      continue;
+    }
     const status = String(data.status || data.data?.status || "").toLowerCase();
     if (["completed", "complete", "succeeded", "success", "done"].includes(status)) return data;
     if (["failed", "error", "cancelled", "canceled"].includes(status)) {
@@ -100,22 +130,36 @@ try {
     }
   } else if (command === "image") {
     if (!args.prompt) throw new Error("--prompt is required");
-    const payload = { model: args.model || "imagineart-2.0", prompt: args.prompt };
-    if (args.aspectRatio) payload.aspect_ratio = args.aspectRatio;
-    if (args.style) payload.style = args.style;
-    if (args.imageUrl) payload.image_urls = String(args.imageUrl).split(",");
-    await submit("image", payload, args);
+    const model = args.model || "imagineart-2.0";
+    if (args.style && !["imagineart-1.5", "imagineart-1.5-pro"].includes(model)) {
+      throw new Error(`--style only works with imagineart-1.5 and imagineart-1.5-pro, not ${model}`);
+    }
+    if (args.imageUrl && ["imagineart-2.0", "imagineart-1.5", "imagineart-1.5-pro", "z-image-turbo"].includes(model)) {
+      throw new Error(`${model} does not accept input images; use an edit model such as imagineart-2.0-edit`);
+    }
+    const input = { prompt: args.prompt };
+    if (args.aspectRatio) input.aspect_ratio = args.aspectRatio;
+    if (args.style) input.style = args.style;
+    if (args.imageUrl) input.image_urls = String(args.imageUrl).split(",");
+    await submit("image", { model, input }, args);
   } else if (command === "frame") {
     // imagineart-frame-1.0: talking-avatar video from a portrait + audio.
     if (!args.imageUrl || !args.audioUrl) throw new Error("--image-url and --audio-url are required");
-    const payload = {
-      model: "imagineart-frame-1.0",
+    const input = {
       image_url: args.imageUrl,
       audio_url: args.audioUrl,
       resolution: args.resolution || "720p",
     };
-    if (args.prompt) payload.prompt = args.prompt;
-    await submit("video", payload, args);
+    if (args.prompt) input.prompt = args.prompt;
+    await submit("video", { model: "imagineart-frame-1.0", input }, args);
+  } else if (command === "enhance") {
+    if (!args.imageUrl) throw new Error("--image-url is required");
+    const scale = String(args.scale || "2");
+    if (!["2", "4", "8", "16"].includes(scale)) throw new Error("--scale must be 2, 4, 8 or 16");
+    await submit("image", {
+      model: "imagineart-image-enhance",
+      input: { image_url: args.imageUrl, scale },
+    }, args);
   } else if (command === "status") {
     if (!args.id) throw new Error("--id is required");
     console.log(JSON.stringify(await api(`/generations/${args.id}/status`), null, 2));
@@ -125,6 +169,7 @@ try {
   node imagineart.mjs image --prompt "..." [--model imagineart-2.0] [--aspect-ratio 16:9] [--out dir]
   node imagineart.mjs image --prompt "..." --model imagineart-2.0-edit --image-url https://... [--out dir]
   node imagineart.mjs frame --image-url https://... --audio-url https://... [--resolution 720p] [--out dir]
+  node imagineart.mjs enhance --image-url https://... [--scale 2|4|8|16] [--out dir]
   node imagineart.mjs status --id <generation-id>`);
     process.exit(command ? 1 : 0);
   }
