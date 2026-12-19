@@ -445,7 +445,7 @@ The repository's [`demo/web-design-demo/`](../../demo/web-design-demo) directory
 | **Motion** | Slow Ken Burns on hero image (24s cycle), film-grain texture overlay |
 | **Navigation** | `mix-blend-mode: difference` masthead — seamless across light/dark sections |
 
-> The original Claude Design system prompt that inspired this skill is preserved at [`dist/prompt/claude-design-system-prompt.md`](../../dist/prompt/claude-design-system-prompt.md).
+> The original Claude Design system prompt that inspired this skill is preserved at [`dist/prompt/claude-design-system-prompt.md`](../../dist/prompts/claude-design-system-prompt.md).
 
 ---
 
