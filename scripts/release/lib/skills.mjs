@@ -202,7 +202,10 @@ export function gitOk(args) {
 }
 
 // Find the most recent release tag for a given skill, or null if none yet.
-export function lastTagFor(skill) {
+// `exclude` skips specific tag names (e.g. tags pointing at HEAD that belong
+// to a release still in flight), so callers can ask for the previously
+// published version.
+export function lastTagFor(skill, { exclude = new Set() } = {}) {
   let out;
   try {
     out = git(["tag", "--list", `${skill}-v*`, "--sort=-v:refname"]);
@@ -210,7 +213,26 @@ export function lastTagFor(skill) {
     return null;
   }
   const lines = out.split("\n").filter(Boolean);
-  return lines[0] ?? null;
+  return lines.find((tag) => !exclude.has(tag)) ?? null;
+}
+
+// Release tags (`<skill>-v<semver>`) pointing at the given revision,
+// grouped by skill name: Map<skill, Set<tag>>.
+export function releaseTagsPointingAt(rev = "HEAD") {
+  let out;
+  try {
+    out = git(["tag", "--points-at", rev]);
+  } catch {
+    return new Map();
+  }
+  const bySkill = new Map();
+  for (const tag of out.split("\n").filter(Boolean)) {
+    const parsed = parseTag(tag);
+    if (!parsed) continue;
+    if (!bySkill.has(parsed.skill)) bySkill.set(parsed.skill, new Set());
+    bySkill.get(parsed.skill).add(tag);
+  }
+  return bySkill;
 }
 
 // Commits touching skills/<skill>/ since the given tag (or all-time if no tag).

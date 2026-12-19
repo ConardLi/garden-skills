@@ -25,6 +25,7 @@ import {
   buildTag,
   zipName,
   lastTagFor,
+  releaseTagsPointingAt,
   parseTag,
 } from "./lib/skills.mjs";
 
@@ -67,6 +68,44 @@ function publishedVersionFor(skillName) {
   if (!tag) return null;
   const parsed = parseTag(tag);
   return parsed?.version ?? null;
+}
+
+// The inner body of a skill's DOWNLOAD block in existing content, or null
+// when the marker is absent.
+function currentBlock(content, skill) {
+  const re = new RegExp(
+    `<!--\\s*DOWNLOAD:${escapeRe(skill)}:start\\s*-->([\\s\\S]*?)<!--\\s*DOWNLOAD:${escapeRe(skill)}:end\\s*-->`,
+  );
+  const m = re.exec(content);
+  return m ? m[1] : null;
+}
+
+// Versions a README block is allowed to advertise in --check mode.
+//
+// A release commit freezes its README before its `<skill>-v*` tags are
+// created and pushed, so the tag set CI resolves depends on when the
+// checkout fetched. To keep the check deterministic, the block may point at
+// the latest published tag, the previously published one (newest tag that
+// does not point at HEAD), a release tag pointing at HEAD (in flight — its
+// assets are not up yet, so the previous link is equally correct), or the
+// manifest version (covers the window where the tag push has not landed yet
+// but the README already advertises the in-flight release). null is only
+// acceptable while the skill has no visible release tag at all.
+function acceptedVersionsFor(skillName, manifestVersion, inFlight) {
+  const atHead = inFlight.get(skillName) ?? new Set();
+  const versions = new Set();
+  const latest = lastTagFor(skillName);
+  const previous = lastTagFor(skillName, { exclude: atHead });
+  // No previously published version (never tagged, or only an in-flight
+  // first release): the "coming soon" placeholder is also correct.
+  if (previous === null) versions.add(null);
+  for (const tag of [latest, previous, ...atHead]) {
+    if (!tag) continue;
+    const v = parseTag(tag)?.version;
+    if (v !== undefined) versions.add(v);
+  }
+  versions.add(manifestVersion);
+  return versions;
 }
 
 function rewrite(content, blocks) {
@@ -115,12 +154,18 @@ async function main() {
   }
 
   const manifests = await loadAllManifests();
+  // Release tags pointing at HEAD mark versions whose release is in flight;
+  // resolved once, like the published versions below.
+  const inFlight = args.check ? releaseTagsPointingAt("HEAD") : new Map();
   // Resolve the published version for each skill ONCE here, so we don't
   // shell out to git per-file.
   const published = manifests.map((m) => ({
     name: m.name,
     manifestVersion: m.manifest.version,
     publishedVersion: publishedVersionFor(m.name),
+    acceptedVersions: args.check
+      ? acceptedVersionsFor(m.name, m.manifest.version, inFlight)
+      : null,
   }));
   console.log(`[readme] repo=${args.repo}  skills=${manifests.length}`);
   for (const p of published) {
@@ -137,10 +182,28 @@ async function main() {
   for (const file of FILES) {
     const original = await readFile(file.path, "utf8");
     const blocks = Object.fromEntries(
-      published.map((p) => [
-        p.name,
-        buildBlock(p.name, p.publishedVersion, args.repo, file.lang),
-      ]),
+      published.map((p) => {
+        let version = p.publishedVersion;
+        if (args.check) {
+          // Keep the advertised version when it already names an accepted
+          // one (published, previously published, or in flight); otherwise
+          // rewrite to the published version so the drift report still
+          // shows the intended fix.
+          const current = currentBlock(original, p.name);
+          if (current !== null) {
+            for (const v of p.acceptedVersions) {
+              if (buildBlock(p.name, v, args.repo, file.lang) === current) {
+                version = v;
+                break;
+              }
+            }
+          }
+        }
+        return [
+          p.name,
+          buildBlock(p.name, version, args.repo, file.lang),
+        ];
+      }),
     );
     const updated = rewrite(original, blocks);
 
