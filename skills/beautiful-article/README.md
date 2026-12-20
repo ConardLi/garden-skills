@@ -246,6 +246,7 @@ The skill is primarily a **methodology + collaboration harness**. It ships a Vit
 - **Hard collaboration checkpoints** — the agent pauses for the plan, the first-spread proof, and the final delivery decision; **every decision must be confirmed item-by-item, never silently bundled**.
 - **Cover by default** — a 3:4 book-style cover sits above the TOC, locked container, theme-token only, no remote images.
 - **Optional PDF export** — the main deliverable is a self-contained HTML file; PDF is opt-in via a zero-npm `html-to-pdf.sh` headless-browser script.
+- **Optional share link** — when you ask for a link to send, the agent publishes `article.html` with [ShipStatic](https://shipstatic.com), with no account needed, and you get a link anyone can open on a phone or a computer.
 
 ---
 
@@ -313,6 +314,7 @@ skills/beautiful-article/
 │   ├── scaffold.md                     Scaffold script behaviour, workspace layout
 │   ├── html-output.md                  dev / build / single-file commands
 │   ├── pdf-output.md                   html-to-pdf.sh usage + print CSS overrides
+│   ├── share-link.md                   Optional share link: publish article.html, what to tell the user
 │   ├── review-checklist.md             Per-phase reviewer checklists & sub-agent prompts
 │   ├── repair-policy.md                Minimal-slice repair table
 │   └── harness.md                      Skill-as-harness perspective
