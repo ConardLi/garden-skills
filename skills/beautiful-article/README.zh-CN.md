@@ -246,6 +246,7 @@ Skill 本质上是一个**方法论 + 协作 harness**。它附带一个 Vite + 
 - **硬协作 checkpoint** —— Plan、首屏样张、最终交付前 Agent 必须停下来；**每个决策必须逐项独立确认，不允许打包一个"全部 OK 吗"**。
 - **默认带封面** —— 一个 3:4 书封式题图位于 TOC 之上，外壳锁死、只能用主题 token、不允许远程图片。
 - **PDF 导出可选** —— 主交付物是一份自包含的 HTML 文件；PDF 只在用户在 Checkpoint 3 主动选择时通过零依赖的 `html-to-pdf.sh` 生成。
+- **分享链接可选** —— 你想要一个链接发给别人时，Agent 用 [ShipStatic](https://shipstatic.com) 发布 `article.html`，不需要账号，得到一个手机和电脑都能打开的链接。
 
 ---
 
@@ -313,6 +314,7 @@ skills/beautiful-article/
 │   ├── scaffold.md                     脚手架行为、工作区结构
 │   ├── html-output.md                  dev / build / 单文件 HTML 命令
 │   ├── pdf-output.md                   html-to-pdf.sh 用法 + print CSS 覆盖
+│   ├── share-link.md                   可选分享链接：发布 article.html，以及要告诉用户的内容
 │   ├── review-checklist.md             各阶段 reviewer 清单与 sub-agent prompt
 │   ├── repair-policy.md                最小切片修复对照表
 │   └── harness.md                      Skill-as-harness 视角

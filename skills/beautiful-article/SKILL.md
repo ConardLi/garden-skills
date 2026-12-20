@@ -111,7 +111,7 @@ Phase 8  Delivery          ★Checkpoint 3 必须停。逐项确认交付决策 
 | Phase 2 Planning | `references/article-types.md` · `references/information-density.md` · `references/plan-template.md` · `references/theme-selection.md` · `references/layout.md` · `references/asset-policy.md` · `references/cover.md`（封面构图想法） | `references/article-types/<type>.md` · `theme-profiles/*.md` |
 | Phase 4 First Spread / Phase 5 Build（每节回看） | `references/section-build.md` · `references/component-policy.md` · `references/raw-policy.md` · 选定主题 `theme-profiles/<id>.md` · **封面：`references/cover.md`** | `references/scaffold.md`（建项目时一次）· `references/html-output.md` |
 | Phase 6/7 Review & Repair | `references/review-checklist.md` · `references/repair-policy.md` | —— |
-| Phase 8 Delivery | `references/html-output.md` | `references/pdf-output.md`（仅当用户选 PDF 导出） |
+| Phase 8 Delivery | `references/html-output.md` | `references/pdf-output.md`（仅当用户选 PDF 导出）· `references/share-link.md`（仅当用户要分享链接） |
 
 > **长会话里 agent 容易遗忘原则** —— Phase 5 会重复实现 N 个 Section，**每次开工
 > 前回看** `component-policy.md` + `raw-policy.md` + 当前主题 `theme-profiles/<id>.md`。
@@ -385,6 +385,9 @@ Section，由**主 Agent 拥有**。大型 Raw 同样隔离到 `article/raw-bloc
   脚本探测系统已装的 chromium-family 浏览器，注入 `@media print` 覆盖（TOC 从左右栅格塌
   成上下排布、TOC 独占首页），headless 打印。零 npm 依赖。详细原理 / 故障排除见
   `references/pdf-output.md`。
+- **可选** 分享链接：仅当用户想要一个链接发给别人时才做，不需要账号。只发布
+  `article/article.html` 这一个文件；链接是公开的，文章含内部资料时先提醒用户、建议加密码。
+  命令和要告诉用户的内容见 `references/share-link.md`。
 - 简短编辑说明：文章类型 / 信息保留比例 / 主题 / 配图策略 / 主要编辑取舍。
 
 ---

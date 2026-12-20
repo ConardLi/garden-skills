@@ -36,6 +36,15 @@ TOC 从左右栅格塌成上下排布，TOC 独占首页），再 headless 打�
 
 如需"复制为提示词 / 行动项"按钮，可在文章里挂 `ExportBar`（与 PDF 无关）。
 
+## 分享链接（可选 · 仅当用户要求）
+
+详见 `references/share-link.md`。一句话用法：
+
+```bash
+rm -rf share && mkdir share && cp article/article.html share/index.html
+npx -y @shipstatic/ship@3 ./share --json                         # → 一个公开链接，不需要账号
+```
+
 ## 交付自检
 
 - `npm run html` 成功，`article/article.html` 能在浏览器离线打开。
