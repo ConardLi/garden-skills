@@ -9,76 +9,9 @@
   },
   "plugins": [
     {
-      "name": "presentation-skills",
-      "description": "Skills for click-driven web video presentations and screen-recorded explainers.",
-      "source": "./skills/web-video-presentation",
-      "strict": false,
-      "skills": [
-        "./"
-      ]
-    },
-    {
-      "name": "web-design-skills",
-      "description": "Skills for high-quality visual / front-end design work.",
-      "source": "./skills/web-design-engineer",
-      "strict": false,
-      "skills": [
-        "./"
-      ]
-    },
-    {
-      "name": "knowledge-base-skills",
-      "description": "Skills for local knowledge-base retrieval and document QA.",
-      "source": "./skills/kb-retriever",
-      "strict": false,
-      "skills": [
-        "./"
-      ]
-    },
-    {
-      "name": "image-generation-skills",
-      "description": "Skills for image generation and editing with GPT Image 2 (and OpenAI-compatible image endpoints), with three runtime modes and 70+ structured prompt templates.",
-      "source": "./skills/gpt-image-2",
-      "strict": false,
-      "skills": [
-        "./"
-      ]
-    },
-    {
-      "name": "motion-showreel-skills",
-      "description": "Code-rendered motion videos up to 20 minutes: showreels, product films, UI motion, kinetic type, logo stings and narrated explainers. Independent music/SFX sources, Gemini/MiniMax TTS from user scripts, voice-led timing and cached chapter builds.",
-      "source": "./skills/motion-showreel",
-      "strict": false,
-      "skills": [
-        "./"
-      ]
-    },
-    {
-      "name": "beautiful-article-skills",
-      "description": "Skills for turning URL / PDF / DOCX / Markdown / text / screenshots into beautifully designed, offline-friendly single-file HTML articles via the reacticle component protocol.",
-      "source": "./skills/beautiful-article",
-      "strict": false,
-      "skills": [
-        "./"
-      ]
-    },
-    {
-      "name": "figure-studio-skills",
-      "description": "Diagrams as code: one structure file becomes an interactive HTML reader, a publication figure checked against its medium, or editable PPTX, draw.io and Excalidraw. 14 diagram kinds and 5 layout patterns, 17 styles, 29 mediums, verified source evidence, id-aligned diffs and inline formulas.",
-      "source": "./skills/figure-studio",
-      "strict": false,
-      "skills": [
-        "./"
-      ]
-    },
-    {
-      "name": "sound-studio-skills",
-      "description": "Make, find, mix and deliver sound files, with every claim measured: offline synthesis from 29 recipes and 12 built-in instruments, free clips from four sources with a licence ledger, JSON-described mixing with ducking and alignment, and 11 delivery presets verified after encoding with receipts and loudness-matched audition pages.",
-      "source": "./skills/sound-studio",
-      "strict": false,
-      "skills": [
-        "./"
-      ]
+      "name": "garden-skills",
+      "source": "./",
+      "description": "Unified plugin for all eight original garden-skills: presentations, web design, knowledge retrieval, image generation, motion, articles, diagrams and sound."
     }
   ]
 }
