@@ -1,0 +1,19 @@
+{
+  "name": "garden-skills",
+  "version": "0.7.0",
+  "description": "Unified garden-skills plugin containing all eight original skill packages.",
+  "author": {
+    "name": "ConardLi (original skills); MRinsanez (marketplace packaging)"
+  },
+  "repository": "https://github.com/MRinsanez/garden-skills",
+  "skills": [
+    "./skills/beautiful-article",
+    "./skills/figure-studio",
+    "./skills/gpt-image-2",
+    "./skills/kb-retriever",
+    "./skills/motion-showreel",
+    "./skills/sound-studio",
+    "./skills/web-design-engineer",
+    "./skills/web-video-presentation"
+  ]
+}
